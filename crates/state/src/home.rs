@@ -2,6 +2,7 @@ use std::collections::HashSet;
 use std::rc::Rc;
 use std::sync::Arc;
 use std::time::Duration;
+use tracing::warn;
 
 use gpui::{App, Context, Entity, Task};
 use music::{GenreItem, GenreSection, HomeFeed, MusicApi, Track};
@@ -192,7 +193,7 @@ impl Home {
             let mut feed = match opened {
                 Ok(feed) => feed,
                 Err(error) => {
-                    log::warn!("home: cannot load the feed: {error:#}");
+                    warn!("home: cannot load the feed: {error:#}");
                     this.update(cx, |this, cx| {
                         this.error = Some(crate::blamed(&error, cx));
                         this.fed(cx);
@@ -208,7 +209,7 @@ impl Home {
                     match lot {
                         Ok(feed) => this.land(feed, cx),
                         Err(error) => {
-                            log::warn!("home: cannot load the feed: {error:#}");
+                            warn!("home: cannot load the feed: {error:#}");
                             this.error = Some(crate::blamed(&error, cx));
                         }
                     }
@@ -301,7 +302,7 @@ impl Home {
             .filter(|track| track.id.as_deref().is_none_or(|id| !played.contains(id)))
             .take(room)
             .cloned()
-            .map(GenreItem::Track)
+            .map(GenreItem::track)
             .collect();
         quick_picks.extend(picks);
         quick_picks.truncate(PICKS_LIMIT);
@@ -507,7 +508,7 @@ mod tests {
                 id: Some(format!("artist-{artist}")),
                 channel: false,
             }],
-            duration: Duration::from_secs(180),
+            duration: Some(Duration::from_secs(180)),
             ..Default::default()
         }
     }

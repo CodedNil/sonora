@@ -42,6 +42,7 @@ storage = { path = "crates/storage" }
 subsonic = { path = "crates/subsonic" }
 tidal = { path = "crates/tidal" }
 ui = { path = "crates/ui" }
+video = { path = "crates/video" }
 views = { path = "crates/views" }
 webview = { path = "crates/webview" }
 widevine = { path = "crates/widevine" }
@@ -69,7 +70,15 @@ cpal = "0.18"
 dirs = "7"
 discord-rich-presence = "1.1"
 deunicode = "1.6"
-env_logger = "0.11"
+log = "0.4"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = [
+    "env-filter",
+    "fmt",
+    "registry",
+    "std",
+    "tracing-log",
+] }
 fastrand = "2.5"
 futures = "0.3"
 gethostname = "1.1"
@@ -113,6 +122,7 @@ image = { version = "0.25", default-features = false, features = [
     "webp",
 ] }
 jiff = { version = "1.0", default-features = false, features = [
+    "serde",
     "std",
     "tz-system",
     "tzdb-bundle-platform",
@@ -129,13 +139,14 @@ ksni = { version = "0.3", default-features = false, features = [
 zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }
 libc = "0.2"
 lofty = "0.25"
-log = "0.4"
 md-5 = "0.11"
 mdns-sd = "0.22"
 moka = { version = "0.12", features = ["future", "sync"] }
 mpris-server = "0.10"
+mp4 = "0.14"
 notify = "9.0"
 open = "5.4"
+openh264 = "0.9"
 block2 = "0.6"
 objc2 = "0.6"
 objc2-foundation = { version = "0.3", default-features = false, features = [
@@ -225,6 +236,7 @@ symphonia = { version = "0.6.1", default-features = false, features = [
     "ogg",
     "isomp4",
 ] }
+libloading = "0.9"
 tempfile = "3.27"
 tray-icon = { version = "0.27", default-features = false }
 unic-langid = { version = "0.9", features = ["macros"] }

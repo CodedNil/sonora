@@ -17,6 +17,9 @@ const POPOVER_FILL: f32 = 0.82;
 const BAR_FILL: f32 = 0.7;
 const BAR_BLUR: Pixels = px(18.);
 const BAR_SATURATION: f32 = 1.8;
+/// Floating previews keep a light popover tint over a broad backdrop blur.
+const FLOATING_FILL: f32 = 0.6;
+const FLOATING_BLUR: Pixels = px(32.);
 
 /// Whether a surface that only frosts for the look of it should frost at all. A backdrop blur
 /// is the priciest thing the renderer does per frame, so the setting turns those off and each
@@ -59,12 +62,21 @@ pub fn popover_surface<E: Styled>(element: E, cx: &App) -> E {
     }
 }
 
-/// Styles chrome that stays over scrolling content, the player bar and a table's head: a wide,
-/// saturated blur mixed most of the way to the popover colour at the window's own opacity. On a
-/// see-through window the bar then hides most of what scrolls under it, and over the page's own
-/// ground lets the desktop through as much as the page does. Artwork under it hides the desktop
-/// itself, and the bar keeps a little of that density there, as glass would. The caller asks
-/// `blurring` first, since without the blur the text would sit on the bare page.
+/// Gives floating previews and matching chrome the same tint and blur, with a flat fallback.
+pub fn floating_surface<E: Styled>(element: E, cx: &App) -> E {
+    let color = cx.theme().popover;
+    match blurring(cx) {
+        true => element
+            .bg(color.alpha(FLOATING_FILL))
+            .backdrop_blur(FLOATING_BLUR),
+        false => element.bg(color),
+    }
+}
+
+/// Styles chrome that stays over scrolling content, the player bar and a table's head: a thick
+/// popover fill over a wide blur. The caller asks `blurring` first, since without the blur the
+/// thin fill would leave the text on the bare page. A see-through window gets a thinner fill so
+/// the bar lets the desktop through about as much as the page does.
 pub fn bar_surface<E: Styled>(element: E, cx: &App) -> E {
     let theme = cx.theme();
     element

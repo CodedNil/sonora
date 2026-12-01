@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 use std::sync::Arc;
+use tracing::warn;
 
 use anyhow::{Context as _, Result, ensure};
 use async_trait::async_trait;
@@ -177,7 +178,7 @@ impl MusicApi for YouTubeClient {
         let albums = match albums {
             Ok(albums) => albums,
             Err(error) => {
-                log::warn!("youtube: cannot read the discography of {artist_id}: {error:#}");
+                warn!("youtube: cannot read the discography of {artist_id}: {error:#}");
                 artist.albums.into_iter().chain(artist.singles).collect()
             }
         };
@@ -191,14 +192,14 @@ impl MusicApi for YouTubeClient {
         match ranked {
             Ok(ranked) => tracks.extend(ranked),
             Err(error) => {
-                log::warn!("youtube: cannot read the songs of artist {artist_id}: {error:#}")
+                warn!("youtube: cannot read the songs of artist {artist_id}: {error:#}")
             }
         }
         for (read, album) in releases {
             match read {
                 Ok(songs) => tracks.extend(songs),
                 Err(error) => {
-                    log::warn!("youtube: cannot read the album {album}: {error:#}");
+                    warn!("youtube: cannot read the album {album}: {error:#}");
                 }
             }
         }
@@ -420,10 +421,6 @@ impl MusicApi for YouTubeClient {
         Ok(wire::album_detail(detail))
     }
 
-    async fn album_tracks(&self, album_id: &str) -> Result<Vec<Track>> {
-        Ok(self.album(album_id).await?.tracks)
-    }
-
     /// The artist's own releases without the album the page is already showing. Similar
     /// artists stay out: the client library reads no similarity off artist pages.
     async fn album_catalogue(
@@ -542,7 +539,7 @@ impl MusicApi for YouTubeClient {
             .search_playlists_with(query, false)
             .await?
             .into_iter()
-            .map(|playlist| wire::playlist(playlist, false, false))
+            .map(|playlist| wire::playlist(playlist, false))
             .collect())
     }
 
@@ -599,9 +596,10 @@ pub(crate) fn library_playlist(source: ytmusic::Playlist, account: &str) -> Opti
     if source.id == EPISODES {
         return None;
     }
-    let mut playlist = wire::playlist(source, false, false);
+    let mut playlist = wire::playlist(source, false);
     if playlist.owner.is_empty() {
         playlist.owned = true;
+        playlist.can_edit_tracks = true;
         playlist.owner = account.to_owned();
     }
 
@@ -656,7 +654,7 @@ mod tests {
 
         assert!(playlist.owned);
         assert_eq!(playlist.owner, "Zefanya");
-        assert_eq!(playlist.track_count, 18);
+        assert_eq!(playlist.track_count, Some(18));
     }
 
     #[test]
@@ -704,7 +702,6 @@ mod tests {
                 thumbnails: Vec::new(),
             },
             owned,
-            false,
         )
     }
 

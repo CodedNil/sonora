@@ -13,6 +13,7 @@ engine.workspace = true
 fastrand.workspace = true
 futures.workspace = true
 log.workspace = true
+tracing.workspace = true
 lyrics.workspace = true
 mdns-sd.workspace = true
 music.workspace = true

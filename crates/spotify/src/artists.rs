@@ -348,7 +348,9 @@ pub async fn saved_artists(session: &Session) -> Result<Vec<SavedArtist>> {
         .into_iter()
         .filter_map(|item| {
             let mut artist = known.remove(item.uri.strip_prefix(ARTIST_PREFIX)?)?;
-            artist.added_at = item.added_at.map(i64::from);
+            artist.added_at = item
+                .added_at
+                .and_then(|seconds| music::Timestamp::from_second(seconds.into()).ok());
             Some(artist)
         })
         .collect())

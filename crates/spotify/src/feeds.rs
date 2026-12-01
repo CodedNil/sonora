@@ -318,7 +318,7 @@ pub(super) async fn cards(
             ExtensionKind::TrackV4 => raw
                 .decode::<spotifyapis::proto::extended_metadata::Track>()
                 .ok()
-                .map(|track| GenreItem::Track(collection::track_from(&uri, &track))),
+                .map(|track| GenreItem::track(collection::track_from(&uri, &track))),
             ExtensionKind::ListMetadataV2 => uri
                 .strip_prefix("spotify:playlist:")
                 .and_then(|id| playlists::playlist_card(id, raw.decode::<Attributes>().ok()?))
@@ -336,12 +336,12 @@ pub(super) async fn cards(
                 continue;
             };
             // Spotify publishes Liked Songs under its own account.
-            let liked_songs = playlist.owner_id == "spotify"
+            let liked_songs = playlist.owner_id.as_deref() == Some("spotify")
                 && playlist
                     .cover
                     .as_deref()
                     .is_some_and(|url| url.starts_with(LIKED_SONGS_ART));
-            if playlist.owner_id == session.username() || liked_songs {
+            if playlist.owner_id.as_deref() == Some(session.username()) || liked_songs {
                 own_name.clone_into(&mut playlist.owner);
             }
         }

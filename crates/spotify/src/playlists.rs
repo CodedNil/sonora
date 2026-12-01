@@ -268,7 +268,7 @@ pub(super) async fn library(session: &Session) -> Result<Vec<Playlist>> {
                     .and_then(|item| item.attributes)
                     .unwrap_or_default();
                 let mut playlist = wire::playlist_summary(id.to_owned(), attrs, username);
-                playlist.public = entry.published_to_profile.unwrap_or_default();
+                playlist.public = entry.published_to_profile;
                 playlists.push(playlist);
             }
             if length < PAGE_SIZE {
@@ -353,11 +353,11 @@ async fn hydrate_tracks(
         }
         own_name = session
             .display_name()
-            .filter(|_| playlist.owner_id == session.username());
+            .filter(|_| playlist.owner_id.as_deref() == Some(session.username()));
         if let Some(name) = own_name {
             name.clone_into(&mut playlist.owner);
-        } else if !playlist.owner_id.is_empty() {
-            ids.insert(&playlist.owner_id);
+        } else if let Some(owner) = &playlist.owner_id {
+            ids.insert(owner);
         }
     }
     let profile_uris: Vec<_> = ids
@@ -392,7 +392,7 @@ async fn hydrate_tracks(
                 if let Some(data) = collection::take(&mut data, ExtensionKind::UserProfile, uri) {
                     let card = profiles::contributor(uri, data);
                     if let Some(playlist) = playlist.as_deref_mut()
-                        && card.id == playlist.owner_id
+                        && Some(card.id.as_str()) == playlist.owner_id.as_deref()
                         && own_name.is_none()
                     {
                         playlist.owner.clone_from(&card.name);
@@ -415,8 +415,8 @@ async fn hydrate_tracks(
             track.added_at = item
                 .added_at
                 .as_ref()
-                .map(|stamp| stamp.seconds)
-                .filter(|&seconds| seconds > 0);
+                .filter(|stamp| stamp.seconds > 0)
+                .and_then(|stamp| music::Timestamp::new(stamp.seconds, stamp.nanos).ok());
             track.added_by = show_contributors
                 .then(|| profiles::username(item.added_by_username.as_deref().unwrap_or_default()))
                 .filter(|id| !id.is_empty())
@@ -813,8 +813,8 @@ pub(super) async fn browse_sections(
                 .into_iter()
                 .filter_map(|(uri, meta)| {
                     let card = playlist_card(uri.strip_prefix(PLAYLIST_PREFIX)?, meta.attributes?)?;
-                    // Fetch incomplete cards separately.
-                    (!card.owner_id.is_empty() && card.cover.is_some()).then_some((uri, card))
+                    // Incomplete projections still get the same direct read as other cards.
+                    (card.owner_id.is_some() && card.cover.is_some()).then_some((uri, card))
                 })
                 .collect();
             Ok(BrowseSection {
@@ -866,9 +866,9 @@ pub(super) fn playlist_card(id: &str, attributes: Attributes) -> Option<Playlist
         } else {
             String::new()
         },
-        owner_id: attributes.owner_username,
+        owner_id: Some(attributes.owner_username).filter(|id| !id.is_empty()),
         cover,
-        public: true,
+        public: Some(true),
         ..Default::default()
     })
 }

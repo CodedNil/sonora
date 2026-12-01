@@ -4,9 +4,10 @@
 
 use std::time::Duration;
 
+pub(crate) use music::json_id as id;
 use music::{
     AccountChoice, Album, ArtistRef, Genre, GenreItem, GenreSection, Playlist, ReleaseType,
-    SavedArtist, Track, UserProfile, calendar, escape,
+    SavedArtist, Track, UserProfile, escape,
 };
 use serde_json::Value;
 
@@ -20,16 +21,6 @@ pub const FLOW: &str = "flow:";
 
 /// Who a smart tracklist or a Flow is credited to, since Deezer makes them for the listener.
 const MAKER: &str = "Deezer";
-
-/// A track id is a numeric string. Zero and negative ids are user uploads, which the
-/// streaming endpoints treat differently; the sign stays in the string.
-pub fn id(value: &Value) -> Option<String> {
-    value
-        .as_str()
-        .map(str::to_owned)
-        .or_else(|| value.as_i64().map(|number| number.to_string()))
-        .filter(|id| !id.is_empty() && id != "0")
-}
 
 /// The first non-empty string under any of `keys`.
 pub fn text<'a>(value: &'a Value, keys: &[&str]) -> Option<&'a str> {
@@ -56,32 +47,21 @@ pub fn decimal(value: &Value, keys: &[&str]) -> Option<f64> {
 /// ending the search, because the two apis spell the same field differently and only one of
 /// the spellings is ever present.
 pub fn number(value: &Value, keys: &[&str]) -> Option<u64> {
-    for key in keys {
-        let Some(field) = value.get(key) else {
-            continue;
-        };
-        if let Some(number) = field.as_u64() {
-            return Some(number);
-        }
-        if let Some(text) = field.as_str()
-            && let Ok(number) = text.parse()
-        {
-            return Some(number);
-        }
-    }
-    None
+    keys.iter()
+        .filter_map(|key| value.get(key))
+        .find_map(|field| field.as_u64().or_else(|| field.as_str()?.parse().ok()))
 }
 
 /// A unix timestamp, or a gateway `YYYY-MM-DD HH:MM:SS` / `YYYY-MM-DD` string as seconds.
-fn when(value: &Value, keys: &[&str]) -> Option<i64> {
+fn when(value: &Value, keys: &[&str]) -> Option<music::Timestamp> {
     if let Some(at) = number(value, keys) {
-        return Some(at as i64);
+        return music::Timestamp::from_second(at as i64).ok();
     }
     keys.iter().find_map(|key| {
         value
             .get(*key)
             .and_then(Value::as_str)
-            .and_then(calendar::seconds)
+            .and_then(music::parse_timestamp)
     })
 }
 
@@ -154,26 +134,14 @@ fn artists_of(value: &Value) -> (String, Vec<ArtistRef>) {
             .filter_map(Value::as_str)
             .map(|name| escape::unescape(name).into_owned())
             .collect();
-        let single = value
-            .get("ART_ID")
-            .and_then(id)
-            .map(|artist_id| (names.clone(), artist_id));
-        let refs = match (single, names.len()) {
-            (Some((names, artist_id)), 1) => vec![ArtistRef {
-                name: names[0].clone(),
-                id: Some(artist_id),
-                channel: false,
-            }],
-            _ => names
-                .iter()
-                .map(|name| ArtistRef {
-                    name: name.clone(),
-                    id: None,
-                    channel: false,
-                })
-                .collect(),
-        };
-        return (names.join(", "), refs);
+        let id = (names.len() == 1)
+            .then(|| value.get("ART_ID").and_then(id))
+            .flatten();
+        return ArtistRef::credits(names.into_iter().map(|name| ArtistRef {
+            channel: false,
+            name,
+            id: id.clone(),
+        }));
     }
     if let Some(artist) = value.get("artist")
         && let Some(name) = plain(artist, &["name"])
@@ -256,7 +224,7 @@ pub fn track(value: &Value) -> Option<Track> {
             .and_then(id)
             .or_else(|| value.get("ALB_ID").and_then(id)),
         cover: cover(&album, 300).or_else(|| cover(value, 300)),
-        duration: Duration::from_secs(number(value, &["DURATION", "duration"]).unwrap_or(0)),
+        duration: number(value, &["DURATION", "duration"]).map(Duration::from_secs),
         added_at: when(value, &["ADDED_AT", "time_add", "DATE_ADD"]),
         release_date: text(value, &["PHYSICAL_RELEASE_DATE", "release_date"])
             .or_else(|| text(&album, &["release_date"]))
@@ -264,13 +232,11 @@ pub fn track(value: &Value) -> Option<Track> {
         bpm: value
             .get("bpm")
             .and_then(|bpm| bpm.as_f64().or_else(|| bpm.as_str()?.parse().ok()))
-            .map(|bpm| bpm as f32)
-            .filter(|bpm| bpm.is_finite() && *bpm > 0.),
+            .and_then(|bpm| music::rounded_bpm(bpm as f32)),
         added_by: None,
         playcount: None,
         popularity: number(value, &["RANK", "rank", "RANK_SNG"])
-            .map(|rank| (rank / 10_000).min(100) as u32)
-            .unwrap_or(0),
+            .map(|rank| (rank / 10_000).min(100) as u8),
         explicit: truthy(value, &["explicit_lyrics", "EXPLICIT_LYRICS"]),
         track_number: number(value, &["TRACK_NUMBER", "track_position"]).unwrap_or(0) as u32,
         disc_number: number(value, &["DISK_NUMBER", "disk_number"]).unwrap_or(1) as u32,
@@ -283,11 +249,16 @@ pub fn track(value: &Value) -> Option<Track> {
 }
 
 pub fn track_list(value: &Value) -> Vec<Track> {
+    items(value).filter_map(track).collect()
+}
+
+/// Borrows the ordered rows of either API's listing, treating a missing list as empty.
+pub fn items(value: &Value) -> impl Iterator<Item = &Value> {
     value
         .get("data")
         .and_then(Value::as_array)
-        .map(|list| list.iter().filter_map(track).collect())
-        .unwrap_or_default()
+        .into_iter()
+        .flatten()
 }
 
 /// Files a track listed on its album's own tracklist under that album. Such a listing leaves
@@ -320,11 +291,6 @@ pub fn album(value: &Value) -> Option<Album> {
         ],
     )
     .unwrap_or_default();
-    let year = release
-        .split('-')
-        .next()
-        .and_then(|year| year.parse().ok())
-        .unwrap_or(0);
     Some(Album {
         id: album_id,
         name: plain(value, &["ALB_TITLE", "title"]).unwrap_or_default(),
@@ -338,10 +304,12 @@ pub fn album(value: &Value) -> Option<Album> {
             Some("compile") => ReleaseType::Compilation,
             _ => ReleaseType::Album,
         },
-        year,
-        track_count: number(value, &["NB_TRAK", "nb_tracks"]).unwrap_or(0) as u32,
+        track_count: number(value, &["NB_TRAK", "nb_tracks"])
+            .map(|count| count.min(u64::from(u32::MAX)) as u32),
         release_date: music::ReleaseDate::parse(release),
-        label: plain(value, &["label", "LABEL"]).unwrap_or_default(),
+        label: text(value, &["label", "LABEL"])
+            .unwrap_or_default()
+            .to_owned(),
         copyrights: Vec::new(),
         added_at: when(value, &["ADDED_AT", "time_add", "DATE_ADD"]),
     })
@@ -375,16 +343,17 @@ pub fn playlist(value: &Value, user_id: &str) -> Option<Playlist> {
         id: playlist_id,
         name: plain(value, &["TITLE", "title"]).unwrap_or_default(),
         owner: escape::unescape(owner).into_owned(),
-        owner_id: owner_id.clone(),
+        owner_id: (!owner_id.is_empty()).then(|| owner_id.clone()),
         owned: !owner_id.is_empty() && owner_id == user_id,
-        collaborative: false,
+        can_edit_tracks: !owner_id.is_empty() && owner_id == user_id,
         blend: false,
         public: number(value, &["STATUS"])
             .map(|status| status == 1)
-            .unwrap_or_else(|| truthy(value, &["public"])),
+            .or_else(|| value.get("public").and_then(Value::as_bool)),
         cover: image(kind, md5, 300)
             .or_else(|| text(value, &["picture_medium"]).map(str::to_owned)),
-        track_count: number(value, &["NB_SONG", "nb_tracks"]).unwrap_or(0) as u32,
+        track_count: number(value, &["NB_SONG", "nb_tracks"])
+            .map(|count| count.min(u64::from(u32::MAX)) as u32),
         modified_at: when(value, &["DATE_MOD"]),
         read_only: false,
     })
@@ -436,7 +405,7 @@ fn card(item: &Value, user_id: &str) -> Option<GenreItem> {
         "album" => album(data).map(GenreItem::Album),
         "playlist" => playlist(data, user_id).map(GenreItem::Playlist),
         "artist" => saved_artist(data).map(GenreItem::Artist),
-        "track" => track(data).map(GenreItem::Track),
+        "track" => track(data).map(GenreItem::track),
         "smarttracklist" => smart_tracklist(data).map(GenreItem::Playlist),
         "flow" => flow(item).map(GenreItem::Playlist),
         "channel" => channel(item).map(GenreItem::Genre),
@@ -465,7 +434,7 @@ pub fn smart_tracklist(value: &Value) -> Option<Playlist> {
         format!("{SMART}{smart_id}"),
         name,
         cover,
-        number(value, &["NB_SONG"]).unwrap_or(0) as u32,
+        number(value, &["NB_SONG"]).map(|count| count.min(u64::from(u32::MAX)) as u32),
     ))
 }
 
@@ -479,7 +448,12 @@ pub fn flow(item: &Value) -> Option<Playlist> {
     let name = text(item, &["title"])
         .or_else(|| text(data, &["title"]))
         .unwrap_or("Flow");
-    Some(made(format!("{FLOW}{config}"), name, picture(item, 300), 0))
+    Some(made(
+        format!("{FLOW}{config}"),
+        name,
+        picture(item, 300),
+        None,
+    ))
 }
 
 /// A channel card as a genre whose id is the page path `page.get` opens it by, such as
@@ -517,21 +491,16 @@ fn picture(item: &Value, size: u32) -> Option<String> {
 }
 
 /// A playlist Deezer makes for the listener rather than one a user owns.
-fn made(id: String, name: &str, cover: Option<String>, track_count: u32) -> Playlist {
+fn made(id: String, name: &str, cover: Option<String>, track_count: Option<u32>) -> Playlist {
     Playlist {
         revision: None,
         id,
         name: escape::unescape(name).into_owned(),
         owner: MAKER.to_owned(),
-        owner_id: String::new(),
-        owned: false,
-        collaborative: false,
-        blend: false,
-        public: true,
+        public: Some(true),
         cover,
         track_count,
-        modified_at: None,
-        read_only: false,
+        ..Default::default()
     }
 }
 

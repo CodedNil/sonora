@@ -95,6 +95,41 @@ pub struct ColumnSpec<F: 'static> {
 }
 
 impl<F: Copy + 'static> ColumnSpec<F> {
+    /// Describes a named column with the shared sorting, alignment and visibility defaults.
+    pub const fn new(field: F, key: &'static str, header: &'static str, width: Width) -> Self {
+        Self {
+            key,
+            header,
+            width,
+            ..Self::filling(field)
+        }
+    }
+
+    /// Keeps the column's identity while adapting its width to a different list.
+    pub const fn sized(&self, width: Width) -> Self {
+        Self { width, ..*self }
+    }
+
+    /// Keeps an offered column hidden until the listener enables it.
+    pub const fn optional(&self) -> Self {
+        Self {
+            optional: true,
+            ..*self
+        }
+    }
+
+    pub const fn aligned(&self, align: TextAlign) -> Self {
+        Self { align, ..*self }
+    }
+
+    /// Starts dates and other newest-first values in descending order.
+    pub const fn descending(&self) -> Self {
+        Self {
+            first: Sort::Descending,
+            ..*self
+        }
+    }
+
     pub const fn ranked(&self, rank: u8) -> Self {
         Self { rank, ..*self }
     }
@@ -195,12 +230,17 @@ pub struct Layout {
     /// The optional columns the listener turned on.
     pub shown: Vec<String>,
     pub widths: HashMap<String, f32>,
+    /// Explicit choices override column defaults, including in layouts saved before a column existed.
+    pub visibility: HashMap<String, bool>,
 }
 
 impl Layout {
     /// Whether the listener's choices keep `spec` out of the table. An optional column is out
     /// until `shown` names it, and any other is in until `hidden` does.
     pub fn hides<F>(&self, spec: &ColumnSpec<F>) -> bool {
+        if let Some(shown) = self.visibility.get(spec.key) {
+            return !shown;
+        }
         let named = |keys: &[String]| keys.iter().any(|key| key == spec.key);
         match spec.optional {
             true => !named(&self.shown),
@@ -223,7 +263,25 @@ impl Layout {
             .map(px)
     }
 
+    /// Reorders the visible columns while retaining the saved slots of hidden or crowded ones.
+    pub fn reorder<F>(&mut self, specs: &'static [ColumnSpec<F>], visible: &[String]) {
+        let mut columns: Vec<_> = specs.iter().filter(|spec| !spec.anchored).collect();
+        columns.sort_by_key(|spec| self.rank(spec.key));
+        let mut moved = visible.iter();
+        self.order = columns
+            .into_iter()
+            .map(|spec| match visible.iter().any(|key| key == spec.key) {
+                true => moved.next().cloned().unwrap_or_else(|| spec.key.to_owned()),
+                false => spec.key.to_owned(),
+            })
+            .collect();
+    }
+
     pub fn toggle<F>(&mut self, spec: &ColumnSpec<F>) {
+        if let Some(visible) = self.visibility.get_mut(spec.key) {
+            *visible = !*visible;
+            return;
+        }
         let keys = match spec.optional {
             true => &mut self.shown,
             false => &mut self.hidden,
@@ -282,7 +340,12 @@ pub fn resolve<F: 'static>(
     let head = |ix: usize| heads.get(ix).copied().unwrap_or_default();
     let mut visible = ordered(specs, layout)
         .into_iter()
-        .filter(|(ix, spec)| !layout.hides(spec) && !blank.get(*ix).copied().unwrap_or(false))
+        .filter(|(ix, spec)| {
+            !layout.hides(spec)
+                && ((layout.visibility.get(spec.key) == Some(&true)
+                    || layout.shown.iter().any(|key| key == spec.key))
+                    || !blank.get(*ix).copied().unwrap_or(false))
+        })
         .collect::<Vec<_>>();
     if visible.is_empty() {
         visible.extend(specs.iter().enumerate().take(1));

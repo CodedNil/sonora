@@ -4,13 +4,14 @@ use std::time::Duration;
 use gpui::accesskit::{Role, Toggled};
 use gpui::prelude::*;
 use gpui::{
-    AnyElement, App, Div, ElementId, Hsla, PathBuilder, Pixels, SharedString, Stateful, Window,
-    canvas, div, point, px, svg,
+    AnyElement, App, Div, ElementId, Entity, Hsla, PathBuilder, Pixels, SharedString, Stateful,
+    Window, canvas, div, point, px, svg,
 };
 use i18n::t;
 use ui::{ActiveTheme as _, Button, OptionCard, Perch, Room, TabBar, Tipped as _};
 
 use super::SettingsView;
+use state::AppSettings;
 
 /// What a segmented control does with the option picked in it.
 type Pick<T> = Rc<dyn Fn(&T, &mut Window, &mut App)>;
@@ -240,6 +241,50 @@ impl SettingsView {
         .into_any_element()
     }
 
+    /// The shared label and switch for a plain boolean setting, with its current value read on click.
+    pub(super) fn toggle_row<T: 'static>(
+        &self,
+        key: &'static str,
+        entity: &Entity<T>,
+        (read, write): Toggle<T>,
+        cx: &App,
+    ) -> AnyElement {
+        let on = read(entity.read(cx));
+        let entity = entity.clone();
+        self.row(
+            i18n::lookup(key, None),
+            ui::Switch::new(key, on)
+                .name(i18n::lookup(key, None))
+                .on_click(move |_, _, cx| {
+                    entity.update(cx, |value, cx| write(value, !read(value), cx));
+                })
+                .into_any_element(),
+        )
+    }
+
+    /// A preference with a fixed set of segments, sharing its label with the accessible control.
+    pub(super) fn segmented_setting<T: Copy + PartialEq + 'static>(
+        &self,
+        id: &'static str,
+        key: &'static str,
+        options: impl IntoIterator<Item = (T, SharedString)>,
+        (read, write): Choice<T>,
+        cx: &mut Context<Self>,
+    ) -> Row {
+        let label = i18n::lookup(key, None);
+        let choices = segmented(
+            id,
+            options,
+            read(self.settings.read(cx)),
+            cx.listener(move |this, choice: &T, _, cx| {
+                this.settings
+                    .update(cx, |settings, cx| write(settings, *choice, cx));
+                cx.notify();
+            }),
+        );
+        Row::new(label.clone(), choices.name(label).into_any_element())
+    }
+
     /// A plain row: the label and the control.
     pub(super) fn row(&self, title: SharedString, control: AnyElement) -> AnyElement {
         Row::new(title, control).into_any_element()
@@ -443,3 +488,11 @@ pub(super) fn grid(columns: u16, window: &Window, cx: &App) -> Div {
     };
     div().grid().grid_cols(columns.max(1)).gap_3()
 }
+/// Reads and writes a boolean held by a settings or playback entity.
+type Toggle<T> = (fn(&T) -> bool, fn(&mut T, bool, &mut Context<T>));
+
+/// Reads and writes a choice held in the preferences entity.
+type Choice<T> = (
+    fn(&AppSettings) -> T,
+    fn(&mut AppSettings, T, &mut Context<AppSettings>),
+);

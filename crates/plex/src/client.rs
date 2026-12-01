@@ -391,11 +391,13 @@ impl PlexClient {
             album: item.parent_title.unwrap_or_default(),
             album_id: item.parent_rating_key.filter(|id| !id.is_empty()),
             cover,
-            duration: Duration::from_millis(item.duration.unwrap_or(0)),
-            added_at: item.added_at,
+            duration: item.duration.map(Duration::from_millis),
+            added_at: item
+                .added_at
+                .and_then(|seconds| music::Timestamp::from_second(seconds).ok()),
             added_by: None,
             playcount: item.view_count,
-            popularity: 0,
+            popularity: None,
             explicit: false,
             track_number: item.index.unwrap_or(0),
             disc_number: item.parent_index.unwrap_or(1).max(1),
@@ -438,10 +440,11 @@ impl PlexClient {
             name: item.title,
             artists: artist,
             artist_refs,
-            year,
-            track_count: item.leaf_count.unwrap_or(0),
+            track_count: item.leaf_count,
             copyrights: Vec::new(),
-            added_at: item.added_at,
+            added_at: item
+                .added_at
+                .and_then(|seconds| music::Timestamp::from_second(seconds).ok()),
         }
     }
 
@@ -450,7 +453,9 @@ impl PlexClient {
             cover: self.image(item.thumb.as_deref(), 300),
             id: item.rating_key,
             name: item.title,
-            added_at: item.added_at,
+            added_at: item
+                .added_at
+                .and_then(|seconds| music::Timestamp::from_second(seconds).ok()),
         }
     }
 
@@ -461,14 +466,16 @@ impl PlexClient {
             cover: self.image(item.composite.as_deref(), 300),
             id: item.rating_key,
             name: item.title,
-            owner_id: self.inner.stored.user.id.clone(),
+            owner_id: Some(self.inner.stored.user.id.clone()),
             owner,
             owned: true,
-            collaborative: false,
+            can_edit_tracks: !item.smart,
             blend: false,
-            public: false,
-            track_count: item.leaf_count.unwrap_or(0),
-            modified_at: item.updated_at,
+            public: Some(false),
+            track_count: item.leaf_count,
+            modified_at: item
+                .updated_at
+                .and_then(|seconds| music::Timestamp::from_second(seconds).ok()),
             read_only: item.smart,
         }
     }
@@ -1148,8 +1155,8 @@ impl MusicApi for PlexClient {
         let item = item.with_context(|| format!("cannot load the album {album_id}"))?;
         let tracks = tracks.with_context(|| format!("cannot load the tracks of {album_id}"))?;
         let mut album = self.album(item);
-        if album.track_count == 0 {
-            album.track_count = tracks.len() as u32;
+        if album.track_count.unwrap_or(0) == 0 {
+            album.track_count = Some(tracks.len() as u32);
         }
         Ok(AlbumDetail { album, tracks })
     }
@@ -1206,8 +1213,8 @@ impl MusicApi for PlexClient {
             .map(|item| self.track(item))
             .collect();
         let mut playlist = self.playlist_card(item);
-        if playlist.track_count == 0 {
-            playlist.track_count = tracks.len() as u32;
+        if playlist.track_count.unwrap_or(0) == 0 {
+            playlist.track_count = Some(tracks.len() as u32);
         }
         if playlist.cover.is_none() {
             playlist.cover = tracks.iter().find_map(|track| track.cover.clone());
@@ -1349,7 +1356,7 @@ impl MusicApi for PlexClient {
             .into_iter()
             .filter(|item| item.last_viewed_at.is_some())
             .take(10)
-            .map(|item| GenreItem::Track(self.track(item)))
+            .map(|item| GenreItem::track(self.track(item)))
             .collect();
         let played = self
             .ordered(ALBUMS, "lastViewedAt:desc", HOME_ALBUMS)

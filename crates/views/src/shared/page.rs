@@ -1,21 +1,48 @@
 use std::collections::HashMap;
 
 use gpui::prelude::*;
-use gpui::{App, Div, Entity, Pixels, Window, div, px};
+use gpui::{AnyElement, App, Div, ElementId, Entity, Pixels, Window, div, px};
 
 use state::{AppSettings, FilterValue, Playback};
-use ui::ActiveTheme as _;
 use ui::{
-    Filter, FilterChange, Listing, Scrollbar, Table, TableSource, TableState, Viewport, scrolled,
+    ActiveTheme as _, Button, Filter, FilterChange, FilterKind, Listing, Scrollbar, Table,
+    TableSource, TableState, Viewport, scrolled,
 };
 
 use crate::chrome::Chrome;
 use crate::shared::cells;
 use crate::shared::tracks::{self, TrackSource};
 
-/// The width of the border around a framed table, which starts its rows this much lower than
-/// the box the page measures the scroll from.
 const TABLE_BORDER: Pixels = px(1.);
+
+/// Places a page heading and its controls in one consistent row.
+pub(crate) fn row(leading: impl IntoElement, trailing: impl IntoElement) -> AnyElement {
+    div()
+        .flex()
+        .w_full()
+        .min_w_0()
+        .items_center()
+        .gap_x_4()
+        .justify_between()
+        .child(leading)
+        .child(trailing)
+        .into_any_element()
+}
+
+/// Creates a small directional button used by paged decks and horizontal shelves.
+pub(crate) fn arrow_button(id: impl Into<ElementId>, previous: bool) -> Button {
+    Button::new(id)
+        .small()
+        .outline()
+        .icon(match previous {
+            true => "icons/chevron-left.svg",
+            false => "icons/chevron-right.svg",
+        })
+        .tooltip(match previous {
+            true => "common-previous",
+            false => "common-next",
+        })
+}
 
 pub(crate) fn store(
     settings: &Entity<AppSettings>,
@@ -46,25 +73,35 @@ pub(crate) fn snapshot(
 ) -> HashMap<String, FilterValue> {
     let mut stored = into;
     for axis in axes {
-        match axis {
-            Filter::Range(axis) if axis.whole() => {
-                stored.remove(axis.key);
+        let value = match axis.kind {
+            FilterKind::Range(range) => {
+                (!range.whole()).then_some(FilterValue::Range(range.value.0, range.value.1))
             }
-            Filter::Range(axis) => {
-                stored.insert(
-                    axis.key.to_owned(),
-                    FilterValue::Range(axis.value.0, axis.value.1),
-                );
+            FilterKind::Flag(on) => on.then_some(FilterValue::Flag(true)),
+            FilterKind::Choice(options) => {
+                let picked: Vec<_> = options
+                    .into_iter()
+                    .filter(|option| option.on)
+                    .map(|option| option.id.to_string())
+                    .collect();
+                (!picked.is_empty()).then_some(FilterValue::Choice(picked))
             }
-            Filter::Flag(axis) if axis.on => {
-                stored.insert(axis.key.to_owned(), FilterValue::Flag(true));
-            }
-            Filter::Flag(axis) => {
-                stored.remove(axis.key);
-            }
-        }
+        };
+        match value {
+            Some(value) => stored.insert(axis.key.to_owned(), value),
+            None => stored.remove(axis.key),
+        };
     }
     stored
+}
+
+/// Clears saved filter axes, including ones not currently offered, while keeping text search.
+pub(crate) fn clear_filters(settings: &Entity<AppSettings>, key: &str, cx: &mut App) {
+    settings.update(cx, |settings, cx| {
+        let mut filters = settings.filters(key).unwrap_or_default();
+        filters.retain(|_, value| matches!(value, FilterValue::Text(_)));
+        settings.set_filters(key, filters, cx);
+    });
 }
 
 /// Applies the stored axes a table has not narrowed itself yet. Ranges clamp to the current
@@ -81,27 +118,29 @@ pub(crate) fn restore(
         return;
     };
     for axis in table.filters(cx) {
-        match axis {
-            Filter::Range(axis) => {
-                let Some(FilterValue::Range(low, high)) = stored.get(axis.key) else {
-                    continue;
-                };
+        let key = axis.key;
+        match (axis.kind, stored.get(key)) {
+            (FilterKind::Range(range), Some(FilterValue::Range(low, high))) => {
                 let value = (
-                    low.clamp(axis.bounds.0, axis.bounds.1),
-                    high.clamp(axis.bounds.0, axis.bounds.1),
+                    low.clamp(range.bounds.0, range.bounds.1),
+                    high.clamp(range.bounds.0, range.bounds.1),
                 );
-                if value != axis.bounds {
-                    table.filter(FilterChange::Range(axis.key, value), cx);
+                if value != range.bounds && value != range.value {
+                    table.filter(FilterChange::Range(key, Some(value)), cx);
                 }
             }
-            Filter::Flag(axis) => {
-                let Some(FilterValue::Flag(on)) = stored.get(axis.key) else {
-                    continue;
-                };
-                if *on != axis.on {
-                    table.filter(FilterChange::Flag(axis.key, *on), cx);
+            (FilterKind::Flag(on), Some(FilterValue::Flag(wanted))) if on != *wanted => {
+                table.filter(FilterChange::Flag(key, *wanted), cx);
+            }
+            (FilterKind::Choice(options), Some(FilterValue::Choice(picked))) => {
+                for option in options {
+                    let wanted = picked.iter().any(|id| option.id == id.as_str());
+                    if wanted != option.on {
+                        table.filter(FilterChange::Choice(key, option.id, wanted), cx);
+                    }
                 }
             }
+            _ => {}
         }
     }
 }
@@ -146,14 +185,7 @@ pub(crate) fn play_or_toggle(
     }
 }
 
-pub(crate) fn resize(
-    table: &dyn Listing,
-    width: &mut Pixels,
-    inset: Pixels,
-    window: &Window,
-    cx: &mut App,
-) {
-    let next = cells::content_width(window, reserved(inset), cx);
+pub(crate) fn resize(table: &dyn Listing, width: &mut Pixels, next: Pixels, cx: &mut App) {
     if (next - *width).abs() < px(0.5) {
         return;
     }
@@ -223,6 +255,39 @@ pub(crate) fn viewport(
         .map(|bounds| bounds.size.height)
         .unwrap_or_default();
     let visible = scroll.bounds().size.height;
-
     Viewport::measured(scrolled(scroll) - inset - hero, visible, window).covered(Chrome::bottom(cx))
+}
+
+/// Reveals the compact header as the full hero scrolls away, keeping table and snap targets below it.
+pub(crate) fn sticky(bar: &Entity<ui::Scrollbar>, cx: &App) -> Pixels {
+    let bar = bar.read(cx);
+    let scroll = bar.scroll();
+    let height = cx.theme().metrics.control + cx.theme().metrics.pad * 2.;
+    let hero = scroll.bounds_for_item(0).map(|bounds| bounds.size.height);
+    let shown = hero.is_some_and(|hero| scrolled(scroll) + height >= hero);
+    let height = match shown {
+        true => height,
+        false => Pixels::ZERO,
+    };
+    bar.anchors().set_inset(height);
+    height
+}
+
+/// The shared surface for a compact page header, above the sticky table headings.
+pub(crate) fn header(content: impl IntoElement, inset: Pixels, cx: &App) -> Div {
+    ui::popover_surface(
+        div()
+            .absolute()
+            .top_0()
+            .left(inset)
+            .right(inset)
+            .px(cx.theme().metrics.pad)
+            .rounded_tl(cx.theme().radius)
+            .rounded_tr(cx.theme().radius)
+            .min_w_0()
+            .overflow_hidden()
+            .occlude(),
+        cx,
+    )
+    .child(content)
 }

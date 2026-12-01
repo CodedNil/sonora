@@ -13,6 +13,7 @@ engine.workspace = true
 fastrand.workspace = true
 futures.workspace = true
 log.workspace = true
+tracing.workspace = true
 music.workspace = true
 reqwest.workspace = true
 rodio.workspace = true

@@ -5,9 +5,10 @@
 use std::collections::{HashMap, HashSet};
 use std::time::Duration;
 
+pub(crate) use music::json_id as id;
 use music::{
-    Album, ArtistRef, Genre, GenreItem, GenreSection, Playlist, ReleaseType, SavedArtist, Track,
-    calendar,
+    Album, ArtistProfile, ArtistRef, Genre, GenreItem, GenreSection, Playlist, ReleaseType,
+    SavedArtist, Track,
 };
 use serde_json::Value;
 
@@ -49,15 +50,6 @@ struct Twin {
     main_artist: String,
     release_date: String,
     tracks: u64,
-}
-
-/// An id, spelled as a number or as a string.
-pub fn id(value: &Value) -> Option<String> {
-    value
-        .as_str()
-        .map(str::to_owned)
-        .or_else(|| value.as_i64().map(|number| number.to_string()))
-        .filter(|id| !id.is_empty() && id != "0")
 }
 
 /// The string under `key`, if there is a non-empty one.
@@ -156,23 +148,17 @@ pub fn track(wrapper: &Value) -> Option<Track> {
         album_artist: String::new(),
         album_id: album.get("id").and_then(self::id),
         cover: image(text(album, "cover"), COVER),
-        duration: Duration::from_secs(number(value, "duration").unwrap_or(0)),
+        duration: number(value, "duration").map(Duration::from_secs),
         added_at: added(wrapper),
-        added_by: None,
         release_date: text(album, "releaseDate").and_then(music::ReleaseDate::parse),
-        playcount: None,
-        popularity: count(value, "popularity").unwrap_or(0),
+        popularity: count::<u32>(value, "popularity").map(|value| value.min(100) as u8),
         explicit: value
             .get("explicit")
             .and_then(Value::as_bool)
             .unwrap_or(false),
         track_number: count(value, "trackNumber").unwrap_or(0),
         disc_number: count(value, "volumeNumber").unwrap_or(1),
-        isrc: None,
-        tags: Vec::new(),
-        languages: Vec::new(),
-        credits: Vec::new(),
-        ..Track::default()
+        ..Default::default()
     })
 }
 
@@ -202,11 +188,7 @@ pub fn album(wrapper: &Value) -> Option<Album> {
             Some("COMPILATION") => ReleaseType::Compilation,
             _ => ReleaseType::Album,
         },
-        year: release_date
-            .get(..4)
-            .and_then(|year| year.parse().ok())
-            .unwrap_or(0),
-        track_count: count(value, "numberOfTracks").unwrap_or(0),
+        track_count: count(value, "numberOfTracks"),
         release_date: music::ReleaseDate::parse(release_date),
         label: String::new(),
         copyrights: text(value, "copyright")
@@ -332,6 +314,15 @@ pub fn artist_list(page: &Value) -> Vec<SavedArtist> {
     items(page).iter().filter_map(artist).collect()
 }
 
+/// The profile shared by an artist page and the smaller song-details profile.
+pub fn artist_profile(value: &Value, biography: Option<String>) -> ArtistProfile {
+    ArtistProfile {
+        name: text(value, "name").unwrap_or_default().to_owned(),
+        cover_large: image(text(value, "picture"), PORTRAIT_LARGE),
+        biography,
+    }
+}
+
 /// A genre out of `/genres`. Its id is the path Tidal lists the genre's music under.
 pub fn genre(value: &Value) -> Option<Genre> {
     Some(Genre {
@@ -429,7 +420,7 @@ fn page_card(kind: &str, item: &Value, user_id: &str) -> Option<GenreItem> {
         "MIX_LIST" => mix(item).map(GenreItem::Playlist),
         "TRACK_LIST" => track(item)
             .filter(|track| track.playable)
-            .map(GenreItem::Track),
+            .map(GenreItem::track),
         "ARTIST_LIST" => artist(item).map(GenreItem::Artist),
         _ => None,
     }
@@ -463,24 +454,22 @@ pub fn playlist(wrapper: &Value, user_id: &str) -> Option<Playlist> {
         .or_else(|| editorial.then_some("TIDAL"))
         .unwrap_or_default()
         .to_owned();
+    let owned = !user_id.is_empty() && owner_id == user_id;
     let modified_at = text(value, "lastUpdated")
         .or_else(|| text(value, "created"))
-        .and_then(calendar::seconds);
+        .and_then(music::parse_timestamp);
     Some(Playlist {
         revision: None,
         name: text(value, "title").unwrap_or_default().to_owned(),
-        owned: !user_id.is_empty() && owner_id == user_id,
+        owned,
         owner,
-        owner_id,
-        collaborative: false,
+        owner_id: (!owner_id.is_empty()).then_some(owner_id),
+        can_edit_tracks: owned,
         blend: false,
-        public: value
-            .get("publicPlaylist")
-            .and_then(Value::as_bool)
-            .unwrap_or(false),
+        public: value.get("publicPlaylist").and_then(Value::as_bool),
         cover: image(text(value, "squareImage"), SQUARE)
             .or_else(|| image(text(value, "image"), SQUARE)),
-        track_count: count(value, "numberOfTracks").unwrap_or(0),
+        track_count: count(value, "numberOfTracks"),
         modified_at,
         id,
         read_only: false,
@@ -501,11 +490,7 @@ pub fn credit(playlist: &mut Playlist, listener: &str) {
 pub fn mix(value: &Value) -> Option<Playlist> {
     let id = value.get("id").and_then(id)?;
     let title = text(value, "title")
-        .or_else(|| {
-            value
-                .get("titleTextInfo")
-                .and_then(|info| text(info, "text"))
-        })?
+        .or_else(|| text(value.get("titleTextInfo")?, "text"))?
         .to_owned();
     let cover = value
         .get("images")
@@ -524,16 +509,10 @@ pub fn mix(value: &Value) -> Option<Playlist> {
         name: title,
         // Tidal makes every mix. Its subtitles say so in a sentence, or describe the mix.
         owner: "TIDAL".to_owned(),
-        owner_id: String::new(),
-        owned: false,
-        collaborative: false,
-        blend: false,
-        public: true,
+        public: Some(true),
         cover,
         // A mix's listing carries no count, and only its page says how many tracks it holds.
-        track_count: 0,
-        modified_at: None,
-        read_only: false,
+        ..Default::default()
     })
 }
 
@@ -559,11 +538,11 @@ pub fn plain_bio(text: &str) -> String {
 }
 
 /// When a wrapped item was added, as seconds since the epoch.
-fn added(wrapper: &Value) -> Option<i64> {
+fn added(wrapper: &Value) -> Option<music::Timestamp> {
     text(wrapper, "created")
         .or_else(|| text(wrapper, "dateAdded"))
         .or_else(|| text(unwrap(wrapper), "dateAdded"))
-        .and_then(calendar::seconds)
+        .and_then(music::parse_timestamp)
 }
 
 /// The artists of a track or an album, as one line to show and as links.
@@ -576,22 +555,13 @@ fn artists_of(value: &Value) -> (String, Vec<ArtistRef>) {
             .map(std::slice::from_ref)
             .unwrap_or_default(),
     };
-    let refs: Vec<ArtistRef> = list
-        .iter()
-        .filter_map(|artist| {
-            Some(ArtistRef {
-                name: text(artist, "name")?.to_owned(),
-                id: artist.get("id").and_then(id),
-                channel: false,
-            })
+    ArtistRef::credits(list.iter().filter_map(|artist| {
+        Some(ArtistRef {
+            channel: false,
+            name: text(artist, "name")?.to_owned(),
+            id: artist.get("id").and_then(id),
         })
-        .collect();
-    let names = refs
-        .iter()
-        .map(|artist| artist.name.as_str())
-        .collect::<Vec<_>>()
-        .join(", ");
-    (names, refs)
+    }))
 }
 
 /// Text lowercased with its runs of whitespace made single spaces, for comparing names.

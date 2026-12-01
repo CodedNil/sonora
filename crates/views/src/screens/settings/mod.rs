@@ -174,7 +174,6 @@ enum Slot {
     Motion,
     Pace,
     Saver,
-    AdaptiveMenu,
     Version,
     Updates,
     AutoUpdate,
@@ -277,6 +276,8 @@ pub struct SettingsView {
     /// Where a lyrics source dragged over the priority list would land, as a gap between the
     /// enabled sources. `None` while the drop would leave the order as it is.
     lyrics_drop_gap: Option<usize>,
+    lyrics_drag: Option<String>,
+    lyrics_motion: ui::ReorderMotion,
     scrollbar: Entity<Scrollbar>,
     /// The page that opened a drill-in and where its tab was scrolled, so the way back to that
     /// page or to the drill-in's parent lands there again.
@@ -526,6 +527,8 @@ impl SettingsView {
             marked: None,
             keep_search: false,
             lyrics_drop_gap: None,
+            lyrics_drag: None,
+            lyrics_motion: ui::ReorderMotion::default(),
             scrollbar: cx.new(|_| Scrollbar::new(ScrollHandle::new()).watching(me)),
             drilled_from: None,
             layout_revision: 0,
@@ -1011,10 +1014,13 @@ impl SettingsView {
             Slot::Accounts => {
                 let detail = t!("settings-accounts-detail");
                 let names = self.account_words(cx);
-                (t!("settings-accounts"), format!("{detail} {names}").into())
+                (
+                    t!("settings-group-services"),
+                    format!("{detail} {names}").into(),
+                )
             }
             Slot::LocalFolder => (
-                t!("settings-music-folders"),
+                t!("settings-page-music-folders"),
                 match self.session.read(cx).local_paths().is_empty() {
                     true => t!("settings-local-folder-empty"),
                     false => SharedString::default(),
@@ -1136,10 +1142,6 @@ impl SettingsView {
                 t!("settings-controls-side"),
                 t!("settings-controls-side-detail"),
             ),
-            Slot::AdaptiveMenu => (
-                t!("settings-adaptive-menu"),
-                t!("settings-adaptive-menu-detail"),
-            ),
             Slot::Normalisation => (
                 t!("settings-normalisation"),
                 t!("settings-normalisation-detail"),
@@ -1156,7 +1158,7 @@ impl SettingsView {
             Slot::CacheSize => (t!("settings-cache-size"), t!("settings-cache-size-detail")),
             Slot::CacheUsage => (t!("settings-space-used"), t!("settings-cache-used-detail")),
             Slot::DownloadsUsage => (
-                t!("settings-space-used"),
+                t!("settings-cache-used"),
                 t!("settings-downloads-used-detail"),
             ),
             Slot::OfflineMode => (
@@ -1204,7 +1206,7 @@ impl SettingsView {
                 .into(),
             ),
             Slot::LyricsSources => (
-                t!("settings-lyrics-sources"),
+                t!("settings-page-lyrics-sources"),
                 t!("settings-lyrics-providers-detail"),
             ),
             Slot::LyricsPriority => (
@@ -1318,10 +1320,18 @@ impl SettingsView {
             Slot::Entries => self.entries_row(cx),
             Slot::RowSize => self.row_size_row(cx),
             Slot::Language => self.language_row(cx),
-            Slot::Tray => self.tray_row(cx),
-            Slot::TrayIcon => self.tray_icon_row(cx),
-            Slot::NowPlayingOnFileOpen => self.now_playing_on_file_open_row(cx),
-            Slot::TaskbarProgress => self.taskbar_progress_row(cx),
+            Slot::Tray => self.toggle_row(
+                "settings-close-to-tray",
+                &self.settings,
+                (AppSettings::close_to_tray, AppSettings::set_close_to_tray),
+                cx,
+            ),
+            Slot::TrayIcon => self.toggle_row(
+                "settings-tray-icon",
+                &self.settings,
+                (AppSettings::tray_icon, AppSettings::set_tray_icon),
+                cx,
+            ),
             Slot::Accounts => div().into_any_element(),
             Slot::AccountsLink => self.accounts_link_row(cx),
             Slot::LocalFolder => self.local_folder_row(cx),
@@ -1354,12 +1364,29 @@ impl SettingsView {
             #[cfg(any(target_os = "linux", target_os = "freebsd"))]
             Slot::ServerSideDecorations => self.server_side_decorations_row(cx),
             #[cfg(not(any(target_os = "linux", target_os = "freebsd")))]
-            Slot::Decorations => self.decorations_row(cx),
+            Slot::Decorations => self.toggle_row(
+                "settings-window-controls",
+                &self.settings,
+                (
+                    AppSettings::window_controls,
+                    AppSettings::set_window_controls,
+                ),
+                cx,
+            ),
             #[cfg(not(target_os = "macos"))]
             Slot::Side => self.side_row(window, cx),
-            Slot::AdaptiveMenu => self.adaptive_menu_row(cx),
-            Slot::Normalisation => self.playback_row(cx),
-            Slot::Gapless => self.gapless_row(cx),
+            Slot::Normalisation => self.toggle_row(
+                "settings-normalisation",
+                &self.settings,
+                (AppSettings::normalisation, AppSettings::set_normalisation),
+                cx,
+            ),
+            Slot::Gapless => self.toggle_row(
+                "settings-gapless",
+                &self.settings,
+                (AppSettings::gapless, AppSettings::set_gapless),
+                cx,
+            ),
             Slot::SponsorBlock => self.sponsorblock_row(cx),
             Slot::KeepTracks => self.keep_tracks_row(cx),
             Slot::CacheSize => self.cache_size_row(cx),
@@ -1371,7 +1398,12 @@ impl SettingsView {
             Slot::StreamFormat => self.stream_format_row(cx),
             Slot::StreamBitrate => self.stream_bitrate_row(cx),
             Slot::Sleep => self.sleep_row(cx),
-            Slot::StayAwake => self.stay_awake_row(cx),
+            Slot::StayAwake => self.toggle_row(
+                "settings-stay-awake",
+                &self.settings,
+                (AppSettings::stay_awake, AppSettings::set_stay_awake),
+                cx,
+            ),
             Slot::OutputDevice => self.output_device_row(cx),
             Slot::OutputFailure => self.output_failure_row(cx),
             Slot::SampleRate => self.sample_rate_row(cx),
@@ -1381,12 +1413,20 @@ impl SettingsView {
             Slot::Soloist => self.soloist_row(cx),
             Slot::Equalizer => self.equalizer_row(cx),
             Slot::LyricsSources => self.lyrics_sources_row(cx),
-            Slot::LyricsPriority => self.lyrics_priority(cx),
+            Slot::LyricsPriority => self.lyrics_priority(window, cx),
             Slot::WordSyncedFirst => self.word_synced_first_row(cx),
             Slot::Lyrics => self.lyrics_row(cx),
             Slot::Karaoke => self.karaoke_lyrics_row(cx),
             Slot::Romanized => self.romanized_lyrics_row(cx),
-            Slot::LyricsForLocal => self.lyrics_for_local_files_row(cx),
+            Slot::LyricsForLocal => self.toggle_row(
+                "settings-lyrics-for-local-files",
+                &self.settings,
+                (
+                    AppSettings::lyrics_for_local_files,
+                    AppSettings::set_lyrics_for_local_files,
+                ),
+                cx,
+            ),
             Slot::SpotifyConnect => self.spotify_connect_row(cx),
             Slot::SpotifyConnectName => self.spotify_connect_name_row(cx),
             Slot::SpotifyConnectCustom => self.spotify_connect_custom_row(cx),
@@ -1405,6 +1445,8 @@ impl SettingsView {
             Slot::Channel => self.channel_row(cx),
             Slot::Log => self.log_row(cx),
             Slot::License => self.license_row(cx),
+            Slot::NowPlayingOnFileOpen => self.now_playing_on_file_open_row(cx),
+            Slot::TaskbarProgress => self.taskbar_progress_row(cx),
             Slot::Source => self.source_row(cx),
         }
     }
@@ -1686,7 +1728,7 @@ impl SettingsView {
         let theme = *cx.theme();
         let hits = self.found(&self.query, cx);
         if hits.is_empty() {
-            let empty = t!("search-no-matches");
+            let empty = t!("common-no-matches");
             return div().child(
                 div()
                     .id("settings-results-empty")
@@ -1861,6 +1903,7 @@ impl Render for SettingsView {
         }
         if !cx.has_active_drag() {
             self.lyrics_drop_gap = None;
+            self.lyrics_drag = None;
         }
         self.load_fonts(cx);
 

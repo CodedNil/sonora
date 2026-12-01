@@ -93,6 +93,19 @@ impl InlineLinks {
         self
     }
 
+    /// Opens a linked item’s context menu without forwarding the click to its container.
+    pub fn on_menu(
+        mut self,
+        handler: impl Fn(SharedString, SharedString, &MouseDownEvent, &mut Window, &mut App) + 'static,
+    ) -> Self {
+        self.handlers.secondary = Some(Rc::new(move |link, event, window, cx| {
+            if let Some(value) = &link.value {
+                handler(value.clone(), link.label.clone(), event, window, cx);
+            }
+        }));
+        self
+    }
+
     pub fn on_click(mut self, handler: impl Fn(SharedString, &mut App) + 'static) -> Self {
         self.handlers.click = Some(Rc::new(handler));
         self

@@ -1,6 +1,6 @@
 use gpui::prelude::*;
 use gpui::{Context, ElementId, Hsla};
-use router::NavEntry;
+use router::{NavEntry, Place};
 use state::AppSettings;
 use ui::Button;
 
@@ -42,14 +42,27 @@ pub(crate) fn nav_icon(
         .lit(false, accent)
         .active(move |style| style.bg(accent))
 }
-
-/// Whether the sidebar shows `entry`. An optional row shows once the listener adds it, any other
-/// until they hide it.
+/// Whether the layout puts this entry in the sidebar.
 pub(crate) fn entry_shown(entry: NavEntry, settings: &AppSettings) -> bool {
-    match entry.optional() {
-        true => settings.nav_added(entry.id()),
-        false => settings.nav_shown(entry.id()),
-    }
+    entry_place(entry, settings) == Place::Sidebar
+}
+
+/// Resolves the stored placement, using the old optional-row setting for earlier configurations.
+pub(crate) fn entry_place(entry: NavEntry, settings: &AppSettings) -> Place {
+    settings
+        .nav_place(entry.id())
+        .and_then(|id| match (entry, id) {
+            (NavEntry::Settings, "top") => Some(Place::TopRight),
+            _ => Place::from_id(id),
+        })
+        .filter(|place| entry.places().contains(place))
+        .unwrap_or_else(|| {
+            if entry.optional() && settings.nav_added(entry.id()) {
+                Place::Sidebar
+            } else {
+                entry.default_place()
+            }
+        })
 }
 
 /// Shows or hides `entry` in the sidebar, the counterpart of `entry_shown`.
@@ -59,8 +72,6 @@ pub(crate) fn set_entry_shown(
     settings: &mut AppSettings,
     cx: &mut Context<AppSettings>,
 ) {
-    match entry.optional() {
-        true => settings.set_nav_added(entry.id(), shown, cx),
-        false => settings.set_nav_shown(entry.id(), shown, cx),
-    }
+    let place = if shown { Place::Sidebar } else { Place::Hidden };
+    settings.set_nav_place(entry.id(), place.id(), cx);
 }

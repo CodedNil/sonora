@@ -10,7 +10,7 @@ use super::{Group, Row, SettingsView, Slot};
 /// The views of the fullscreen player the visualizer can be drawn in, with the id each one's
 /// menu item goes by and the key of its name. `None` is the cover alone.
 const SCREENS: [(Option<SideTab>, &str, &str); 3] = [
-    (None, "visualizer-screen-cover", "fullscreen-artwork"),
+    (None, "visualizer-screen-cover", "common-artwork"),
     (
         Some(SideTab::Lyrics),
         "visualizer-screen-lyrics",
@@ -204,5 +204,6 @@ impl SettingsView {
                 }))
                 .into_any_element(),
         )
+        .into_any_element()
     }
 }

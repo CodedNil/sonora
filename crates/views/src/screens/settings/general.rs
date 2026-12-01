@@ -25,7 +25,6 @@ impl SettingsView {
                 .rows([Slot::Tray, Slot::TrayIcon, Slot::NowPlayingOnFileOpen])
                 .rows(taskbar_slots())
                 .rows([Slot::Saver]),
-            Group::new("settings-group-context-menus").rows([Slot::AdaptiveMenu]),
         ]
     }
 
@@ -140,11 +139,11 @@ impl SettingsView {
         let chosen = self.settings.read(cx).language().to_owned();
         let current = match Language::from_id(&chosen) {
             Some(language) => SharedString::from(language.label()),
-            None => t!("settings-language-system"),
+            None => t!("common-system"),
         };
 
         let asked = self.languages.query();
-        let entries = std::iter::once((i18n::AUTO, t!("settings-language-system")))
+        let entries = std::iter::once((i18n::AUTO, t!("common-system")))
             .chain(
                 Language::ALL
                     .into_iter()
@@ -158,7 +157,7 @@ impl SettingsView {
         let submitted = entries.clone();
 
         let picker = Picker::new(LANGUAGES, &self.popovers, current)
-            .name(t!("settings-language"))
+            .name(t!("common-language"))
             .width(Picker::WIDE)
             .menu(self.languages.menu("languages-menu", Picker::WIDE))
             .items(entries.into_iter().enumerate().map(|(place, (id, label))| {
@@ -191,7 +190,7 @@ impl SettingsView {
             cx,
         );
 
-        self.row(t!("settings-language"), picker.into_any_element())
+        self.row(t!("common-language"), picker.into_any_element())
     }
 
     /// The frame cap of a window in the background as a stepper: minus caps it lower, plus
@@ -248,52 +247,9 @@ impl SettingsView {
             .detail(t!("settings-saver-detail"))
             .into_any_element()
     }
+}
 
-    pub(super) fn adaptive_menu_row(&self, cx: &mut Context<Self>) -> AnyElement {
-        let on = self.settings.read(cx).adaptive_menu();
-
-        self.row(
-            t!("settings-adaptive-menu"),
-            Switch::new("adaptive-menu", on)
-                .name(t!("settings-adaptive-menu"))
-                .on_click(cx.listener(move |this, _, _, cx| {
-                    this.settings
-                        .update(cx, |settings, cx| settings.set_adaptive_menu(!on, cx));
-                }))
-                .into_any_element(),
-        )
-    }
-
-    pub(super) fn tray_row(&self, cx: &mut Context<Self>) -> AnyElement {
-        let on = self.settings.read(cx).close_to_tray();
-
-        self.row(
-            t!("settings-close-to-tray"),
-            Switch::new("close-to-tray", on)
-                .name(t!("settings-close-to-tray"))
-                .on_click(cx.listener(move |this, _, _, cx| {
-                    this.settings
-                        .update(cx, |settings, cx| settings.set_close_to_tray(!on, cx));
-                }))
-                .into_any_element(),
-        )
-    }
-
-    pub(super) fn tray_icon_row(&self, cx: &mut Context<Self>) -> AnyElement {
-        let on = self.settings.read(cx).tray_icon();
-
-        self.row(
-            t!("settings-tray-icon"),
-            Switch::new("tray-icon", on)
-                .name(t!("settings-tray-icon"))
-                .on_click(cx.listener(move |this, _, _, cx| {
-                    this.settings
-                        .update(cx, |settings, cx| settings.set_tray_icon(!on, cx));
-                }))
-                .into_any_element(),
-        )
-    }
-
+impl SettingsView {
     pub(super) fn now_playing_on_file_open_row(&self, cx: &mut Context<Self>) -> AnyElement {
         let on = self.settings.read(cx).now_playing_on_file_open();
 

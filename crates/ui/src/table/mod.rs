@@ -16,6 +16,7 @@ use gpui::{
 use i18n::t;
 
 use crate::artwork::{PREFETCH_REACH, Prefetch};
+use crate::drag::ReorderMotion;
 use crate::drag::{Edge, drop_gap, drop_marker};
 use crate::filters::FilterChange;
 use crate::glass::{bar_surface, blurring, popover_surface};
@@ -155,6 +156,18 @@ pub trait TableSource: 'static {
 
     fn columns(&self) -> &'static [ColumnSpec<Self::Field>];
     fn rows(&self, cx: &App) -> usize;
+
+    /// Observes asynchronous data the source loads after its initial rows have arrived.
+    fn observe(&self, _cx: &mut Context<TableState<Self>>)
+    where
+        Self: Sized,
+    {
+    }
+
+    /// Requests data needed to sort the whole source, beyond the currently visible cells.
+    fn prepare(&self, _sorted: Option<Self::Field>, _cx: &mut App) {}
+    /// Drops derived data before a rebuild rereads the source rows.
+    fn invalidate(&mut self) {}
 
     fn populated(&self, _field: Self::Field, _cx: &App) -> bool {
         true
@@ -445,6 +458,7 @@ impl<S: TableSource> TableDelegate<S> {
     }
 
     fn rebuild(&mut self, cx: &App) {
+        self.source.invalidate();
         self.relayout(cx);
         self.reorder(cx);
     }
@@ -687,9 +701,14 @@ impl<S: TableSource> TableDelegate<S> {
             .columns()
             .iter()
             .filter(|spec| self.source.populated(spec.field, cx))
+            .filter(|spec| !matches!(spec.key, "title" | "name"))
+            .filter(|spec| !spec.header.is_empty() || spec.key == "cover")
             .map(|spec| Toggle {
                 key: spec.key,
-                label: spec.label(),
+                label: match spec.key {
+                    "cover" => i18n::t!("common-artwork"),
+                    _ => spec.label(),
+                },
                 visible: !self.layout.hides(spec),
             })
             .collect()
@@ -856,6 +875,7 @@ pub struct Toggle {
 
 #[derive(Clone, Copy, Default)]
 pub struct Viewport {
+    pub underlap: Pixels,
     pub top: Pixels,
     pub height: Pixels,
     /// The band at the bottom of the viewport that chrome such as a see-through player bar
@@ -871,6 +891,7 @@ impl Viewport {
     pub fn measured(top: Pixels, height: Pixels, window: &Window) -> Self {
         Self {
             top: top.max(Pixels::ZERO),
+            underlap: Pixels::ZERO,
             height: match height > Pixels::ZERO {
                 true => height,
                 false => window.viewport_size().height,
@@ -890,14 +911,14 @@ impl Viewport {
     }
 
     fn rows(&self, row: Pixels) -> usize {
-        (self.height / row).ceil().max(0.) as usize + OVERSCAN + OVERSCAN_ABOVE
+        ((self.height + self.underlap) / row).ceil().max(0.) as usize + OVERSCAN + OVERSCAN_ABOVE
     }
 
     /// The first row to draw: the one under the top edge of the viewport — the head's
     /// band counts as in view, since the head is see-through on a glass window — and
     /// `OVERSCAN_ABOVE` more before it.
     fn first(&self, head: Pixels, row: Pixels) -> usize {
-        let under_edge = ((self.top - head) / row).floor().max(0.) as usize;
+        let under_edge = ((self.top - self.underlap - head) / row).floor().max(0.) as usize;
         under_edge.saturating_sub(OVERSCAN_ABOVE)
     }
 }
@@ -910,6 +931,8 @@ struct ColumnResize {
 
 #[derive(Clone)]
 struct ColumnMove {
+    owner: gpui::EntityId,
+    key: &'static str,
     column: usize,
     origin: StdCell<Pixels>,
 }
@@ -957,9 +980,19 @@ impl OpenMenu {
     }
 }
 
+/// A column's original index, preview destination and pointer displacement during a drag.
+struct MovingColumn {
+    key: &'static str,
+    from: usize,
+    to: usize,
+    delta: Pixels,
+}
+
 pub struct TableState<S: TableSource> {
+    drop_gap: Option<usize>,
     delegate: TableDelegate<S>,
     viewport: Viewport,
+    anchors: Option<crate::ScrollAnchors>,
     corners: Corners<Pixels>,
     /// The corners the head rounds while it sits against the top of the viewport.
     stuck: Corners<Pixels>,
@@ -968,11 +1001,12 @@ pub struct TableState<S: TableSource> {
     /// The scrolling region the table sits in, which a page key glides instead of cutting to.
     bar: Option<Entity<Scrollbar>>,
     context_menu: Option<OpenMenu>,
-    moving: Option<(usize, usize)>,
-    sizing: Option<Sizing>,
+    moving: Option<MovingColumn>,
     column_menu: Option<Point<Pixels>>,
-    /// The gap a dragged row would land in, counted in displayed rows.
-    drop_gap: Option<usize>,
+    /// Absolute column positions let both headers and visible rows share one animation.
+    positions: ReorderMotion,
+    suppress_sort: bool,
+    sizing: Option<Sizing>,
 }
 
 impl<S: TableSource> EventEmitter<TableEvent> for TableState<S> {}
@@ -984,23 +1018,6 @@ impl<S: TableSource> Focusable for TableState<S> {
 }
 
 impl<S: TableSource> TableState<S> {
-    pub fn new(delegate: TableDelegate<S>, cx: &mut Context<Self>) -> Self {
-        Self {
-            delegate,
-            viewport: Viewport::default(),
-            corners: Corners::default(),
-            stuck: Corners::default(),
-            focus: cx.focus_handle(),
-            scroll: None,
-            bar: None,
-            context_menu: None,
-            moving: None,
-            sizing: None,
-            column_menu: None,
-            drop_gap: None,
-        }
-    }
-
     /// What a drag between rows does now. A sorted, searched or filtered table shows rows out
     /// of the source's order, so it moves nothing.
     fn row_moves(&self, cx: &App) -> RowMoves {
@@ -1068,8 +1085,28 @@ impl<S: TableSource> TableState<S> {
         }
     }
 
-    /// Hands the table the scrolling region it sits in, so a keyboard walk brings the row it
-    /// reaches into view and a page key glides there.
+    pub fn new(delegate: TableDelegate<S>, cx: &mut Context<Self>) -> Self {
+        delegate.source.observe(cx);
+        Self {
+            drop_gap: None,
+            delegate,
+            viewport: Viewport::default(),
+            anchors: None,
+            corners: Corners::default(),
+            stuck: Corners::default(),
+            focus: cx.focus_handle(),
+            scroll: None,
+            bar: None,
+            context_menu: None,
+            moving: None,
+            column_menu: None,
+            positions: ReorderMotion::default(),
+            suppress_sort: false,
+            sizing: None,
+        }
+    }
+
+    /// Hands the table the scrolling region it sits in for keyboard navigation.
     pub fn follow(mut self, bar: &Entity<Scrollbar>, cx: &App) -> Self {
         self.scroll = Some(bar.read(cx).scroll().clone());
         self.bar = Some(bar.clone());
@@ -1120,7 +1157,12 @@ impl<S: TableSource> TableState<S> {
     }
 
     fn deselect(&mut self, _: &Deselect, _: &mut Window, cx: &mut Context<Self>) {
-        if self.context_menu.take().is_some() {
+        if self.moving.take().is_some() {
+            cx.stop_propagation();
+            cx.notify();
+            return;
+        }
+        if self.column_menu.take().is_some() || self.context_menu.take().is_some() {
             cx.stop_propagation();
             cx.notify();
             return;
@@ -1505,6 +1547,7 @@ impl<S: TableSource> TableState<S> {
     }
 
     fn resize(&mut self, resize: &ColumnResize, to: Pixels, cx: &mut Context<Self>) {
+        self.suppress_sort = true;
         let start = match &self.sizing {
             Some(sizing) if sizing.column == resize.column => sizing.widths.clone(),
             _ => {
@@ -1543,17 +1586,77 @@ impl<S: TableSource> TableState<S> {
         cx.notify();
     }
 
+    /// Moves the whole visible column with the pointer while neighbours make room for its slot.
     fn move_column(&mut self, moved: &ColumnMove, to: Pixels, cx: &mut Context<Self>) {
-        let target = shifted(
-            &self.delegate.columns,
-            moved.column,
-            to - moved.origin.get(),
-        );
-        if self.moving == Some((moved.column, target)) {
+        let Some(column) = self.delegate.columns.get(moved.column) else {
+            return;
+        };
+        if column.spec.key != moved.key {
             return;
         }
-        self.moving = Some((moved.column, target));
+        let first = self
+            .delegate
+            .columns
+            .iter()
+            .take_while(|column| column.spec.anchored)
+            .count();
+        let start = self.delegate.offset(moved.column);
+        let end = self
+            .delegate
+            .columns
+            .iter()
+            .map(|column| column.width)
+            .sum::<Pixels>();
+        let delta = (to - moved.origin.get()).clamp(
+            self.delegate.offset(first) - start,
+            end - column.width - start,
+        );
+        let target = shifted(&self.delegate.columns, moved.column, delta);
+        self.suppress_sort = true;
+        self.moving = Some(MovingColumn {
+            key: moved.key,
+            from: moved.column,
+            to: target,
+            delta,
+        });
         cx.notify();
+    }
+
+    /// Steps shared column positions once per frame, keeping the held column under the pointer.
+    fn animate_columns(&mut self, window: &mut Window, cx: &App) {
+        let mut targets = Vec::new();
+        for (ix, column) in self.delegate.columns.iter().enumerate() {
+            let mut target = self.delegate.offset(ix);
+            let held = self.moving.as_ref().is_some_and(|moving| moving.from == ix);
+            if let Some(moving) = &self.moving {
+                let width = self.delegate.columns[moving.from].width;
+                if held {
+                    target += moving.delta;
+                } else if moving.from < ix && ix <= moving.to {
+                    target -= width;
+                } else if moving.to <= ix && ix < moving.from {
+                    target += width;
+                }
+            }
+            targets.push((column.spec.key.into(), target, held));
+        }
+        self.positions.animate(targets, window, cx);
+    }
+
+    /// The shared preview position of a header and all of its visible cells.
+    fn column_left(&self, ix: usize) -> Pixels {
+        self.positions
+            .position(self.delegate.columns[ix].spec.key, self.delegate.offset(ix))
+    }
+
+    /// Draws the held column last so its header and cells pass over their neighbours.
+    fn column_indices(&self) -> Vec<usize> {
+        let mut indices: Vec<_> = (0..self.delegate.columns.len()).collect();
+        if let Some(moving) = &self.moving {
+            indices.retain(|ix| *ix != moving.from);
+            indices.push(moving.from);
+        }
+        indices
     }
 
     fn toggle_column(&mut self, key: &str, cx: &mut Context<Self>) {
@@ -1591,7 +1694,7 @@ impl<S: TableSource> TableState<S> {
 
     fn finish_column_drag(&mut self, cx: &mut Context<Self>) {
         self.sizing = None;
-        let Some((from, to)) = self.moving.take() else {
+        let Some(MovingColumn { from, to, .. }) = self.moving.take() else {
             return;
         };
         if from == to {
@@ -1600,7 +1703,8 @@ impl<S: TableSource> TableState<S> {
         }
 
         let mut layout = self.delegate.layout.clone();
-        layout.order = reordered(&self.delegate.columns, from, to);
+        let reordered = reordered(&self.delegate.columns, from, to);
+        layout.reorder(self.delegate.source.columns(), &reordered);
         self.delegate.set_layout(layout, cx);
         cx.emit(TableEvent::LayoutChanged);
         cx.notify();
@@ -1614,7 +1718,6 @@ impl<S: TableSource> TableState<S> {
         cx: &mut Context<Self>,
     ) -> Div {
         let theme = *cx.theme();
-        let table = cx.entity().downgrade();
         let last = self.delegate.columns.len().saturating_sub(1);
         let heads: Vec<_> = self
             .delegate
@@ -1651,13 +1754,6 @@ impl<S: TableSource> TableState<S> {
                 )
             })
             .collect();
-        let marker = self.moving.and_then(|(from, to)| {
-            let column = self.delegate.columns.get(to)?;
-            (from != to).then(|| match to > from {
-                true => self.delegate.offset(to) + column.width,
-                false => self.delegate.offset(to),
-            })
-        });
         let handles: Vec<(usize, Pixels)> = self
             .delegate
             .columns
@@ -1668,9 +1764,15 @@ impl<S: TableSource> TableState<S> {
             .map(|(ix, _)| (ix, self.delegate.offset(ix + 1)))
             .collect();
 
+        let mut heads = heads;
+        heads.sort_by_key(|(ix, ..)| {
+            self.moving
+                .as_ref()
+                .is_some_and(|moving| moving.from == *ix)
+        });
+        let table = cx.entity().downgrade();
         div()
             .relative()
-            .flex()
             .flex_none()
             .h(head)
             .when_else(
@@ -1723,7 +1825,7 @@ impl<S: TableSource> TableState<S> {
                     direction,
                     movable,
                 )| {
-                    let dragged = self.moving.is_some_and(|(from, _)| from == ix);
+                    let dragged = self.moving.as_ref().is_some_and(|moving| moving.from == ix);
                     div()
                         .id(("head", ix))
                         .group(HEAD_GROUP)
@@ -1735,7 +1837,9 @@ impl<S: TableSource> TableState<S> {
                                 Sort::Descending => t!("table-sorted-descending"),
                             })
                         })
-                        .relative()
+                        .absolute()
+                        .top_0()
+                        .left(self.column_left(ix))
                         .flex()
                         .flex_none()
                         .items_center()
@@ -1755,7 +1859,10 @@ impl<S: TableSource> TableState<S> {
                                 .on_mouse_up(
                                     MouseButton::Left,
                                     cx.listener(move |this, _: &MouseUpEvent, _, cx| {
-                                        if this.moving.is_some() || this.sizing.is_some() {
+                                        if this.suppress_sort
+                                            || this.moving.is_some()
+                                            || this.sizing.is_some()
+                                        {
                                             return;
                                         }
                                         this.toggle_sort(ix, cx);
@@ -1771,22 +1878,21 @@ impl<S: TableSource> TableState<S> {
                                 })
                         })
                         .when(movable, |this| {
-                            this.on_drag_move(cx.listener(
-                                move |this, event: &DragMoveEvent<ColumnMove>, _, cx| {
-                                    let moved = event.drag(cx).clone();
-                                    if moved.column != ix {
-                                        return;
-                                    }
-                                    this.move_column(&moved, event.event.position.x, cx);
-                                },
-                            ))
-                            .on_drag(
+                            let table = table.clone();
+                            this.cursor_grab().on_drag(
                                 ColumnMove {
+                                    owner: cx.entity_id(),
+                                    key: self.delegate.columns[ix].spec.key,
                                     column: ix,
                                     origin: StdCell::new(Pixels::ZERO),
                                 },
-                                |moved, _, window, cx| {
+                                move |moved, _, window, cx| {
                                     moved.origin.set(window.mouse_position().x);
+                                    table
+                                        .update(cx, |this, cx| {
+                                            this.move_column(moved, window.mouse_position().x, cx)
+                                        })
+                                        .ok();
                                     cx.new(|_| Empty)
                                 },
                             )
@@ -1839,20 +1945,11 @@ impl<S: TableSource> TableState<S> {
                         })
                 },
             ))
-            .children(
-                handles
-                    .into_iter()
-                    .map(|(ix, edge)| resize_handle(ix, edge, cx)),
-            )
-            .when_some(marker, |this, marker| {
-                this.child(
-                    div()
-                        .absolute()
-                        .top_0()
-                        .bottom_0()
-                        .left(marker - px(1.))
-                        .w(px(2.))
-                        .bg(theme.foreground),
+            .when(self.moving.is_none(), |this| {
+                this.children(
+                    handles
+                        .into_iter()
+                        .map(|(ix, edge)| resize_handle(ix, edge, cx)),
                 )
             })
     }
@@ -1874,11 +1971,12 @@ impl<S: TableSource> TableState<S> {
         // Focus stays on the table while the arrow keys walk its rows, so the row they reached
         // claims the focus a screen reader reports.
         let caret = self.delegate.selected;
+        let columns = self.column_indices();
+
         let moves = self.row_moves(cx);
         let gap = self
             .drop_gap
             .filter(|_| moves == RowMoves::On && cx.has_active_drag());
-
         let mut rows: Vec<AnyElement> = (first..last)
             .map(|slot| {
                 let display = match self.delegate.at_slot(slot) {
@@ -1897,7 +1995,9 @@ impl<S: TableSource> TableState<S> {
                 let selected = marked.contains(&row);
                 let playing = self.delegate.source.playing(row, cx);
                 let stacked = self.delegate.stacked();
-                let cells: Vec<AnyElement> = (0..self.delegate.columns.len())
+                let cells: Vec<AnyElement> = columns
+                    .iter()
+                    .copied()
                     .map(|ix| {
                         let column = &self.delegate.columns[ix];
                         let cell = Cell {
@@ -1911,7 +2011,16 @@ impl<S: TableSource> TableState<S> {
                             stacked,
                             sectioned,
                         };
-                        self.delegate.source.cell(cell, cx)
+                        let held = self.moving.as_ref().is_some_and(|moving| moving.from == ix);
+                        div()
+                            .absolute()
+                            .top_0()
+                            .left(self.column_left(ix))
+                            .w(column.width)
+                            .h_full()
+                            .when(held, |this| this.bg(theme.table_active))
+                            .child(self.delegate.source.cell(cell, cx))
+                            .into_any_element()
                     })
                     .collect();
 
@@ -2265,7 +2374,22 @@ fn headings<S: TableSource>(source: &S, order: &[usize], cx: &App) -> Vec<Headin
 
 impl<S: TableSource> Render for TableState<S> {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        self.delegate
+            .source
+            .prepare(self.delegate.sort.map(|(field, _)| field), cx);
         self.delegate.measure(window, cx);
+        if self.moving.as_ref().is_some_and(|moving| {
+            !cx.has_active_drag()
+                || self
+                    .delegate
+                    .columns
+                    .get(moving.from)
+                    .is_none_or(|column| column.spec.key != moving.key)
+        }) {
+            self.moving = None;
+        }
+        self.animate_columns(window, cx);
+        let column_menu = self.column_menu.map(|at| self.column_menu(at, cx));
 
         let metrics = cx.theme().metrics;
         let row = snapped(self.delegate.row_height(metrics), window);
@@ -2293,7 +2417,11 @@ impl<S: TableSource> Render for TableState<S> {
             true => pinned + top.top_left.max(top.top_right).min(head),
             false => pinned + head,
         };
-        let column_menu = self.column_menu.map(|at| self.column_menu(at, cx));
+        let playing = self
+            .delegate
+            .order
+            .iter()
+            .position(|row| self.delegate.source.playing(*row, cx));
         let context_menu = self.context_menu.clone().and_then(|open| {
             let visible = self.delegate.visible();
             self.delegate
@@ -2308,12 +2436,57 @@ impl<S: TableSource> Render for TableState<S> {
         });
 
         div()
+            .when_some(self.anchors.clone(), |this, anchors| {
+                let first = self.viewport.first(head, row);
+                let last = (first + self.viewport.rows(row)).min(self.delegate.order.len());
+                let id = gpui::SharedString::from(format!("table-{}", cx.entity_id().as_u64()));
+                this.on_children_prepainted(move |bounds, window, cx| {
+                    if let Some(bounds) = bounds.first() {
+                        let top = bounds.top() - masked;
+                        let position = playing.map(|display| {
+                            anchors.content_position(top + head + row * (display as f32 + 0.5))
+                        });
+                        if anchors.set_marker(position, cx) {
+                            window.refresh();
+                        }
+                        for display in first..last {
+                            anchors.record(
+                                (id.clone(), display),
+                                top + row * display as f32,
+                                Pixels::ZERO,
+                            );
+                        }
+                    }
+                })
+            })
             // The table has to be a node for the row the arrow keys reached to claim focus.
             .id("table")
             .role(gpui::accesskit::Role::Table)
             .aria_row_count(self.delegate.row_count())
             .aria_column_count(self.delegate.columns.len())
             .key_context(TABLE_CONTEXT)
+            .capture_any_mouse_down(cx.listener(|this, event: &MouseDownEvent, _, _| {
+                if event.button == MouseButton::Left {
+                    this.suppress_sort = false;
+                }
+            }))
+            .on_drag_move(
+                cx.listener(|this, event: &DragMoveEvent<ColumnMove>, _, cx| {
+                    let moved = event.drag(cx).clone();
+                    if moved.owner != cx.entity_id() {
+                        return;
+                    }
+                    this.move_column(&moved, event.event.position.x, cx);
+                }),
+            )
+            .on_mouse_up(
+                MouseButton::Left,
+                cx.listener(|this, _: &MouseUpEvent, _, cx| this.finish_column_drag(cx)),
+            )
+            .on_mouse_up_out(
+                MouseButton::Left,
+                cx.listener(|this, _: &MouseUpEvent, _, cx| this.finish_column_drag(cx)),
+            )
             .track_focus(&self.focus)
             .on_action(cx.listener(Self::select_next))
             .on_action(cx.listener(Self::select_previous))
@@ -2425,6 +2598,9 @@ impl<S: TableSource> InteractiveElement for Table<S> {
 
 impl<S: TableSource> RenderOnce for Table<S> {
     fn render(mut self, window: &mut Window, cx: &mut App) -> impl IntoElement {
+        let overrides = std::mem::take(self.base.style());
+        self.base = self.base.rounded(cx.theme().radius);
+        self.base.style().refine(&overrides);
         let corners = radii(self.base.style(), window.rem_size());
         let stuck = self.stuck;
         self.state.update(cx, |state, _| {
@@ -2479,6 +2655,8 @@ pub trait Listing {
     fn set_width(&self, width: Pixels, cx: &mut App);
     fn set_query(&self, query: &str, cx: &mut App);
     fn set_viewport(&self, viewport: Viewport, cx: &mut App);
+    /// Shares the enclosing scroller’s magnetic measurements with virtualized rows.
+    fn set_anchors(&self, anchors: crate::ScrollAnchors, cx: &mut App);
     fn rebuild(&self, cx: &mut App);
     fn refresh(&self, cx: &mut App);
     fn element(&self) -> AnyElement;
@@ -2584,6 +2762,11 @@ impl<S: TableSource> Listing for Entity<TableState<S>> {
 
     fn set_viewport(&self, viewport: Viewport, cx: &mut App) {
         self.update(cx, |table, _| table.set_viewport(viewport));
+    }
+
+    fn set_anchors(&self, anchors: crate::ScrollAnchors, cx: &mut App) {
+        anchors.set_table(true);
+        self.update(cx, |table, _| table.anchors = Some(anchors));
     }
 
     fn rebuild(&self, cx: &mut App) {

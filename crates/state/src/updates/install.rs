@@ -3,6 +3,8 @@ use std::mem::DropGuard;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::OnceLock;
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+use tracing::warn;
 
 use anyhow::{Context as _, Result};
 
@@ -380,7 +382,7 @@ fn swap_bundle(staged: &Path, bundle: &Path) -> Result<()> {
     std::fs::rename(staged, bundle).context("cannot put the new version in place")?;
     let retired = DropGuard::dismiss(retired);
     if let Err(error) = remove(&retired) {
-        log::warn!("updates: cannot delete the old version: {error:#}");
+        warn!("updates: cannot delete the old version: {error:#}");
     }
     relaunch(Command::new("/usr/bin/open").arg(bundle))
 }

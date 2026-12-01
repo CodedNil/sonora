@@ -8,6 +8,7 @@ mod playback;
 mod wire;
 
 use std::sync::Arc;
+use tracing::warn;
 
 use anyhow::{Context as _, Result};
 use async_trait::async_trait;
@@ -278,7 +279,7 @@ impl MusicProvider for SubsonicProvider {
                 .map(|library| library.id)
                 .collect(),
         )
-        .inspect_err(|error| log::warn!("subsonic: cannot build an offline client: {error:#}"))
+        .inspect_err(|error| warn!("subsonic: cannot build an offline client: {error:#}"))
         .ok()?;
         Some(Arc::new(Factory::new(client)))
     }

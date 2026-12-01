@@ -9,6 +9,7 @@ anyhow.workspace = true
 async-trait.workspace = true
 jiff.workspace = true
 log.workspace = true
+tracing.workspace = true
 md-5.workspace = true
 music.workspace = true
 open.workspace = true

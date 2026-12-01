@@ -447,7 +447,7 @@ impl Updates {
         match applied {
             Ok(()) => cx.quit(),
             Err(error) => {
-                log::warn!("updates: cannot install the new version: {error:#}");
+                tracing::warn!("updates: cannot install the new version: {error:#}");
                 self.state = UpdateState::Failed;
                 cx.notify();
             }

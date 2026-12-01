@@ -1,28 +1,33 @@
 use std::rc::Rc;
+use std::time::Instant;
+
+use super::UpNext;
+use super::sidebar_motion::{FLING, HELD, KNOCK, POP_SPRING, rubber, settle};
 
 use ui::{
-    ActiveTheme as _, Card, Deck, DraggedPin, Edge, MenuItem, Panel, Picker, Pin, PinKind,
-    Pinnable as _, Popup, SNUG, Scroller, Shield, Side, Spot, Text, Vacancy, drop_gap, drop_into,
-    drop_marker,
+    ActiveTheme as _, Button, Card, Deck, DraggedPin, Edge, Menu, MenuItem, Panel, Picker, Pin,
+    PinKind, Pinnable as _, Popover, SNUG, Scroller, Shield, Side, Spot, Tabs, Text, Vacancy,
+    drop_gap, drop_into, drop_marker,
 };
 
 use gpui::accesskit::Role;
 use gpui::prelude::*;
 use gpui::{
-    AnyElement, App, Context, DragMoveEvent, Entity, FontWeight, MouseButton, MouseDownEvent,
-    Pixels, Point, Render, ScrollHandle, SharedString, svg,
+    AnyElement, App, Context, DragMoveEvent, ElementId, Entity, MouseButton, MouseDownEvent,
+    Pixels, Render, ScrollHandle, SharedString, SpringConfig, SpringState, svg,
 };
 use gpui::{Window, div, px};
-use input::OpenSearch;
 use music::Shape;
 use router::{
-    Destination, LibraryTab, NavEntry, Navigation, NavigationEvent, SettingsPage, navigate,
+    Destination, LibraryTab, NavEntry, Navigation, NavigationEvent, Place, SettingsPage, navigate,
     open_settings,
 };
-use state::{AppSettings, Leaving, Library, Origin, PinSort, Pins, Playback, Shelf, Sonora};
+use state::{
+    AppSettings, Leaving, Library, Origin, PinSort, Pins, Playback, Session, Shelf, Sonora,
+};
 
-use crate::shared::menus::{ItemMenu, item_menu};
-use crate::shared::nav::{entry_shown, nav_icon, nav_row};
+use crate::shared::menus::{CardMenu, Item};
+use crate::shared::nav::{nav_icon, nav_row};
 use crate::shared::pins::leaving;
 use crate::shared::playlist_editor::{Edit, PlaylistEditor};
 
@@ -30,43 +35,42 @@ use crate::shared::playlist_editor::{Edit, PlaylistEditor};
 const PINS: &str = "sidebar-pins";
 
 /// The sidebar's navigation rows in order: the entry that can hide each, its icon and where it goes.
-/// Recents and then Settings sit right under Search, and the four library rows after them each
-/// open one page of the merged streaming and local library. Settings lives in the account menu of
-/// the title bar and shows here only when added. It opens on the settings page last visited
+/// Settings has no entry, so it is always shown, and it opens on the settings page last visited
 /// rather than on the one named here.
-pub(crate) const NAV: [(NavEntry, &str, Destination); 8] = [
-    (NavEntry::Home, "icons/house.svg", Destination::Home),
-    (NavEntry::Search, "icons/search.svg", Destination::Search),
+pub(crate) const NAV: [(Option<NavEntry>, &str, Destination); 6] = [
+    (Some(NavEntry::Home), "icons/house.svg", Destination::Home),
     (
-        NavEntry::History,
+        Some(NavEntry::Search),
+        "icons/search.svg",
+        Destination::Search,
+    ),
+    (
+        Some(NavEntry::Library),
+        "icons/library-big.svg",
+        Destination::Library(LibraryTab::Songs),
+    ),
+    (
+        Some(NavEntry::Local),
+        "icons/file-music.svg",
+        Destination::Local(LibraryTab::Songs),
+    ),
+    (
+        Some(NavEntry::History),
         "icons/rotate-ccw-clock.svg",
         Destination::History,
     ),
     (
-        NavEntry::Settings,
+        None,
         "icons/settings.svg",
-        Destination::Settings(SettingsPage::Providers),
+        Destination::Settings(SettingsPage::General),
     ),
-    (
-        NavEntry::Songs,
-        LibraryTab::Songs.icon(),
-        Destination::Library(LibraryTab::Songs),
-    ),
-    (
-        NavEntry::Albums,
-        LibraryTab::Albums.icon(),
-        Destination::Library(LibraryTab::Albums),
-    ),
-    (
-        NavEntry::Artists,
-        LibraryTab::Artists.icon(),
-        Destination::Library(LibraryTab::Artists),
-    ),
-    (
-        NavEntry::Playlists,
-        LibraryTab::Playlists.icon(),
-        Destination::Library(LibraryTab::Playlists),
-    ),
+];
+
+const LIBRARY_TABS: [(&str, LibraryTab); 4] = [
+    ("nav-songs", LibraryTab::Songs),
+    ("nav-albums", LibraryTab::Albums),
+    ("nav-artists", LibraryTab::Artists),
+    ("nav-playlists", LibraryTab::Playlists),
 ];
 
 const MIN_WIDTH: Pixels = px(160.);
@@ -77,19 +81,58 @@ const VACANCY_HEIGHT: Pixels = px(88.);
 const PIN_MARK: f32 = 0.7;
 /// The space between two pinned entries, the same as the `gap_1` between the rows above them.
 const ROW_GAP: Pixels = px(4.);
-/// The rail's side padding in rem.
-const RAIL_INSET: f32 = 0.5;
-const BORDER: Pixels = px(1.);
-/// How far the scrollbar's thumb stands in from the sidebar's edge, which sets it about midway
-/// between the rows and the sheet's edge.
 const BAR_INSET: Pixels = px(2.);
-/// The side padding of a navigation row, which the library heading lines up with. It matches
-/// the regular `ui::Button`.
-const ROW_INSET: Pixels = px(12.);
+/// How far past the rail's edge a group's menu opens.
+const FLYOUT_GAP: Pixels = px(4.);
+const BORDER: Pixels = px(1.);
+
+/// The two navigation entries that expand into tabs rather than navigate.
+#[derive(Clone, Copy, PartialEq)]
+enum Group {
+    Library,
+    Local,
+}
+
+impl Group {
+    const ALL: [Self; 2] = [Self::Library, Self::Local];
+
+    fn of(destination: &Destination) -> Option<Self> {
+        match destination {
+            Destination::Library(_) => Some(Self::Library),
+            Destination::Local(_) => Some(Self::Local),
+            _ => None,
+        }
+    }
+
+    /// The Fluent key of the group's name, which also keys the menu it opens on the rail.
+    fn key(self) -> &'static str {
+        match self {
+            Self::Library => "nav-library",
+            Self::Local => "nav-local",
+        }
+    }
+
+    /// Where `tab` of the group leads.
+    fn at(self, tab: LibraryTab) -> Destination {
+        match self {
+            Self::Library => Destination::Library(tab),
+            Self::Local => Destination::Local(tab),
+        }
+    }
+}
 
 pub(crate) struct SidebarLeft {
+    up_next: Entity<UpNext>,
+    drawn: bool,
+    give: SpringState,
+    pull: Pixels,
+    spring: SpringConfig,
+    ticked: Instant,
+    shown: Pixels,
     settings: Entity<AppSettings>,
+    session: Entity<Session>,
     trail: Entity<Navigation>,
+    at: Destination,
     width: Pixels,
     open: bool,
     /// Whether the listener folded the sidebar down to the rail.
@@ -104,28 +147,27 @@ pub(crate) struct SidebarLeft {
     grabbed: Option<(Pixels, bool)>,
     /// Whether an edge drag is held below half the rail, which closes the sidebar on release.
     closing: bool,
-    /// Whether the sidebar still slides away after closing, so it keeps drawing until it is gone.
-    lingering: bool,
-    /// How many times the listener has opened or closed the sidebar. The page springs aside only
-    /// when this moves, so an edge drag or a window resize never sets the sidebar sliding.
-    slides: usize,
+    library_open: bool,
+    local_open: bool,
     pinned_open: bool,
     dropping: bool,
     drop_gap: Option<usize>,
+    pin_drag: Option<usize>,
+    pin_motion: ui::ReorderMotion,
     /// The playlist a dragged song is held over, which takes the song instead of a new pin.
     drop_into: Option<Pin>,
     playback: Entity<Playback>,
     pins: Entity<Pins>,
     library: Entity<Library>,
-    track_menu: ItemMenu,
-    context_menu: Option<(Pin, Point<Pixels>)>,
     scrollbar: Entity<ui::Scrollbar>,
     popovers: ui::Popovers,
 }
 
 impl SidebarLeft {
-    pub fn new(cx: &mut Context<Self>) -> Self {
+    pub fn new(up_next: Entity<UpNext>, cx: &mut Context<Self>) -> Self {
+        cx.observe(&up_next, |_, _, cx| cx.notify()).detach();
         let settings = Sonora::global(cx).settings.clone();
+        let session = Sonora::global(cx).session.clone();
         let playback = Sonora::global(cx).playback.clone();
         let pins = Sonora::global(cx).pins.clone();
         let library = Sonora::global(cx).library.clone();
@@ -135,7 +177,6 @@ impl SidebarLeft {
         let chrome = super::Chrome::entity(cx);
         cx.observe(&chrome, |_, _, cx| cx.notify()).detach();
         let me = cx.entity_id();
-        let playlist_scrollbar = cx.new(|_| ui::Scrollbar::inset().watching(me));
         let scrollbar = cx.new(|_| {
             ui::Scrollbar::new(ScrollHandle::new())
                 .passive()
@@ -148,6 +189,7 @@ impl SidebarLeft {
         let pinned_open = settings.read(cx).sidebar_pinned_open();
         let trail = router::trail(cx);
 
+        cx.observe(&session, |_, _, cx| cx.notify()).detach();
         cx.observe(&settings, |_, _, cx| cx.notify()).detach();
         cx.observe(&trail, |_, _, cx| cx.notify()).detach();
         cx.subscribe(&trail, |this, _, _: &NavigationEvent, cx| {
@@ -156,9 +198,22 @@ impl SidebarLeft {
         })
         .detach();
 
+        let at = trail.read(cx).current();
+        let library_open = matches!(at, Destination::Library(_));
+        let local_open = matches!(at, Destination::Local(_));
+
         Self {
+            up_next,
+            drawn: false,
+            give: SpringState::default(),
+            pull: Pixels::ZERO,
+            spring: HELD,
+            ticked: Instant::now(),
+            shown: width,
             settings,
+            session,
             trail,
+            at,
             width,
             open,
             rail,
@@ -168,36 +223,30 @@ impl SidebarLeft {
             cramped: false,
             grabbed: None,
             closing: false,
-            lingering: false,
-            slides: 0,
+            library_open,
+            local_open,
             pinned_open,
             dropping: false,
             drop_gap: None,
+            pin_drag: None,
+            pin_motion: ui::ReorderMotion::default(),
             drop_into: None,
             playback,
             pins,
             library,
-            track_menu: ItemMenu::new(playlist_scrollbar, cx),
-            context_menu: None,
             scrollbar,
             popovers: ui::Popovers::default(),
         }
     }
 
-    fn dismiss_menu(&mut self, cx: &mut Context<Self>) {
-        self.track_menu.reset(cx);
-        self.context_menu = None;
-        cx.notify();
-    }
-
-    fn menu(&self, cx: &mut Context<Self>) -> Option<impl IntoElement> {
-        let (pin, position) = self.context_menu.clone()?;
-        let menu = item_menu(&pin, &self.track_menu, self.playback.clone(), cx);
-
-        Some(
-            Popup::new(position, menu)
-                .on_close(cx.listener(|this, _, _, cx| this.dismiss_menu(cx))),
-        )
+    fn follow(&mut self, current: &Destination) {
+        if self.at == *current {
+            return;
+        }
+        self.at = current.clone();
+        let (library, local) = expanded(current);
+        self.library_open |= library;
+        self.local_open |= local;
     }
 
     pub fn is_open(&self) -> bool {
@@ -205,7 +254,7 @@ impl SidebarLeft {
     }
 
     pub fn overlays(&self) -> bool {
-        self.cramped && self.is_open()
+        self.cramped && (self.is_open() || self.shown > Pixels::ZERO)
     }
 
     /// Whether the window has folded a full sidebar onto the rail by itself. An overlaid one
@@ -219,18 +268,6 @@ impl SidebarLeft {
         self.rail || self.squeezed()
     }
 
-    /// Keeps a closed sidebar drawn while it slides away beside the page.
-    pub fn linger(&mut self, lingering: bool, cx: &mut Context<Self>) {
-        if self.lingering != lingering {
-            self.lingering = lingering;
-            cx.notify();
-        }
-    }
-
-    pub fn slides(&self) -> usize {
-        self.slides
-    }
-
     /// How wide the sidebar is when it shows, whether or not it shows now.
     pub fn breadth(&self) -> Pixels {
         match (self.closing, self.folded()) {
@@ -242,7 +279,7 @@ impl SidebarLeft {
 
     pub fn overlay_width(&self) -> Pixels {
         match self.overlays() {
-            true => self.breadth(),
+            true => self.shown,
             false => Pixels::ZERO,
         }
     }
@@ -251,19 +288,26 @@ impl SidebarLeft {
         if !self.overlays() {
             return;
         }
+        let drawn = self.shown;
         self.forced = Some(false);
+        self.snap(drawn);
         cx.notify();
     }
 
     pub fn occupied_width(&self) -> Pixels {
-        match self.is_open() && !self.overlays() {
-            true => self.breadth(),
+        match !self.overlays() {
+            true => self.shown,
             false => Pixels::ZERO,
         }
     }
 
+    /// Whether the drawn edge is still moving towards its resting width.
+    pub fn animating(&self) -> bool {
+        self.shown != self.rest()
+    }
+
     pub fn toggle(&mut self, cx: &mut Context<Self>) {
-        self.slides += 1;
+        let drawn = self.shown;
         match self.cramped {
             true => self.forced = Some(!self.is_open()),
             false => {
@@ -271,6 +315,7 @@ impl SidebarLeft {
                 self.persist(cx);
             }
         }
+        self.snap(drawn);
         cx.notify();
     }
 
@@ -284,28 +329,66 @@ impl SidebarLeft {
         super::cap(MIN_WIDTH, MAX_WIDTH, reserved, window)
     }
 
-    /// Steps the sidebar down as the window narrows, from the room left once `right` pixels
-    /// are held back for the right sidebar: a full sidebar folds onto the rail once it would
-    /// leave the content less than `SNUG`, and either one goes cramped when even the rail
-    /// leaves less than that. This runs inside a render, where a notify schedules nothing,
-    /// so a flip asks for a full window refresh too. That effect lands once the draw is over.
-    pub fn adapt(&mut self, right: Pixels, window: &Window, cx: &mut Context<Self>) {
+    /// The width the edge returns to after its spring settles.
+    fn rest(&self) -> Pixels {
+        match self.is_open() {
+            true => self.breadth(),
+            false => Pixels::ZERO,
+        }
+    }
+
+    /// Carries the drawn edge to its new resting width with the fold spring.
+    fn snap(&mut self, drawn: Pixels) {
+        let rest = self.rest();
+        self.give = SpringState {
+            position: (drawn - rest).as_f32(),
+            velocity: match drawn < rest {
+                true => FLING,
+                false => -FLING,
+            },
+        };
+        self.pull = Pixels::ZERO;
+        self.spring = POP_SPRING;
+    }
+
+    /// Fits upstream's rail to the available room and advances the edge's spring.
+    pub fn adapt(&mut self, right: Pixels, window: &mut Window, cx: &mut Context<Self>) {
         self.width = ui::snapped(self.width, window);
         self.rail_width = rail_width(window, cx);
-
         let room = window.viewport_size().width - right;
         let narrow = room - self.width < SNUG;
         let cramped = room - self.rail_width < SNUG;
-        if narrow == self.narrow && cramped == self.cramped {
-            return;
+        if narrow != self.narrow || cramped != self.cramped {
+            let drawn = self.shown;
+            if cramped != self.cramped {
+                self.forced = None;
+            }
+            self.narrow = narrow;
+            self.cramped = cramped;
+            if self.drawn {
+                self.snap(drawn);
+            }
+            cx.refresh_windows();
         }
-        if cramped != self.cramped {
-            self.forced = None;
+        if self.grabbed.is_some() && !cx.has_active_drag() {
+            self.settle(cx);
         }
-        self.narrow = narrow;
-        self.cramped = cramped;
-        cx.notify();
-        cx.refresh_windows();
+        let rest = self.rest();
+        let give = settle(
+            &mut self.give,
+            &mut self.ticked,
+            self.pull,
+            self.spring,
+            window,
+            cx,
+        );
+        self.shown = ui::snapped((rest + give).max(Pixels::ZERO), window);
+        self.drawn = true;
+    }
+
+    /// Whether the full sidebar has room for our next-track preview.
+    pub(crate) fn embeds_up_next(&self) -> bool {
+        self.is_open() && !self.folded()
     }
 
     /// Follows a drag of the edge. Below half the rail the sidebar shrinks to nothing but keeps
@@ -314,6 +397,8 @@ impl SidebarLeft {
     /// unfolds above it, except while the window holds the sidebar on the rail.
     fn resize(&mut self, width: Pixels, cx: &mut Context<Self>) {
         self.grabbed.get_or_insert((self.width, self.rail));
+        let drawn = self.shown;
+        let previous = (self.closing, self.folded());
         self.closing = width < self.rail_width / 2.;
         if !self.closing && !self.squeezed() {
             let rail = width < (self.rail_width + MIN_WIDTH) / 2.;
@@ -323,6 +408,17 @@ impl SidebarLeft {
             self.rail = rail;
             self.persist(cx);
         }
+        if previous != (self.closing, self.folded()) {
+            self.snap(drawn);
+        } else {
+            let over = width - self.rest();
+            let pull = rubber(over.abs()) * over.signum();
+            if self.pull == Pixels::ZERO && pull != Pixels::ZERO {
+                self.give.velocity += KNOCK * over.signum();
+                self.spring = HELD;
+            }
+            self.pull = pull;
+        }
         cx.notify();
     }
 
@@ -330,7 +426,9 @@ impl SidebarLeft {
     /// and fold the drag started from, so the toggle reopens it as it was. Runs inside a render,
     /// so it asks for a window refresh for the title bar's toggle to follow.
     fn settle(&mut self, cx: &mut Context<Self>) {
+        let drawn = self.shown;
         let grabbed = self.grabbed.take();
+        self.pull = Pixels::ZERO;
         if !std::mem::take(&mut self.closing) {
             return;
         }
@@ -342,84 +440,49 @@ impl SidebarLeft {
             true => self.forced = Some(false),
             false => self.open = false,
         }
+        self.snap(drawn);
         self.persist(cx);
         cx.refresh_windows();
     }
 
-    /// The navigation entries the listener has not hidden, on the rail and in the full sidebar alike.
-    fn navigation(&self, cx: &mut Context<Self>) -> Vec<AnyElement> {
-        let shown = |range: std::ops::Range<usize>, cx: &App| -> Vec<usize> {
-            range
-                .filter(|index| entry_shown(NAV[*index].0, self.settings.read(cx)))
-                .collect()
-        };
-        let top = shown(0..4, cx);
-        let library = shown(4..NAV.len(), cx);
+    /// The navigation entries, each followed by its tabs while its group is open. The rail lists
+    /// the entries alone, since a group there opens its tabs in a menu beside it.
+    fn navigation(&self, window: &Window, cx: &mut Context<Self>) -> Vec<AnyElement> {
+        // A shelf with rows on it belongs in the sidebar even before the session has restored,
+        // since a snapshot fills it while the provider is still answering.
+        let stocked = self.session.read(cx).authenticated()
+            || self.library.read(cx).stocked(Shelf::Streaming);
         let mut rows = Vec::new();
-        if self.folded() {
-            for (group, indices) in [top, library]
-                .into_iter()
-                .filter(|indices| !indices.is_empty())
-                .enumerate()
+        for entry in super::ordered_navigation(cx) {
+            if super::place(entry, cx) != Place::Sidebar
+                || !self.settings.read(cx).nav_shown(entry.id())
             {
-                if group > 0 {
-                    rows.push(self.divider(cx));
-                }
-                for index in indices {
-                    rows.push(self.nav(index, cx));
-                }
+                continue;
             }
-            return rows;
-        }
-        for index in top {
-            rows.push(self.nav(index, cx));
-        }
-        if !library.is_empty() {
-            rows.push(self.section("sidebar-library", cx));
-            for index in library {
-                rows.push(self.nav(index, cx));
+            let Some(index) = NAV
+                .iter()
+                .position(|(nav, _, _)| nav.unwrap_or(NavEntry::Settings) == entry)
+            else {
+                continue;
+            };
+            let (_, _, destination) = &NAV[index];
+            let group = Group::of(destination);
+            if group == Some(Group::Library) && !stocked {
+                continue;
             }
-            rows.push(self.gap(cx));
+            rows.push(self.nav(index, window, cx));
+            if let Some(group) = group.filter(|group| !self.folded() && self.opened(*group)) {
+                rows.push(self.tabs(group, cx));
+            }
         }
         rows
     }
 
-    /// A heading over a group of entries, set like a settings group's heading. It starts where
-    /// the glyphs of the rows below it start.
-    fn section(&self, key: &'static str, cx: &App) -> AnyElement {
-        let theme = cx.theme();
-
-        div()
-            .flex()
-            .flex_none()
-            .items_center()
-            .h(theme.metrics.control_small)
-            .pl(ROW_INSET)
-            .mt(theme.metrics.pad)
-            .child(ui::eyebrow(i18n::lookup(key, None), cx).font_weight(FontWeight::MEDIUM))
-            .into_any_element()
-    }
-
-    /// The space between the library rows and the pinned section under them.
-    fn gap(&self, cx: &App) -> AnyElement {
-        div().h(cx.theme().metrics.pad).into_any_element()
-    }
-
-    /// A rule between two groups on the rail, where there is no room for a heading.
-    fn divider(&self, cx: &App) -> AnyElement {
-        let theme = cx.theme();
-
-        div()
-            .h(BORDER)
-            .mx_2()
-            .my_1()
-            .bg(theme.sidebar_border)
-            .into_any_element()
-    }
-
     /// The pinned section: its header, and its entries once it is expanded.
-    fn pins(&self, window: &Window, cx: &mut Context<Self>) -> Vec<AnyElement> {
-        if !self.settings.read(cx).nav_shown(NavEntry::Pins.id()) {
+    fn pins(&mut self, window: &Window, cx: &mut Context<Self>) -> Vec<AnyElement> {
+        if super::place(NavEntry::Pins, cx) != Place::Sidebar
+            || !self.settings.read(cx).nav_shown(NavEntry::Pins.id())
+        {
             return Vec::new();
         }
 
@@ -435,7 +498,7 @@ impl SidebarLeft {
 
     /// The pinned entries, as a `Deck` so only the ones on screen are ever built, or what stands
     /// in for them while there are none.
-    fn pin_entries(&self, window: &Window, cx: &mut Context<Self>) -> Option<AnyElement> {
+    fn pin_entries(&mut self, window: &Window, cx: &mut Context<Self>) -> Option<AnyElement> {
         let pins = self.pins.read(cx);
         let pinned = pins.entries(cx);
         let rest = match self.settings.read(cx).sidebar_full_library() {
@@ -457,6 +520,7 @@ impl SidebarLeft {
         };
         Some(
             Deck::new("sidebar-pins-deck")
+                .overflow_rows()
                 .rows((0..count).map(|_| row))
                 .gap(ROW_GAP)
                 .draw(cx.processor(move |this, index: usize, _, cx| {
@@ -465,12 +529,34 @@ impl SidebarLeft {
                         false => rest.get(index - held),
                     };
                     match pin {
-                        Some(pin) => this.pin_row(index, pin.clone(), held, count, cx),
+                        Some(pin) => this.pin_row(
+                            index,
+                            pin.clone(),
+                            held,
+                            count,
+                            (row + ROW_GAP) * index as f32,
+                            cx,
+                        ),
                         None => div().into_any_element(),
                     }
                 }))
                 .into_any_element(),
         )
+    }
+
+    fn opened(&self, group: Group) -> bool {
+        match group {
+            Group::Library => self.library_open,
+            Group::Local => self.local_open,
+        }
+    }
+
+    fn flip(&mut self, group: Group) {
+        let open = match group {
+            Group::Library => &mut self.library_open,
+            Group::Local => &mut self.local_open,
+        };
+        *open = !*open;
     }
 
     fn flip_pins(&mut self, cx: &mut Context<Self>) {
@@ -519,8 +605,8 @@ impl SidebarLeft {
                 header
                     .h(theme.metrics.control_small)
                     .pl_2()
-                    // Narrower on the right than on the left, so the sort glyph sits where a
-                    // trailing glyph of the rows above would.
+                    // Narrower on the right than on the left, so the sort glyph falls on the
+                    // same line as the chevrons of the rows above.
                     .pr_1()
             })
             .mt(theme.metrics.pad)
@@ -632,6 +718,7 @@ impl SidebarLeft {
         pin: Pin,
         count: usize,
         total: usize,
+        position: Pixels,
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let theme = *cx.theme();
@@ -660,7 +747,6 @@ impl SidebarLeft {
             .cover(pin.cover.clone())
             .fallback(pin.kind.icon())
             .when(pin.kind.round(), Card::circle)
-            .when(pin.kind == PinKind::Liked, Card::accent)
             .when(self.folded(), Card::glance)
             .play(
                 playing,
@@ -682,9 +768,12 @@ impl SidebarLeft {
             .chosen(aimed)
             .press(move |_, _, cx| navigate(destination.clone(), cx))
             .menu(cx.listener(move |this, event: &MouseDownEvent, _, cx| {
-                this.track_menu.reset(cx);
-                this.context_menu = Some((opened.clone(), event.position));
-                cx.notify();
+                CardMenu::open(
+                    Item::Pin(opened.clone()),
+                    this.playback.clone(),
+                    event.position,
+                    cx,
+                );
             }))
             .when_else(
                 held,
@@ -717,6 +806,8 @@ impl SidebarLeft {
                 }),
             );
 
+        let motion_key = format!("{}:{}", pin.kind.key(), pin.id);
+        let offset = self.pin_motion.position(&motion_key, position) - position;
         div()
             .id(SharedString::from(format!("pinned-slot-{key}")))
             .role(Role::ListItem)
@@ -726,36 +817,118 @@ impl SidebarLeft {
             .flex_none()
             .w_full()
             .min_w_0()
-            .child(card)
+            .child(card.relative().top(offset))
             .when_some(edge, |this, edge| this.child(drop_marker(edge, cx)))
             .into_any_element()
     }
 
-    /// One navigation entry, which navigates and is lit while its page is current.
-    fn nav(&self, index: usize, cx: &mut Context<Self>) -> AnyElement {
+    /// One navigation entry. An expandable one flips its group open and shut, or on the rail
+    /// opens the group's menu. Any other one navigates and is lit while its section is current.
+    fn nav(&self, index: usize, window: &Window, cx: &mut Context<Self>) -> AnyElement {
         let theme = *cx.theme();
         let accent = theme.sidebar_accent;
         let (entry, icon, destination) = NAV[index].clone();
-        let key = entry.key();
+        let key = entry.map_or("nav-settings", NavEntry::key);
         let current = self.trail.read(cx).current();
-        let active = destination.same_section(&current);
+        let group = Group::of(&destination);
+        let active = match group {
+            Some(group) => Group::of(&current) == Some(group),
+            None => destination.same_section(&current),
+        };
         let tint = match active {
             true => theme.foreground,
             false => theme.muted_foreground,
         };
-        let row = match self.folded() {
+        let rail = self.folded();
+        let row = match rail {
             true => nav_icon(index, key, icon, tint, accent),
             false => nav_row(index, key, tint, accent).icon(icon),
         };
 
-        row.lit(active, accent)
-            .when(active, |button| button.aria_selected(true))
-            .on_click(
-                move |_, window, cx| match (entry, destination.in_settings()) {
-                    (NavEntry::Search, _) => window.dispatch_action(Box::new(OpenSearch), cx),
-                    (_, true) => open_settings(cx),
-                    (_, false) => navigate(destination.clone(), cx),
-                },
+        match group {
+            Some(group) if rail => self.flyout(group, row.lit(active, accent), window, cx),
+            Some(group) => row
+                .trailing(chevron(self.opened(group)))
+                .aria_expanded(self.opened(group))
+                .on_click(cx.listener(move |this, _, _, cx| {
+                    this.flip(group);
+                    cx.notify();
+                }))
+                .into_any_element(),
+            None => row
+                .lit(active, accent)
+                .when(active, |button| button.aria_selected(true))
+                .on_click(move |_, _, cx| match destination.in_settings() {
+                    true => open_settings(cx),
+                    false => navigate(destination.clone(), cx),
+                })
+                .into_any_element(),
+        }
+    }
+
+    /// A group's entry on the rail. `button` opens a menu just past the rail's edge that names
+    /// the group and lists its tabs, each with its glyph and full name, and picking one
+    /// navigates there.
+    fn flyout(&self, group: Group, button: Button, _window: &Window, cx: &App) -> AnyElement {
+        let current = self.trail.read(cx).current();
+        let name = i18n::lookup(group.key(), None);
+        let metrics = cx.theme().metrics;
+        let gap = metrics.pad + metrics.island_gap() + BORDER + FLYOUT_GAP;
+        let items = LIBRARY_TABS.into_iter().map(|(key, tab)| {
+            let destination = group.at(tab);
+
+            MenuItem::new(key, i18n::lookup(key, None))
+                .icon(tab.icon())
+                .selected(destination == current)
+                .on_click(move |_, _, cx| navigate(destination.clone(), cx))
+        });
+        let menu = Menu::new(group.key())
+            .name(name.clone())
+            .w(Picker::NARROW)
+            .beside(gap)
+            .header(ui::eyebrow(name, cx).px_3().pt_1())
+            .items(items);
+
+        Popover::new(group.key(), self.popovers.clone())
+            .button(button)
+            .menu(menu)
+            .commands()
+            .w_full()
+            .into_any_element()
+    }
+
+    /// The tabs under an expanded group, which only the full sidebar draws. They carry no
+    /// glyphs, since the names beside them already say everything.
+    fn tabs(&self, group: Group, cx: &mut Context<Self>) -> AnyElement {
+        let theme = *cx.theme();
+        let accent = theme.sidebar_accent;
+        let current = self.trail.read(cx).current();
+        let tab = |id: ElementId, key: &'static str, destination: Destination| {
+            let chosen = destination == current;
+            let tint = match chosen {
+                true => theme.foreground,
+                false => theme.muted_foreground,
+            };
+
+            nav_row(id, key, tint, accent)
+                .flex_1()
+                .lit(chosen, accent)
+                .when(chosen, |button| button.aria_selected(true))
+                .on_click(move |_, _, cx| navigate(destination.clone(), cx))
+        };
+
+        Tabs::new()
+            .items(
+                LIBRARY_TABS
+                    .into_iter()
+                    .enumerate()
+                    .map(|(slot, (name, tab_id))| {
+                        let id = match group {
+                            Group::Library => name.into(),
+                            Group::Local => ("local-tab", slot).into(),
+                        };
+                        tab(id, name, group.at(tab_id))
+                    }),
             )
             .into_any_element()
     }
@@ -826,49 +999,76 @@ impl SidebarLeft {
 impl Render for SidebarLeft {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = *cx.theme();
-        let sidebar_bg = theme.sidebar;
-        let sidebar_border = theme.sidebar_border;
 
+        let current = self.trail.read(cx).current();
+        self.follow(&current);
         self.adapt(super::Chrome::reserved_right(cx), window, cx);
 
         if !cx.has_active_drag() {
             self.dropping = false;
             self.drop_gap = None;
             self.drop_into = None;
+            self.pin_drag = None;
             self.settle(cx);
         }
         let closing = self.closing;
+        let up_next = self
+            .embeds_up_next()
+            .then(|| self.up_next.read(cx).inline(window, cx))
+            .flatten();
 
-        let mut rows = self.navigation(cx);
+        let mut rows = self.navigation(window, cx);
         rows.extend(self.pins(window, cx));
 
         let overlaid = self.overlays();
         let rail = self.folded();
-        // The rail is too narrow to give the bar a strip of its own, so there it only marks
-        // where the rows are while they scroll.
-        self.scrollbar
-            .update(cx, |scrollbar, cx| scrollbar.set_passive(rail, cx));
+        // A group's menu belongs to the rail, so one left open must not come back with it.
+        if !rail
+            && Group::ALL
+                .iter()
+                .any(|group| self.popovers.shows(group.key()))
+        {
+            self.popovers.close();
+        }
         // The edge drags past the rail to zero, so a drag can close the sidebar.
-        let panel = Panel::new("sidebar-left", Side::Left, self.breadth())
+        let panel = Panel::new("sidebar-left", Side::Left, self.shown)
+            .content_width(match self.folded() {
+                true => self.rail_width,
+                false => self.width,
+            })
+            .island()
+            .frosted()
             .limits(Pixels::ZERO, MAX_WIDTH)
             .reach(self.ceiling(window, cx))
             .grip_above(super::Chrome::bottom(cx))
-            .clears_scrollbar(!rail)
+            .on_mouse_down(MouseButton::Right, |event, window, cx| {
+                window.prevent_default();
+                cx.stop_propagation();
+                CardMenu::dismiss(cx);
+                super::LayoutEditor::open(event.position, cx);
+            })
             .on_resize(cx.listener(|this, width: &Pixels, _, cx| this.resize(*width, cx)))
-            .on_drag_move(cx.listener(|this, _: &DragMoveEvent<DraggedPin>, _, cx| {
-                if this.dropping {
-                    return;
-                }
-                this.dropping = true;
-                // A drag has nowhere to land while the section is closed, so open it.
-                if !this.pinned_open {
-                    this.pinned_open = true;
-                    this.settings.update(cx, |settings, cx| {
-                        settings.set_sidebar_pinned_open(true, cx)
-                    });
-                }
-                cx.notify();
-            }))
+            .on_drag_move(
+                cx.listener(|this, event: &DragMoveEvent<DraggedPin>, _, cx| {
+                    let from = event.drag(cx).spot(PINS).map(|spot| spot.index);
+                    if this.pin_drag != from {
+                        this.pin_drag = from;
+                        cx.notify();
+                    }
+                    if this.dropping {
+                        return;
+                    }
+                    this.dropping = true;
+                    // A drag has nowhere to land while the section is closed, so open it.
+                    if !this.pinned_open {
+                        this.pinned_open = true;
+                        this.settings.update(cx, |settings, cx| {
+                            settings.set_sidebar_pinned_open(true, cx)
+                        });
+                    }
+                    cx.notify();
+                }),
+            )
             .on_drop(cx.listener(|this, dragged: &DraggedPin, window, cx| {
                 let gap = this.drop_gap.take();
                 this.dropping = false;
@@ -881,14 +1081,8 @@ impl Render for SidebarLeft {
                 }
                 cx.notify();
             }))
-            .when(!self.is_open() && !self.lingering, |this| this.hidden())
-            .bg(sidebar_bg)
-            // Beside the page the sheet's own edge parts them. An overlaid sidebar floats over
-            // the page and keeps its own.
-            .border_color(match overlaid {
-                true => sidebar_border,
-                false => gpui::transparent_black(),
-            })
+            .when(self.shown <= Pixels::ZERO, |this| this.hidden())
+            .overflow_hidden()
             // A sidebar dragged shut keeps only its edge until the drag lets go.
             .when(closing, |this| this.border_r_0())
             .when(overlaid, |this| {
@@ -897,27 +1091,18 @@ impl Render for SidebarLeft {
             .child(
                 div()
                     .relative()
+                    .flex()
+                    .flex_col()
                     .flex_1()
                     .min_h_0()
-                    .when(closing, |this| this.hidden())
+                    .pt(theme.metrics.pad)
+                    .overflow_hidden()
                     .child(
                         Scroller::new("sidebar-left-rows", &self.scrollbar)
                             .bottom_inset(super::Chrome::bottom(cx))
-                            // The rows start right under the title bar, so they fade out there
-                            // as they scroll away instead of being cut off at its edge.
-                            .fade_scrolled(theme.metrics.inset)
-                            // Above an opaque player bar they end at its edge, so they fade out
-                            // there too. A translucent one lets them pass under it instead.
-                            .fade_remaining(match super::Chrome::bottom(cx) > Pixels::ZERO {
-                                true => Pixels::ZERO,
-                                false => theme.metrics.inset,
-                            })
-                            // Under a floating island the page fades out at its foot, and the
-                            // rows beside it fade there the way they do at the top.
-                            .when(super::PlayerBar::floating(window, cx), |this| {
-                                this.fade_bottom(theme.metrics.inset)
-                            })
-                            .size_full()
+                            .flex_1()
+                            .min_h_0()
+                            .w_full()
                             .child(
                                 div()
                                     .id("sidebar-navigation")
@@ -926,13 +1111,8 @@ impl Render for SidebarLeft {
                                     .flex_col()
                                     .gap_1()
                                     .w_full()
-                                    // The first row keeps a little clear of the title bar.
-                                    .pt(theme.metrics.pad)
-                                    .pb_3()
-                                    .map(|column| match rail {
-                                        true => column.px(window.rem_size() * RAIL_INSET),
-                                        false => column.px_3(),
-                                    })
+                                    .pb(theme.metrics.pad)
+                                    .px(theme.metrics.pad)
                                     // Leave the last row somewhere to go, clear of the
                                     // button that floats over the bottom.
                                     .pb(ui::perch_room(cx))
@@ -940,11 +1120,16 @@ impl Render for SidebarLeft {
                             ),
                     )
                     .children(
-                        ui::return_top("sidebar-return-top", &self.scrollbar, cx)
-                            .map(|perch| super::Chrome::sidebar_perch(perch, cx)),
-                    ),
-            )
-            .children(self.menu(cx));
+                        ui::return_top("sidebar-return-top", &self.scrollbar, cx).map(|perch| {
+                            match super::Chrome::bottom(cx) > Pixels::ZERO {
+                                true => perch
+                                    .bottom(super::Chrome::bottom(cx) + theme.metrics.pad * 1.5),
+                                false => perch,
+                            }
+                        }),
+                    )
+                    .children(up_next),
+            );
 
         match overlaid {
             false => panel.into_any_element(),
@@ -979,9 +1164,9 @@ pub(crate) fn sidebar_width(settings: &AppSettings) -> Pixels {
 
 /// One pinned cover's glance plus the rail's padding and border.
 fn rail_width(window: &Window, cx: &App) -> Pixels {
-    let glance = ui::Card::glance_size(window, cx);
+    let metrics = cx.theme().metrics;
     ui::snapped(
-        glance + window.rem_size() * (RAIL_INSET * 2.) + BORDER,
+        metrics.list_row + metrics.pad * 2. + metrics.island_gap() * 2. + BORDER * 2.,
         window,
     )
 }
@@ -1043,9 +1228,56 @@ fn vacancy() -> AnyElement {
         .into_any_element()
 }
 
+/// Which groups the route opens: Your Library and Local Music, in that order.
+fn expanded(current: &Destination) -> (bool, bool) {
+    (
+        matches!(current, Destination::Library(_)),
+        matches!(current, Destination::Local(_)),
+    )
+}
+
 fn chevron(open: bool) -> &'static str {
     match open {
         true => "icons/chevron-down.svg",
         false => "icons/chevron-right.svg",
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use router::{Destination, LibraryTab, SettingsPage};
+
+    use super::expanded;
+
+    #[test]
+    fn a_section_expands_only_where_it_leads() {
+        assert_eq!(
+            expanded(&Destination::Library(LibraryTab::Albums)),
+            (true, false)
+        );
+        assert_eq!(
+            expanded(&Destination::Local(LibraryTab::Albums)),
+            (false, true)
+        );
+        assert_eq!(
+            expanded(&Destination::Settings(SettingsPage::Providers)),
+            (false, false)
+        );
+    }
+
+    #[test]
+    fn content_belongs_to_neither_section() {
+        let away = [
+            Destination::Home,
+            Destination::Search,
+            Destination::Album("id".into()),
+            Destination::Playlist("id".into()),
+            Destination::Artist("id".into()),
+            Destination::Song("id".into()),
+        ];
+
+        for destination in away {
+            assert_eq!(expanded(&destination), (false, false), "{destination:?}");
+        }
     }
 }

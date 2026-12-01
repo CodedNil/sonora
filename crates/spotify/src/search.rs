@@ -71,7 +71,7 @@ pub(super) async fn lyric_tracks(session: &Session, term: &str) -> Result<Vec<Tr
                 .track_album
                 .map(|album| album.name)
                 .unwrap_or_default(),
-            duration: duration.unwrap_or_default(),
+            duration,
             ..Default::default()
         })
     })
@@ -172,7 +172,6 @@ fn album(hit: Entity) -> Option<Album> {
         cover,
         cover_large,
         release_type,
-        year: album.release_year,
         release_date,
         ..Default::default()
     })
@@ -184,9 +183,9 @@ fn playlist(hit: Entity) -> Option<Playlist> {
         id: id(&hit.uri, "spotify:playlist:")?,
         name: hit.name,
         owner: playlist.owner_name,
-        public: true,
+        public: Some(true),
         cover: wire::playlist_image(&hit.image_uri),
-        track_count: playlist.number_of_tracks.try_into().unwrap_or_default(),
+        track_count: playlist.number_of_tracks.try_into().ok(),
         ..Default::default()
     })
 }

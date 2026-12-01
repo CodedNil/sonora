@@ -1,6 +1,7 @@
 use std::io::Write as _;
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, Once, PoisonError};
+use tracing::{debug, info, warn};
 
 use anyhow::{Context as _, Result};
 
@@ -42,6 +43,19 @@ pub fn root() -> PathBuf {
 pub fn dir(slug: &str) -> PathBuf {
     MIGRATION.call_once(migrate);
     accounts().join(slug)
+}
+
+/// Keeps network failures retryable while treating a refused stored sign-in as no account.
+/// Pass only the opening request so failures after it opens retain their original meaning.
+pub fn restored<T>(provider: &str, opened: Result<T>) -> Result<Option<T>> {
+    match opened {
+        Ok(opened) => Ok(Some(opened)),
+        Err(error) if crate::trouble::offline(&format!("{error:#}")) => Err(error),
+        Err(error) => {
+            warn!("{provider}: the stored sign-in is no longer usable: {error:#}");
+            Ok(None)
+        }
+    }
 }
 
 /// The provider a slug belongs to. A provider's first account goes by the provider's own slug,
@@ -137,7 +151,7 @@ pub fn remove(path: &Path) {
     if let Err(error) = std::fs::remove_file(path)
         && error.kind() != std::io::ErrorKind::NotFound
     {
-        log::warn!("credentials: cannot remove {}: {error}", path.display());
+        warn!("credentials: cannot remove {}: {error}", path.display());
     }
 }
 
@@ -171,10 +185,10 @@ fn migrate() {
                     .with_context(|| format!("cannot read {}", from.display()))
                     .and_then(|body| write(&to, &body));
                 if let Err(error) = moved {
-                    log::warn!("credentials: cannot move {}: {error:#}", from.display());
+                    warn!("credentials: cannot move {}: {error:#}", from.display());
                     continue;
                 }
-                log::info!("credentials: moved {} to {}", from.display(), to.display());
+                info!("credentials: moved {} to {}", from.display(), to.display());
             }
             remove(&from);
         }
@@ -209,7 +223,7 @@ fn create_private(folder: &Path) -> Result<()> {
 fn sync_folder(folder: &Path) {
     #[cfg(unix)]
     if let Err(error) = std::fs::File::open(folder).and_then(|opened| opened.sync_all()) {
-        log::debug!("credentials: cannot sync {}: {error}", folder.display());
+        debug!("credentials: cannot sync {}: {error}", folder.display());
     }
     #[cfg(not(unix))]
     let _ = folder;

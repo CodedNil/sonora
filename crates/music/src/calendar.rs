@@ -5,6 +5,7 @@
 
 use std::fmt;
 
+use jiff::{Timestamp, civil::Date, fmt::temporal::DateTimeParser};
 use serde::de::Error as _;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
@@ -67,6 +68,17 @@ impl ReleaseDate {
         self.parts().0
     }
 
+    /// Converts a provider's year without supplying a month or day.
+    pub fn from_year(year: i32) -> Option<Self> {
+        Self::from_parts(year, 0, 0)
+    }
+
+    /// Returns a civil date when all three components are available.
+    pub fn full_date(self) -> Option<Date> {
+        let (year, month, day) = self.parts();
+        Date::new(year.try_into().ok()?, month? as i8, day? as i8).ok()
+    }
+
     /// Checks whether a more precise date agrees with all the known components.
     pub(crate) fn is_prefix_of(self, other: Self) -> bool {
         let (year, month, day) = self.parts();
@@ -75,6 +87,53 @@ impl ReleaseDate {
             && month.is_none_or(|month| Some(month) == other_month)
             && day.is_none_or(|day| Some(day) == other_day)
     }
+}
+
+impl From<Date> for ReleaseDate {
+    fn from(date: Date) -> Self {
+        Self::YearMonthDay {
+            year: date.year() as u32,
+            month: date.month() as u8,
+            day: date.day() as u8,
+        }
+    }
+}
+
+/// Reads a provider timestamp, interpreting a missing offset or time of day as UTC.
+pub fn parse_timestamp(value: &str) -> Option<Timestamp> {
+    let parser = DateTimeParser::new();
+    parser
+        .parse_timestamp(value)
+        .or_else(|_| {
+            parser
+                .parse_datetime(value)
+                .and_then(|date| jiff::tz::TimeZone::UTC.to_timestamp(date))
+        })
+        .or_else(|_| {
+            parser
+                .parse_date(value)
+                .and_then(|date| jiff::tz::TimeZone::UTC.to_timestamp(date.at(0, 0, 0, 0)))
+        })
+        .ok()
+}
+
+/// Reads timestamps from both the original epoch-second records and current date strings.
+pub(crate) fn timestamp<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> Result<Option<Timestamp>, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Stored {
+        Seconds(i64),
+        Stamp(Timestamp),
+    }
+
+    Ok(
+        Option::<Stored>::deserialize(deserializer)?.and_then(|value| match value {
+            Stored::Seconds(seconds) => Timestamp::from_second(seconds).ok(),
+            Stored::Stamp(stamp) => Some(stamp),
+        }),
+    )
 }
 
 impl fmt::Display for ReleaseDate {

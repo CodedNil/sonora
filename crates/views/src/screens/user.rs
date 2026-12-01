@@ -142,7 +142,12 @@ impl UserView {
                         .w_full()
                         .gap_x(layout.gap)
                         .gap_y_6()
-                        .children(cards),
+                        .children(cards.into_iter().enumerate().map(|(index, card)| {
+                            self.scrollbar
+                                .read(cx)
+                                .anchors()
+                                .mark(("profile-card", index), card)
+                        })),
                 )
             })
     }

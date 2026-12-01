@@ -3,6 +3,7 @@ use std::io::Read as _;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::time::UNIX_EPOCH;
+use tracing::debug;
 
 use music::progress;
 use music::{Album, ReleaseType, SavedArtist, ScanDepth, ScanReport, Track};
@@ -261,7 +262,7 @@ fn scan_running(
             .push(format!("cannot save file moves: {error:#}")),
     }
 
-    log::debug!(
+    debug!(
         "local: scanned {found} files and {} folders in {}ms \
          ({}ms walking, {}ms reading {opened} changed tags, {}ms portraits), \
          {} tracks over {} albums",
@@ -555,7 +556,7 @@ fn group_albums(parsed: &[Tagged], looks: &[Look]) -> Vec<Album> {
                 .cloned()
                 .unwrap_or_else(|| wire::shared_artists(&tracks));
             let name = tracks[0].album.clone();
-            let year = album_year(indices, parsed);
+            let date = album_date(indices, parsed);
             let release = indices
                 .iter()
                 .find_map(|&i| parsed[i].release)
@@ -576,7 +577,7 @@ fn group_albums(parsed: &[Tagged], looks: &[Look]) -> Vec<Album> {
                 .map(|cover| (*cover).clone());
 
             let mut album =
-                wire::album_from_tracks(&id, &name, &album_artists, &tracks, year, release, label);
+                wire::album_from_tracks(&id, &name, &album_artists, &tracks, date, release, label);
             // The album folder's own cover replaces the art the first track brought with it.
             if let Some(cover) = folder_cover {
                 album.cover_large = Some(cover.clone());
@@ -590,10 +591,10 @@ fn group_albums(parsed: &[Tagged], looks: &[Look]) -> Vec<Album> {
 /// The year an album is dated by: the first year any of its tracks carries, and the year in its
 /// folder's name when none of them does. The years come from the scan's own reads, so dating an
 /// album of a hundred tracks costs nothing on top.
-fn album_year(indices: &[usize], parsed: &[Tagged]) -> i32 {
+fn album_date(indices: &[usize], parsed: &[Tagged]) -> Option<music::ReleaseDate> {
     indices
         .iter()
-        .find_map(|&i| parsed[i].year)
+        .find_map(|&i| parsed[i].track.release_date)
         .or_else(|| {
             parsed[indices[0]]
                 .track
@@ -602,8 +603,8 @@ fn album_year(indices: &[usize], parsed: &[Tagged]) -> i32 {
                 .and_then(wire::path_from_track_id)
                 .and_then(Path::parent)
                 .and_then(|dir| dated(&folder_name(dir)).1)
+                .and_then(music::ReleaseDate::from_year)
         })
-        .unwrap_or(0)
 }
 
 /// Groups track credits by artist id, keeping the first spelling and best available cover.

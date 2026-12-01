@@ -8,6 +8,7 @@ license.workspace = true
 anyhow.workspace = true
 fastrand.workspace = true
 log.workspace = true
+tracing.workspace = true
 music.workspace = true
 reqwest.workspace = true
 serde.workspace = true

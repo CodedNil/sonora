@@ -58,8 +58,10 @@ pub struct Card {
     fallback: Option<SharedString>,
     accent: bool,
     art: Option<Pixels>,
+    list_art: Option<Pixels>,
     art_radius: Option<Pixels>,
     circle: bool,
+    centered: bool,
     tint: Option<Hsla>,
     explicit: bool,
     recommended: bool,
@@ -106,8 +108,10 @@ impl Card {
             fallback: None,
             accent: false,
             art: None,
+            list_art: None,
             art_radius: None,
             circle: false,
+            centered: false,
             tint: None,
             explicit: false,
             recommended: false,
@@ -231,8 +235,20 @@ impl Card {
         self
     }
 
+    /// Sizes a listed cover while keeping the card in its full-width row layout.
+    pub fn list_art(mut self, art: Pixels) -> Self {
+        self.list_art = Some(art);
+        self
+    }
+
     pub fn art_radius(mut self, radius: Pixels) -> Self {
         self.art_radius = Some(radius);
+        self
+    }
+
+    /// Centres artwork and captions together, including the explicit badge beside the title.
+    pub fn centered(mut self) -> Self {
+        self.centered = true;
         self
     }
 
@@ -390,8 +406,10 @@ impl RenderOnce for Card {
             fallback,
             accent,
             art,
+            list_art,
             art_radius,
             circle,
+            centered,
             tint,
             explicit,
             recommended,
@@ -419,13 +437,14 @@ impl RenderOnce for Card {
         let theme = *cx.theme();
         let inset = theme.metrics.pad;
         let height = snapped(theme.metrics.list_row, window);
-        let listed = art.is_none() && tile.is_none();
+        let listed = tile.is_none() && (art.is_none() || list_art.is_some());
         // The play button wears the cover's own colours once the cache has the art,
         // and the theme's primary until then.
         let play_fill =
             theme.cover_fill(cover.as_deref().and_then(|cover| cover_palette(cover, cx)));
         let art_radius = art_radius.or_else(|| tile.map(|_| theme.radius));
-        let art = art
+        let art = list_art
+            .or(art)
             .or(tile)
             .unwrap_or_else(|| snapped(height - inset * 2., window));
         // How round the cover is, which the scrim over it and a glance card around it follow.
@@ -632,6 +651,7 @@ impl RenderOnce for Card {
             true => div()
                 .flex()
                 .items_center()
+                .when(centered, |this| this.justify_center())
                 .gap(px(3.))
                 .min_w_0()
                 .when(recommended, |this| this.child(Sparkle::new()))

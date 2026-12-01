@@ -7,6 +7,7 @@
 //! one made offline is sent once the service can be reached.
 
 use std::time::{Duration, Instant, SystemTime};
+use tracing::warn;
 
 use futures::future::join_all;
 use gpui::{App, Context, Entity, SharedString, Task};
@@ -608,7 +609,7 @@ impl Scrobbling {
             let at = play.at;
             self.io.spawn(async move {
                 if let Err(error) = client.played(&id, at).await {
-                    log::warn!("scrobble: cannot submit the track to its provider: {error:#}");
+                    warn!("scrobble: cannot submit the track to its provider: {error:#}");
                 }
             });
         }
@@ -695,7 +696,7 @@ fn played(track: &Track, at: SystemTime) -> Option<Play> {
         artist,
         title: track.name.clone(),
         album: Some(track.album.clone()).filter(|album| !album.is_empty()),
-        duration: track.duration,
+        duration: track.duration?,
         at,
         isrc: track.isrc.clone().filter(|isrc| !isrc.is_empty()),
     })
@@ -708,7 +709,7 @@ fn send_reports(io: &Io) -> mpsc::UnboundedSender<Reported> {
     io.spawn(async move {
         while let Some((client, id, report, position)) = queued.recv().await {
             if let Err(error) = client.report(&id, report, position).await {
-                log::warn!("scrobble: cannot report the track to its provider: {error:#}");
+                warn!("scrobble: cannot report the track to its provider: {error:#}");
             }
         }
     });
