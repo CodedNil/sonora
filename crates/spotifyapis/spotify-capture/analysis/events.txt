@@ -1,0 +1,2083 @@
+====================================================================================================
+POST https://spclient.wg.spotify.com/gabo-receiver-service/public/v3/events/  [HTTP/2.0] ts=1795718587.138
+-- request headers
+content-length: 471
+content-encoding: gzip
+content-type: application/x-protobuf
+user-agent: Spotify/129500453 Linux/0 (PC desktop)
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://spclient.wg.spotify.com
+accept-language: en
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[binary 471 bytes] 1f8b08000000000000035d91416b134114c7a956769d8aac23a4667a092da20476dd6437490b2da51141444b3108dee264e6253b647766d99d94e60304a1975e5a0f420f82224a4f5e445011f4a25e84e259f123945e7a73ad6e0a5ede9bc3ef
+-- response 200
+cache-control: no-cache
+content-length: 0
+access-control-allow-origin: https://spclient.wg.spotify.com
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:43:06 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+(empty)
+====================================================================================================
+POST https://spclient.wg.spotify.com/gabo-receiver-service/v3/events/  [HTTP/2.0] ts=1795718587.215
+-- request headers
+content-length: 2644
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-encoding: gzip
+content-type: application/x-protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://spclient.wg.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[binary 2644 bytes] 1f8b0800000000000003ed186b6c1cc539b367fbecb5639fd7aff89cc7e4e1387188d9d88eb37973b1f338c089e523324a8492cdedd8d9e66ef7d8dd7326153f5690108a8a4810a8fba388b42565dba20256a54a0969ab16d2821088462d515b
+-- response 200
+cache-control: no-cache
+content-length: 0
+access-control-allow-origin: https://spclient.wg.spotify.com
+server-timing: edge;dur=9
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:43:07 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+(empty)
+====================================================================================================
+POST https://spclient.wg.spotify.com/gabo-receiver-service/v3/events/  [HTTP/2.0] ts=1795718587.274
+-- request headers
+content-length: 2683
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-encoding: gzip
+content-type: application/x-protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://spclient.wg.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[binary 2683 bytes] 1f8b0800000000000003ed9a7b6c1cc51dc767d777dc791d9c631b883928bd1eae08466beffb764d0b499cb401f2b06c474af28f33bb3b6b2fbebbbdecedd90942d4d0509ba0b406d1101a2809a1940422bb69056e9021e52112141e0542d34a
+-- response 200
+cache-control: no-cache
+content-length: 0
+access-control-allow-origin: https://spclient.wg.spotify.com
+server-timing: edge;dur=22
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:43:06 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+(empty)
+====================================================================================================
+POST https://gew1-spclient.spotify.com/herodotus/spotify.resumption.v1.CurrentStateService/ListCurrentStates  [HTTP/2.0] ts=1795718587.283
+-- request headers
+content-length: 109
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-type: application/x-protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://gew1-spclient.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[protobuf decode_raw]
+2: 1000
+4: "cs.resume_point_revisions.exists(revision, revision.update_time > timestamp(\'2026-11-26T17:24:16.671Z\'))"
+
+-- response 200
+content-type: application/grpc
+cache-control: private, max-age=0
+date: Thu, 26 Nov 2026 18:43:07 GMT
+grpc-status: 0
+grpc-accept-encoding: gzip,x-snappy-framed
+grpc-encoding: identity
+content-length: 0
+access-control-allow-origin: *
+server-timing: edge;dur=4
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+(empty)
+====================================================================================================
+POST https://gew1-spclient.spotify.com/herodotus/spotify.resumption.v1.ResumePointRevisionService/ListResumePointRevisions  [HTTP/2.0] ts=1795718587.283
+-- request headers
+content-length: 33
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-type: application/x-protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://gew1-spclient.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[protobuf decode_raw]
+2: "spotify:list:play-history:v1"
+3: 500
+
+-- response 200
+content-type: application/grpc
+cache-control: private, max-age=0
+date: Thu, 26 Nov 2026 18:43:07 GMT
+grpc-status: 0
+grpc-accept-encoding: gzip,x-snappy-framed
+grpc-encoding: identity
+access-control-allow-origin: *
+content-encoding: gzip
+content-length: 29013
+server-timing: edge;dur=10
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+[protobuf decode_raw]
+1 {
+  1: "112d9f5e-5f6b-4f7c-b0ed-487170e162e2"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:5uPaqMMt59KGrdKIitDRqa"
+  }
+  3 {
+    1: 1795718425
+    2: 353000000
+  }
+  4 {
+    1: 1795718425
+    2: 402000000
+  }
+}
+1 {
+  1: "970e970b-8b30-4353-a4a5-63511f2c6583"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:2MLTj37cnRXEFMrvf9RVCa"
+  }
+  3 {
+    1: 1795718225
+    2: 778000000
+  }
+  4 {
+    1: 1795718225
+    2: 801000000
+  }
+}
+1 {
+  1: "cc778d20-23a3-445d-9a70-966edc95093e"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:5OkpIvcQMpwPKLP8JebVDi"
+  }
+  3 {
+    1: 1795718076
+    2: 841000000
+  }
+  4 {
+    1: 1795718076
+    2: 829000000
+  }
+}
+1 {
+  1: "e8006e88-ce37-49ea-ad7d-ce2fa0ff9dbd"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:68QyrSzpnoU04AAhE5z8lj"
+  }
+  3 {
+    1: 1795717830
+    2: 423000000
+  }
+  4 {
+    1: 1795717830
+    2: 430000000
+  }
+}
+1 {
+  1: "9b533a44-13c8-4158-a804-da2a30e34acb"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:14ahZtLV5yKtqQATTfQta0"
+  }
+  3 {
+    1: 1795717674
+    2: 606000000
+  }
+  4 {
+    1: 1795717674
+    2: 629000000
+  }
+}
+1 {
+  1: "f434bb4e-c03d-44c5-b181-38bf84ff4473"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:57zslQlwkYyVqErssPWDvA"
+  }
+  3 {
+    1: 1795717496
+    2: 458000000
+  }
+  4 {
+    1: 1795717496
+    2: 541000000
+  }
+}
+1 {
+  1: "cdc929b7-87bb-4cd1-94ae-0d3ea744d719"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:674Tdou1Aryr6ZUwIidbl0"
+  }
+  3 {
+    1: 1795717306
+    2: 89000000
+  }
+  4 {
+    1: 1795717306
+    2: 81000000
+  }
+}
+1 {
+  1: "eb0851e8-2108-4dcb-b349-09b84278f605"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:4eOPOVj9zOdHYmrvw0KqJx"
+  }
+  3 {
+    1: 1795717124
+    2: 776000000
+  }
+  4 {
+    1: 1795717126
+    2: 501000000
+  }
+}
+1 {
+  1: "dbe6dcc8-1001-4d9b-947e-7a7ecb3b9ae8"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:3q6MPH1WsErMrJHR1r0bjw"
+  }
+  3 {
+    1: 1795717123
+    2: 989000000
+  }
+  4 {
+    1: 1795717126
+    2: 501000000
+  }
+}
+1 {
+  1: "010274b2-778d-4901-aadb-f96b93a71c9b"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:4eOPOVj9zOdHYmrvw0KqJx"
+  }
+  3 {
+    1: 1795717122
+    2: 815000000
+  }
+  4 {
+    1: 1795717126
+    2: 501000000
+  }
+}
+1 {
+  1: "c9c7d55d-2ae9-440a-9d12-62c9d945b219"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:2zCGsA9HAE5x1Yyt6VfkQM"
+  }
+  3 {
+    1: 1795717120
+    2: 864000000
+  }
+  4 {
+    1: 1795717126
+    2: 501000000
+  }
+}
+1 {
+  1: "6faf5e87-84d0-428e-9d49-f93f1cd4084b"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:0mIvRrpvEg5NDJIEoXee1E"
+  }
+  3 {
+    1: 1795713854
+    2: 275000000
+  }
+  4 {
+    1: 1795713856
+    2: 671000000
+  }
+}
+1 {
+  1: "2b01cf3c-8728-4ddf-b6fd-d53f8bdd015b"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:6TADqg6xH8tqwT6ZmfOxBp"
+  }
+  3 {
+    1: 1795713846
+    2: 598000000
+  }
+  4 {
+    1: 1795713846
+    2: 652000000
+  }
+}
+1 {
+  1: "a751208d-2fe3-4374-afd1-9d10fc07fdc5"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:3eaR4x5IM5KPhQ4Ur0O1Yk"
+  }
+  3 {
+    1: 1795713660
+    2: 657000000
+  }
+  4 {
+    1: 1795713667
+    2: 604000000
+  }
+}
+1 {
+  1: "1176768d-c93a-488d-8a93-fd4a5a5c91df"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:1dZ2IE5cYxZNYaNhfCSNxL"
+  }
+  3 {
+    1: 1795713438
+    2: 898000000
+  }
+  4 {
+    1: 1795713439
+    2: 5000000
+  }
+}
+1 {
+  1: "270eeb70-3188-4df8-b32b-2db03be5e6dc"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:5UF2Umn0g7KsLHrIGUV8nq"
+  }
+  3 {
+    1: 1795713424
+    2: 494000000
+  }
+  4 {
+    1: 1795713424
+    2: 537000000
+  }
+}
+1 {
+  1: "b390bef5-1a9d-4186-a3a3-a1e44f9254d6"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:2a5MkKmuigi8mqJNzGpRQv"
+  }
+  3 {
+    1: 1795713188
+    2: 731000000
+  }
+  4 {
+    1: 1795713197
+    2: 946000000
+  }
+}
+1 {
+  1: "0d57c8fc-57ea-4a63-8fb9-7db7b1b04089"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:2ulOPDCwY6YKd8lUtVPfSx"
+  }
+  3 {
+    1: 1795711580
+    2: 173000000
+  }
+  4 {
+    1: 1795711580
+    2: 251000000
+  }
+}
+1 {
+  1: "e10aec0b-541b-4a7a-af6d-e817559d7382"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:3jIEM40fVOvSaX4IfZbCZd"
+  }
+  3 {
+    1: 1795711414
+    2: 451000000
+  }
+  4 {
+    1: 1795711414
+    2: 487000000
+  }
+}
+1 {
+  1: "0556e75d-1b8f-4399-98bc-2fbf84e577d5"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:2b32fREXLDet9q6eYvdzM1"
+  }
+  3 {
+    1: 1795711217
+    2: 576000000
+  }
+  4 {
+    1: 1795711217
+    2: 662000000
+  }
+}
+1 {
+  1: "1df74d83-b3fa-4e4a-af7a-6677d901d140"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:3CQqY9BxLZE6HmieR7fvNM"
+  }
+  3 {
+    1: 1795711018
+    2: 843000000
+  }
+  4 {
+    1: 1795711018
+    2: 954000000
+  }
+}
+1 {
+  1: "32d3a100-2338-4382-83c1-18a3de58f529"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:4qpOmcLuLFjaSvmbQIq4ft"
+  }
+  3 {
+    1: 1795710470
+    2: 562000000
+  }
+  4 {
+    1: 1795710476
+    2: 927000000
+  }
+}
+1 {
+  1: "d0b4a6a4-b30b-403d-a6f0-162851e62fc1"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:1LyBEzSxNBrPeTh3Aq9lvn"
+  }
+  3 {
+    1: 1795710227
+    2: 853000000
+  }
+  4 {
+    1: 1795710227
+    2: 877000000
+  }
+}
+1 {
+  1: "4b3bd3e1-f294-419e-8e5b-bc9e665cb259"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:2w2h0NovkTmejE4dPsl8qA"
+  }
+  3 {
+    1: 1795710015
+    2: 326000000
+  }
+  4 {
+    1: 1795710015
+    2: 376000000
+  }
+}
+1 {
+  1: "5bd1bd44-24c7-4e6e-a6aa-b82605e831cb"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:6BfN2z3FfrqT8poo78l5hY"
+  }
+  3 {
+    1: 1795709514
+    2: 355000000
+  }
+  4 {
+    1: 1795709514
+    2: 387000000
+  }
+}
+1 {
+  1: "0263780a-e258-4955-977d-4299347e8aae"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:4MlstlvEZVegz6fvYkCB61"
+  }
+  3 {
+    1:
+====================================================================================================
+POST https://spclient.wg.spotify.com/gabo-receiver-service/v3/events/  [HTTP/2.0] ts=1795718587.338
+-- request headers
+content-length: 2815
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-encoding: gzip
+content-type: application/x-protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://spclient.wg.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[binary 2815 bytes] 1f8b0800000000000003ed5a7b7014451e9ed92cec3a282c234abb7ae556c4c28a4e9c9d7de754c88bbc36129350c7f94f9c9de94dc6ecee0cb3b382967717042e111412ca070a1294972482883c0292804888502820780277390111e5780828
+-- response 200
+cache-control: no-cache
+content-length: 12
+access-control-allow-origin: https://spclient.wg.spotify.com
+server-timing: edge;dur=35
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:43:07 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+[protobuf decode_raw]
+1 {
+  1: 5
+  3: 2
+}
+1 {
+  1: 14
+  3: 2
+}
+
+====================================================================================================
+POST https://spclient.wg.spotify.com/gabo-receiver-service/v3/events/  [HTTP/2.0] ts=1795718587.412
+-- request headers
+content-length: 3076
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-encoding: gzip
+content-type: application/x-protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://spclient.wg.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[binary 3076 bytes] 1f8b0800000000000003ed997f8ce36699c76d27b333f8daed10f69625153a6b29b01d9aa9edf85706b86e92c94c7e4c7e673289efa4e21faf134f1cdbb19d9feadded2d57ba5d09ba2c50aa2d82b67794765ba1d522ca52d1aa702db445c0aa
+-- response 200
+cache-control: no-cache
+content-length: 0
+access-control-allow-origin: https://spclient.wg.spotify.com
+server-timing: edge;dur=37
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:43:07 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+(empty)
+====================================================================================================
+POST https://spclient.wg.spotify.com/gabo-receiver-service/public/v3/events/  [HTTP/2.0] ts=1795718587.486
+-- request headers
+content-length: 675
+content-encoding: gzip
+content-type: application/x-protobuf
+user-agent: Spotify/129500453 Linux/0 (PC desktop)
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://spclient.wg.spotify.com
+accept-language: en
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[binary 675 bytes] 1f8b0800000000000003d5944f4854411cc75d5dd9d758babe44dd67c162888bf25e6f779fae8261fe39d421911631bad8ec9bd9dd61df9b79ed9b2d0d0f4158e0458a8c2e155111952048104466d11fa9a420d15361e0b183285dbcf5fcb36b
+-- response 200
+cache-control: no-cache
+content-length: 0
+access-control-allow-origin: https://spclient.wg.spotify.com
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:43:07 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+(empty)
+====================================================================================================
+POST https://gew1-spclient.spotify.com/capping-api/spotify.cappingapi.v1.CappingApi/PutConsumption  [HTTP/2.0] ts=1795718587.948
+-- request headers
+content-length: 9
+accept: application/x-protobuf
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-type: application/x-protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://gew1-spclient.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[protobuf decode_raw]
+1: "\002\001\003\007\005"
+2: ""
+
+-- response 200
+content-type: application/grpc
+cache-control: private, max-age=0
+date: Thu, 26 Nov 2026 18:43:07 GMT
+grpc-status: 0
+grpc-accept-encoding: gzip,x-snappy-framed
+grpc-encoding: identity
+content-encoding: zstd
+content-length: 229
+server-timing: edge;dur=9
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-origin: https://gew1-spclient.spotify.com
+access-control-allow-credentials: true
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+[protobuf decode_raw]
+1 {
+  1: 2
+  8: "Spotify.Feature.PickAndShuffle"
+  9: 1
+}
+1 {
+  1: 7
+  2: 1
+  4 {
+    1: ""
+    2 {
+      1: 253402300799
+    }
+  }
+  6: 1
+  8: "Spotify.Feature.Bluejay"
+  9: 1
+}
+1 {
+  1: 3
+  9: 1
+}
+1 {
+  1: 5
+  2: 1
+  3 {
+    1: 1796082257
+  }
+  4 {
+    1 {
+      1: 1793490257
+    }
+    2 {
+      1: 1796082257
+    }
+    4: 1000
+  }
+  5 {
+    1: 1796082257
+  }
+  8: "Spotify.Feature.Kallax"
+  9: 1
+}
+1 {
+  1: 1
+  2: 1
+  4 {
+    1 {
+      1: 1793491200
+    }
+    2 {
+      1: 1796083200
+    }
+    6: "audiobook_payg_entitlement_subaccount"
+  }
+  5 {
+    1: 1796083200
+  }
+  6: 1
+  8: "Spotify.Feature.AudiobookSubscription"
+  9: 1
+}
+
+====================================================================================================
+OPTIONS https://gew1-spclient.spotify.com/melody/v1/msg/batch  [HTTP/2.0] ts=1795718595.281
+-- request headers
+accept: */*
+access-control-request-method: POST
+access-control-request-headers: authorization,client-token
+origin: https://xpui.app.spotify.com
+user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.7680.179 Spotify/1.2.95.453 Safari/537.36
+sec-fetch-mode: cors
+sec-fetch-site: same-site
+sec-fetch-dest: empty
+referer: https://xpui.app.spotify.com/
+accept-encoding: gzip, deflate, br, zstd
+accept-language: en
+priority: u=1, i
+-- request body
+(empty)
+-- response 200
+access-control-allow-origin: https://xpui.app.spotify.com
+access-control-allow-credentials: true
+access-control-allow-methods: DELETE,GET,PATCH,POST,PUT,OPTIONS
+access-control-allow-headers: Accept,Authorization,Origin,Content-Type,Spotify-App-Version,App-Platform,X-Spotify-Connection-Id,X-Client-Id,X-Spotify-Quicksilver-Uri,client-token,content-access-token,x-cloud-trace-context
+access-control-max-age: 604800
+vary: Accept-Encoding
+date: Thu, 26 Nov 2026 18:43:14 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+content-length: 0
+alt-svc: h3=":443"; ma=2592000
+-- response body
+(empty)
+====================================================================================================
+POST https://gew1-spclient.spotify.com/melody/v1/msg/batch  [HTTP/2.0] ts=1795718595.318
+-- request headers
+content-length: 436
+accept: */*
+content-type: text/plain;charset=UTF-8
+origin: https://xpui.app.spotify.com
+user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.7680.179 Spotify/1.2.95.453 Safari/537.36
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+sec-ch-ua: "Not-A.Brand";v="24", "Chromium";v="146"
+sec-ch-ua-mobile: ?0
+sec-ch-ua-platform: "Linux"
+sec-fetch-site: same-site
+sec-fetch-mode: cors
+sec-fetch-dest: empty
+referer: https://xpui.app.spotify.com/
+accept-encoding: gzip, deflate, br, zstd
+accept-language: en
+priority: u=1, i
+-- request body
+{
+ "messages": [
+  {
+   "type": "jssdk_playback_start",
+   "message": {
+    "play_track": "spotify:canvas:6fDA28H0KkExtiT4jfmiwC",
+    "file_id": "8f99646bc7cc3e9cb1043c4be4c940f1",
+    "playback_id": "4cf40ee834f049ab9f8712d7039b6d74",
+    "session_id": "1795718587480",
+    "ms_start_position": 3058,
+    "initially_paused": true,
+    "client_id": "",
+    "correlation_id": "",
+    "feature_identifier": ""
+   }
+  }
+ ],
+ "sdk_id": "overture:4.77.1",
+ "platform": "Partner spotify desktop",
+ "client_version": "1.2.95.453"
+}
+-- response 202
+content-type: application/json
+cache-control: private, max-age=0
+content-length: 14
+access-control-allow-origin: https://xpui.app.spotify.com
+server-timing: edge;dur=2
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:43:15 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+{
+ "status": 202
+}
+====================================================================================================
+POST https://gew1-spclient.spotify.com/herodotus/spotify.resumption.v1.ResumePointRevisionService/CreateResumePointRevision  [HTTP/2.0] ts=1795718613.229
+-- request headers
+content-length: 85
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-type: application/x-protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://gew1-spclient.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[protobuf decode_raw]
+2: "spotify:list:play-history:v1"
+4 {
+  2 {
+    6: "spotify:track:18gnbzwrQjunR6kpaTJp6F"
+  }
+  3 {
+    1: 1795718613
+    2: 195000000
+  }
+}
+
+-- response 200
+content-type: application/grpc
+cache-control: private, max-age=0
+date: Thu, 26 Nov 2026 18:43:33 GMT
+grpc-status: 0
+grpc-accept-encoding: gzip,x-snappy-framed
+grpc-encoding: identity
+content-length: 137
+access-control-allow-origin: *
+server-timing: edge;dur=5
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+[protobuf decode_raw]
+1 {
+  1: "465e68b1-2744-4731-b559-fdb27e3a252e"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:18gnbzwrQjunR6kpaTJp6F"
+  }
+  3 {
+    1: 1795718613
+    2: 195000000
+  }
+  4 {
+    1: 1795718613
+    2: 240000000
+  }
+}
+
+====================================================================================================
+POST https://gew1-spclient.spotify.com/melody/v1/msg/batch  [HTTP/2.0] ts=1795718613.790
+-- request headers
+content-length: 5156
+accept: */*
+content-type: text/plain;charset=UTF-8
+origin: https://xpui.app.spotify.com
+user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.7680.179 Spotify/1.2.95.453 Safari/537.36
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+sec-ch-ua: "Not-A.Brand";v="24", "Chromium";v="146"
+sec-ch-ua-mobile: ?0
+sec-ch-ua-platform: "Linux"
+sec-fetch-site: same-site
+sec-fetch-mode: cors
+sec-fetch-dest: empty
+referer: https://xpui.app.spotify.com/
+accept-encoding: gzip, deflate, br, zstd
+accept-language: en
+priority: u=1, i
+-- request body
+{
+ "messages": [
+  {
+   "type": "jssdk_playback_stats",
+   "message": {
+    "play_track": "spotify:canvas:6fDA28H0KkExtiT4jfmiwC",
+    "file_id": "8f99646bc7cc3e9cb1043c4be4c940f1",
+    "playback_id": "4cf40ee834f049ab9f8712d7039b6d74",
+    "internal_play_id": "1",
+    "memory_cached": false,
+    "persistent_cached": false,
+    "audio_format": "",
+    "video_format": "vp9",
+    "manifest_id": "8f99646bc7cc3e9cb1043c4be4c940f1",
+    "protected": false,
+    "key_system": "",
+    "key_system_impl": "",
+    "urls_json": "{\"version\":\"1.0.0\",\"urls\":[{\"url\":\"\",\"segments\":3,\"avg_bw\":0},{\"url\":\"https://video-cf.spotifycdn.com/segments/v1/origins/663f2769e1d1428189d67704a5271cf8/sources/8f99646bc7cc3e9cb1043c4be4c940f1/encodings/a71eb4405ea811f1a407bb987701e036/profiles/3/{{segment_timestamp}}.webm?fauth=eyJraWQiOiJTUE9UWjM2S1lGRkVNNDZaRVlYMzdVUTNPMjJXTjE1REw2Q1QiLCJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzY2RuLXVybC1zaWduZXIiLCJleHAiOjE3OTYzMjMzODgsIm5iZiI6MTc5NTcxODU4OCwicGF0aHMiOiIqL2VuY29kaW5ncy9hNzFlYjQ0MDVlYTgxMWYxYTQwN2JiOTg3NzAxZTAzNi8qIn0.obki1En4pMscrdsmOQqV5ZdNYd7FkFjFALxEKGs_RfciMusVmhrDPSil_ZJfHyPwjzpmKa1OEShBRfPRHns1MxCDHpn6mVmGCQZ2XEy3-PiZ1aeTyqSl2hU336jdPlQIFQtqy7fsy7oQ4gJ79JecITSxfMNbUP1M5nO9-gMl76NNtU2ao30eQPFV3NFVLUp40Hh6Br8WusMEnx78RGgY2Z3cseYBglZW5q-7xRJ0HW1rjz6EiIee2Z3oBurVILG1r1Ps-n8X5ITxSOzBPhPAu3uSGdVMDpYNmm8uIB_iWS3_CNLZ60llBJMSnnuVDIyUgDR2N8OaWn0FeYpaB-hP4A&token_ak=st%3D1795718588%7Eexp%3D1796323388%7Eacl%3D*%2Fencodings%2Fa71eb4405ea811f1a407bb987701e036%2F*%7Ehmac%3Ddb122d1cc20327246ee8f1a3337555d8172e68b565ed7c97ae15a21d1d6c7270&token_cf=1796323388-SBmJ4woOfNpctPKOhsQgnC7TeLLZazA%2B1m20sNL6brA%3D\",\"segments\":3,\"avg_bw\":14619387.3398038}]}",
+    "start_time": 1795718588101,
+    "end_time": 1795718613674,
+    "external_start_time": 0,
+    "ms_play_latency": 1974,
+    "ms_init_latency": 901,
+    "ms_head_latency": 1266,
+    "ms_first_bytes_latency": 1974,
+    "ms_manifest_latency": 499,
+    "ms_resolve_latency": 0,
+    "ms_license_session_latency": null,
+    "ms_license_generation_latency": null,
+    "ms_license_request_latency": null,
+    "ms_license_update_latency": null,
+    "ms_played": 17641,
+    "ms_nominal_played": 17641,
+    "ms_file_duration": 8000,
+    "ms_actual_duration": 7999,
+    "ms_metadata_duration": 0,
+    "ms_start_position": 3058,
+    "ms_end_position": 4816,
+    "ms_initial_rebuffer": 1273,
+    "ms_seek_rebuffer": 0,
+    "ms_seek_rebuffer_longest": 0,
+    "ms_stall_rebuffer": 0,
+    "ms_stall_rebuffer_longest": 0,
+    "ms_played_per_surface": {},
+    "ms_played_visible": 0,
+    "n_stalls": 0,
+    "n_rendition_upgrade": 0,
+    "n_rendition_downgrade": 0,
+    "bps_bandwidth_max": 26991081.967213117,
+    "bps_bandwidth_min": 17112.582781456953,
+    "bps_bandwidth_avg": 13206329.782443339,
+    "n_seekback": 0,
+    "n_seekforward": 0,
+    "audio_start_bitrate": null,
+    "video_start_bitrate": 824496,
+    "start_bitrate": 824496,
+    "time_weighted_bitrate": 795285,
+    "reason_start": "unknown",
+    "reason_end": "endplay",
+    "initially_paused": true,
+    "had_error": false,
+    "n_warnings": 2,
+    "n_navigator_offline": 0,
+    "session_id": "1795718587480",
+    "sequence_id": 0,
+    "client_id": "",
+    "correlation_id": "",
+    "n_dropped_video_frames": 0,
+    "n_total_video_frames": 652,
+    "resolution_max": 320,
+    "resolution_min": 320,
+    "total_bytes": 1235787,
+    "strategy": "MSE",
+    "ms_played_per_audio_format": {},
+    "ms_played_per_video_format": {
+     "vp9;824496;320": 17641
+    }
+   }
+  },
+  {
+   "type": "jssdk_playback_error",
+   "message": {
+    "sdk_id": "overture:4.77.1",
+    "playback_id": "4cf40ee834f049ab9f8712d7039b6d74",
+    "session_id": "1795718587480",
+    "package_version": "4.77.1-169f81001",
+    "feature_identifier": "",
+    "device_id": "",
+    "device_model": "",
+    "device_brand": "",
+    "os_name": "",
+    "os_version": "",
+    "play_track": "spotify:canvas:6fDA28H0KkExtiT4jfmiwC",
+    "content_id": "8f99646bc7cc3e9cb1043c4be4c940f1",
+    "content_class": "DirectorManifestMSEContent",
+    "content_type": "unknown",
+    "media_type": "video",
+    "position": 4816,
+    "strategy": "MSE",
+    "protected": false,
+    "url": "https://canvaz.scdn.co/upload/artist/06HL4z0CvFAxyc27GXpf02/video/cd6dbf0945194250af0771872aa22b8e.cnvs.mp4",
+    "preloading": false,
+    "player_sequence_index": 1,
+    "key_system": "",
+    "key_system_label": "",
+    "key_system_impl": "",
+    "trace_id": "3153e637c0d60d430821a754ec891d02",
+    "category": "PlaybackError",
+    "severity": "Warning",
+    "code": "PLAYER_CONTAINER_ELEMENT_NOT_FOUND",
+    "message": "Container element was not found in the DOM",
+    "license_server": "",
+    "debug": {
+     "position": 0
+    }
+   }
+  },
+  {
+   "type": "jssdk_playback_error",
+   "message": {
+    "sdk_id": "overture:4.77.1",
+    "playback_id": "4cf40ee834f049ab9f8712d7039b6d74",
+    "session_id": "1795718587480",
+    "package_version": "4.77.1-169f81001",
+    "feature_identifier": "",
+    "device_id": "",
+    "device_model": "",
+    "device_brand": "",
+    "os_name": "",
+    "os_version": "",
+    "play_track": "spotify:canvas:6fDA28H0KkExtiT4jfmiwC",
+    "content_id": "8f99646bc7cc3e9cb1043c4be4c940f1",
+    "content_class": "DirectorManifestMSEContent",
+    "content_type": "unknown",
+    "media_type": "video",
+    "position": 4816,
+    "strategy": "MSE",
+    "protected": false,
+    "url": "https://canvaz.scdn.co/upload/artist/06HL4z0CvFAxyc27GXpf02/video/cd6dbf0945194250af0771872aa22b8e.cnvs.mp4",
+    "preloading": false,
+    "player_sequence_index": 1,
+    "key_system": "",
+    "key_system_label": "",
+    "key_system_impl": "",
+    "trace_id": "7a08e93c2289a0b3c4f4a1625d4fa4b5",
+    "category": "PlaybackError",
+    "severity": "Warning",
+    "code": "PLAYER_CONTAINER_ELEMENT_NOT_FOUND",
+    "message": "Container element was not found in the DOM",
+    "license_server": "",
+    "debug": {
+     "position": 0
+    }
+   }
+  }
+ ],
+ "sdk_id": "overture:4.77.1",
+ "platform": "
+-- response 202
+content-type: application/json
+cache-control: private, max-age=0
+content-length: 14
+access-control-allow-origin: https://xpui.app.spotify.com
+server-timing: edge;dur=2
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:43:33 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+{
+ "status": 202
+}
+====================================================================================================
+POST https://spclient.wg.spotify.com/gabo-receiver-service/v3/events/  [HTTP/2.0] ts=1795718617.563
+-- request headers
+content-length: 4657
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-encoding: gzip
+content-type: application/x-protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://spclient.wg.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[binary 4657 bytes] 1f8b0800000000000003ed9c0d7cd4649ec7f36432cc1010861c2b653c75b6f6a4964dc9bc6606f78452c0f25e5b7091bbfb944cf28486ce4cc6990c143eeb6e61e92eb2b76b617d41775751ab421128c5975a45d17515915b7141acb8ab809c
+-- response 200
+cache-control: no-cache
+content-length: 0
+access-control-allow-origin: https://spclient.wg.spotify.com
+server-timing: edge;dur=23
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:43:37 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+(empty)
+====================================================================================================
+POST https://spclient.wg.spotify.com/gabo-receiver-service/v3/events/  [HTTP/2.0] ts=1795718618.043
+-- request headers
+content-length: 1336
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-encoding: gzip
+content-type: application/x-protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://spclient.wg.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[binary 1336 bytes] 1f8b0800000000000003ed946f6c13651cc79fe7ee9aab274239097f0e5f3483041c696dafd7765d40ec263a50e658c332f6a6dc9fa7ddd1eb3db7bbebfe185eb0e9c232312e8b9a85178803143031b8173217310bbe1079218b8484ec854e48
+-- response 200
+cache-control: no-cache
+content-length: 0
+access-control-allow-origin: https://spclient.wg.spotify.com
+server-timing: edge;dur=39
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:43:37 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+(empty)
+====================================================================================================
+POST https://gew1-spclient.spotify.com/melody/v1/msg/batch  [HTTP/2.0] ts=1795718618.200
+-- request headers
+content-length: 437
+accept: */*
+content-type: text/plain;charset=UTF-8
+origin: https://xpui.app.spotify.com
+user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.7680.179 Spotify/1.2.95.453 Safari/537.36
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+sec-ch-ua: "Not-A.Brand";v="24", "Chromium";v="146"
+sec-ch-ua-mobile: ?0
+sec-ch-ua-platform: "Linux"
+sec-fetch-site: same-site
+sec-fetch-mode: cors
+sec-fetch-dest: empty
+referer: https://xpui.app.spotify.com/
+accept-encoding: gzip, deflate, br, zstd
+accept-language: en
+priority: u=1, i
+-- request body
+{
+ "messages": [
+  {
+   "type": "jssdk_playback_start",
+   "message": {
+    "play_track": "spotify:canvas:6GCvqPi77NAtLy0Wd8jCRP",
+    "file_id": "c86fd09986043c529cc976a908119f84",
+    "playback_id": "58368440a2b34a6a967ec653c4f4a687",
+    "session_id": "1795718587480",
+    "ms_start_position": 2836,
+    "initially_paused": false,
+    "client_id": "",
+    "correlation_id": "",
+    "feature_identifier": ""
+   }
+  }
+ ],
+ "sdk_id": "overture:4.77.1",
+ "platform": "Partner spotify desktop",
+ "client_version": "1.2.95.453"
+}
+-- response 202
+content-type: application/json
+cache-control: private, max-age=0
+content-length: 14
+access-control-allow-origin: https://xpui.app.spotify.com
+server-timing: edge;dur=4
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:43:37 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+{
+ "status": 202
+}
+====================================================================================================
+POST https://gew1-spclient.spotify.com/melody/v1/msg/batch  [HTTP/2.0] ts=1795718618.722
+-- request headers
+content-length: 3143
+accept: */*
+content-type: text/plain;charset=UTF-8
+origin: https://xpui.app.spotify.com
+user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.7680.179 Spotify/1.2.95.453 Safari/537.36
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+sec-ch-ua: "Not-A.Brand";v="24", "Chromium";v="146"
+sec-ch-ua-mobile: ?0
+sec-ch-ua-platform: "Linux"
+sec-fetch-site: same-site
+sec-fetch-mode: cors
+sec-fetch-dest: empty
+referer: https://xpui.app.spotify.com/
+accept-encoding: gzip, deflate, br, zstd
+accept-language: en
+priority: u=1, i
+-- request body
+{
+ "messages": [
+  {
+   "type": "jssdk_playback_stats",
+   "message": {
+    "play_track": "spotify:canvas:6GCvqPi77NAtLy0Wd8jCRP",
+    "file_id": "c86fd09986043c529cc976a908119f84",
+    "playback_id": "58368440a2b34a6a967ec653c4f4a687",
+    "internal_play_id": "1",
+    "memory_cached": false,
+    "persistent_cached": false,
+    "audio_format": "",
+    "video_format": "vp9",
+    "manifest_id": "c86fd09986043c529cc976a908119f84",
+    "protected": false,
+    "key_system": "",
+    "key_system_impl": "",
+    "urls_json": "{\"version\":\"1.0.0\",\"urls\":[{\"url\":\"\",\"segments\":1,\"avg_bw\":0},{\"url\":\"https://video-cf.spotifycdn.com/segments/v1/origins/663f2769e1d1428189d67704a5271cf8/sources/c86fd09986043c529cc976a908119f84/encodings/3b870480077f11efb91481b56865d19f/profiles/0/{{segment_timestamp}}.webm?fauth=eyJraWQiOiJTUE9UWjM2S1lGRkVNNDZaRVlYMzdVUTNPMjJXTjE1REw2Q1QiLCJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzY2RuLXVybC1zaWduZXIiLCJleHAiOjE3OTYzMjM0MTYsIm5iZiI6MTc5NTcxODYxNiwicGF0aHMiOiIqL2VuY29kaW5ncy8zYjg3MDQ4MDA3N2YxMWVmYjkxNDgxYjU2ODY1ZDE5Zi8qIn0.dSBGCrfdhP66z8EoNjf9FzesJXrClB1qCjZuOkxwJp_b_jtk9a--hOxratcXfRMqSg4YjdKsX4ZR75d-_t14gEwU2eff9W9eZ39RndxUiukNtCGqDO-iSnvpDPZvNVpnZvMFJA3zaUW21ePQUO3QaVN8OoB5S1QO-ZWzDm8z58lXqaD-qzvHNtN4NndAAw7dGenCKMCCzU_-UA9W1HDJzDOkqjILVlbUTL3Q-ST1BrLg1eDwa7qNv7siX8bdDmM6YoaoUTzTzwFJx60NBL21TPrqycCPC43Is5VBCOPRt9stKBAA7FdoqJk5tJfvCvYJZD1AuYzMX0LqwxlK_7efzw&token_ak=st%3D1795718616%7Eexp%3D1796323416%7Eacl%3D*%2Fencodings%2F3b870480077f11efb91481b56865d19f%2F*%7Ehmac%3Dcc7bf6785dbc652ef8c01989ba97f2b61881c4d4801953f66b3da31eafaf1b13&token_cf=1796323416-tnhCp9yEwL3Zz6fe%2BLjGsdzDEBM1uix8XxqH6UUJ3N8%3D\",\"segments\":1,\"avg_bw\":27142502.9239766}]}",
+    "start_time": 1795718616538,
+    "end_time": 1795718618582,
+    "external_start_time": 0,
+    "ms_play_latency": null,
+    "ms_init_latency": 658,
+    "ms_head_latency": null,
+    "ms_first_bytes_latency": null,
+    "ms_manifest_latency": 401,
+    "ms_resolve_latency": 0,
+    "ms_license_session_latency": null,
+    "ms_license_generation_latency": null,
+    "ms_license_request_latency": null,
+    "ms_license_update_latency": null,
+    "ms_played": 0,
+    "ms_nominal_played": 0,
+    "ms_file_duration": 7960,
+    "ms_actual_duration": 7960,
+    "ms_metadata_duration": 0,
+    "ms_start_position": 2836,
+    "ms_end_position": 2836,
+    "ms_initial_rebuffer": 0,
+    "ms_seek_rebuffer": 0,
+    "ms_seek_rebuffer_longest": 0,
+    "ms_stall_rebuffer": 0,
+    "ms_stall_rebuffer_longest": 0,
+    "ms_played_per_surface": {},
+    "ms_played_visible": 0,
+    "n_stalls": 0,
+    "n_rendition_upgrade": 0,
+    "n_rendition_downgrade": 1,
+    "bps_bandwidth_max": 27142502.923976608,
+    "bps_bandwidth_min": 19575.757575757576,
+    "bps_bandwidth_avg": 13581039.340776183,
+    "n_seekback": 0,
+    "n_seekforward": 0,
+    "audio_start_bitrate": null,
+    "video_start_bitrate": 3634234,
+    "start_bitrate": 3634234,
+    "time_weighted_bitrate": 0,
+    "reason_start": "unknown",
+    "reason_end": "endplay",
+    "initially_paused": false,
+    "had_error": false,
+    "n_warnings": 0,
+    "n_navigator_offline": 0,
+    "session_id": "1795718587480",
+    "sequence_id": 0,
+    "client_id": "",
+    "correlation_id": "",
+    "n_dropped_video_frames": 0,
+    "n_total_video_frames": 0,
+    "resolution_max": 1080,
+    "resolution_min": 1080,
+    "total_bytes": 1740513,
+    "strategy": "MSE",
+    "ms_played_per_audio_format": {},
+    "ms_played_per_video_format": {}
+   }
+  }
+ ],
+ "sdk_id": "overture:4.77.1",
+ "platform": "Partner spotify desktop",
+ "client_version": "1.2.95.453"
+}
+-- response 202
+content-type: application/json
+cache-control: private, max-age=0
+content-length: 14
+access-control-allow-origin: https://xpui.app.spotify.com
+server-timing: edge;dur=3
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:43:38 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+{
+ "status": 202
+}
+====================================================================================================
+POST https://gew1-spclient.spotify.com/melody/v1/msg/batch  [HTTP/2.0] ts=1795718621.058
+-- request headers
+content-length: 437
+accept: */*
+content-type: text/plain;charset=UTF-8
+origin: https://xpui.app.spotify.com
+user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.7680.179 Spotify/1.2.95.453 Safari/537.36
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+sec-ch-ua: "Not-A.Brand";v="24", "Chromium";v="146"
+sec-ch-ua-mobile: ?0
+sec-ch-ua-platform: "Linux"
+sec-fetch-site: same-site
+sec-fetch-mode: cors
+sec-fetch-dest: empty
+referer: https://xpui.app.spotify.com/
+accept-encoding: gzip, deflate, br, zstd
+accept-language: en
+priority: u=1, i
+-- request body
+{
+ "messages": [
+  {
+   "type": "jssdk_playback_start",
+   "message": {
+    "play_track": "spotify:canvas:1r7BUxu7aMuzp57aN19lFr",
+    "file_id": "1886cc8b42a53e3db69757d582e1db58",
+    "playback_id": "3c30da51fe494d038465b9ca6ba8da6f",
+    "session_id": "1795718587480",
+    "ms_start_position": 2838,
+    "initially_paused": false,
+    "client_id": "",
+    "correlation_id": "",
+    "feature_identifier": ""
+   }
+  }
+ ],
+ "sdk_id": "overture:4.77.1",
+ "platform": "Partner spotify desktop",
+ "client_version": "1.2.95.453"
+}
+-- response 202
+content-type: application/json
+cache-control: private, max-age=0
+content-length: 14
+access-control-allow-origin: https://xpui.app.spotify.com
+server-timing: edge;dur=1
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:43:40 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+{
+ "status": 202
+}
+====================================================================================================
+POST https://gew1-spclient.spotify.com/herodotus/spotify.resumption.v1.ResumePointRevisionService/BatchCreateResumePointRevisions  [HTTP/2.0] ts=1795718623.215
+-- request headers
+content-length: 175
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-type: application/x-protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://gew1-spclient.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[protobuf decode_raw]
+2 {
+  2: "spotify:list:play-history:v1"
+  4 {
+    2 {
+      6: "spotify:track:62V2ZHslgQV98gH4AuVXnr"
+    }
+    3 {
+      1: 1795718618
+      2: 22000000
+    }
+  }
+}
+2 {
+  2: "spotify:list:play-history:v1"
+  4 {
+    2 {
+      6: "spotify:track:34ZfAjSGM4vxJ1P6N5geSp"
+    }
+    3 {
+      1: 1795718615
+      2: 668000000
+    }
+  }
+}
+
+-- response 200
+content-type: application/grpc
+cache-control: private, max-age=0
+date: Thu, 26 Nov 2026 18:43:43 GMT
+grpc-status: 0
+grpc-accept-encoding: gzip,x-snappy-framed
+grpc-encoding: identity
+access-control-allow-origin: *
+content-encoding: gzip
+content-length: 240
+server-timing: edge;dur=8
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+[protobuf decode_raw]
+1 {
+  1: "spotify:list:play-history:v1"
+  2 {
+    1 {
+      1: "4d2ef9b6-553a-4f56-9448-05443ba30a2a"
+      2 {
+        1: "spotify:list:play-history:v1"
+        6: "spotify:track:62V2ZHslgQV98gH4AuVXnr"
+      }
+      3 {
+        1: 1795718618
+        2: 22000000
+      }
+      4 {
+        1: 1795718623
+        2: 231000000
+      }
+    }
+    1 {
+      1: "2d5b8557-988b-4e40-82f2-e579bc230874"
+      2 {
+        1: "spotify:list:play-history:v1"
+        6: "spotify:track:34ZfAjSGM4vxJ1P6N5geSp"
+      }
+      3 {
+        1: 1795718615
+        2: 668000000
+      }
+      4 {
+        1: 1795718623
+        2: 231000000
+      }
+    }
+  }
+}
+
+====================================================================================================
+POST https://spclient.wg.spotify.com/gabo-receiver-service/v3/events/  [HTTP/2.0] ts=1795718647.680
+-- request headers
+content-length: 3214
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-encoding: gzip
+content-type: application/x-protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://spclient.wg.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[binary 3214 bytes] 1f8b0800000000000003ed9a7b902355bdc7fb746698d95e2e8e6161875865b58097adc5cc76ba3bdde915dd4d3299c94c66f29ebcfc63e9c749d2493f9274e759fe31cbc345049db2c05a59aee20315ae729705645d4156b4102debf22a2cae
+-- response 200
+cache-control: no-cache
+content-length: 0
+access-control-allow-origin: https://spclient.wg.spotify.com
+server-timing: edge;dur=24
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:44:07 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+(empty)
+====================================================================================================
+POST https://spclient.wg.spotify.com/gabo-receiver-service/v3/events/  [HTTP/2.0] ts=1795718680.686
+-- request headers
+content-length: 1463
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-encoding: gzip
+content-type: application/x-protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://spclient.wg.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[binary 1463 bytes] 1f8b0800000000000003ed955b6c145518c7cf999965cb80b08c1564d0b82984d6925df7d6bd3418684beb0a85aeddde2c0f652e67b7c3cecd9d59da121e7015c59a281251d29288880a4d244d8db4a9200d268a68a09190107c100801423494
+-- response 200
+cache-control: no-cache
+content-length: 0
+access-control-allow-origin: https://spclient.wg.spotify.com
+server-timing: edge;dur=21
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:44:40 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+(empty)
+====================================================================================================
+POST https://gew1-spclient.spotify.com/herodotus/spotify.resumption.v1.ResumePointRevisionService/CreateResumePointRevision  [HTTP/2.0] ts=1795718680.710
+-- request headers
+content-length: 86
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-type: application/x-protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://gew1-spclient.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[protobuf decode_raw]
+2: "spotify:list:play-history:v1"
+4 {
+  2 {
+    6: "spotify:track:0mCGK2B8oZKFB1OMlJRTtV"
+  }
+  3 {
+    1: 1795718680
+    2: 604000000
+  }
+}
+
+-- response 200
+content-type: application/grpc
+cache-control: private, max-age=0
+date: Thu, 26 Nov 2026 18:44:40 GMT
+grpc-status: 0
+grpc-accept-encoding: gzip,x-snappy-framed
+grpc-encoding: identity
+content-length: 139
+access-control-allow-origin: *
+server-timing: edge;dur=4
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+[protobuf decode_raw]
+1 {
+  1: "13b22dab-1e28-41c7-85cd-8c12a9310657"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:0mCGK2B8oZKFB1OMlJRTtV"
+  }
+  3 {
+    1: 1795718680
+    2: 604000000
+  }
+  4 {
+    1: 1795718680
+    2: 730000000
+  }
+}
+
+====================================================================================================
+POST https://gew1-spclient.spotify.com/melody/v1/msg/batch  [HTTP/2.0] ts=1795718681.326
+-- request headers
+content-length: 4323
+accept: */*
+content-type: text/plain;charset=UTF-8
+origin: https://xpui.app.spotify.com
+user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.7680.179 Spotify/1.2.95.453 Safari/537.36
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+sec-ch-ua: "Not-A.Brand";v="24", "Chromium";v="146"
+sec-ch-ua-mobile: ?0
+sec-ch-ua-platform: "Linux"
+sec-fetch-site: same-site
+sec-fetch-mode: cors
+sec-fetch-dest: empty
+referer: https://xpui.app.spotify.com/
+accept-encoding: gzip, deflate, br, zstd
+accept-language: en
+priority: u=1, i
+-- request body
+{
+ "messages": [
+  {
+   "type": "jssdk_playback_stats",
+   "message": {
+    "play_track": "spotify:canvas:1r7BUxu7aMuzp57aN19lFr",
+    "file_id": "1886cc8b42a53e3db69757d582e1db58",
+    "playback_id": "3c30da51fe494d038465b9ca6ba8da6f",
+    "internal_play_id": "2",
+    "memory_cached": false,
+    "persistent_cached": false,
+    "audio_format": "",
+    "video_format": "vp9",
+    "manifest_id": "1886cc8b42a53e3db69757d582e1db58",
+    "protected": false,
+    "key_system": "",
+    "key_system_impl": "",
+    "urls_json": "{\"version\":\"1.0.0\",\"urls\":[{\"url\":\"\",\"segments\":2,\"avg_bw\":0},{\"url\":\"https://video-cf.spotifycdn.com/segments/v1/origins/663f2769e1d1428189d67704a5271cf8/sources/1886cc8b42a53e3db69757d582e1db58/encodings/30628040a08d11f096a719c614d5a445/profiles/2/{{segment_timestamp}}.webm?fauth=eyJraWQiOiJTUE9UWjM2S1lGRkVNNDZaRVlYMzdVUTNPMjJXTjE1REw2Q1QiLCJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzY2RuLXVybC1zaWduZXIiLCJleHAiOjE3OTYzMjM0MTgsIm5iZiI6MTc5NTcxODYxOCwicGF0aHMiOiIqL2VuY29kaW5ncy8zMDYyODA0MGEwOGQxMWYwOTZhNzE5YzYxNGQ1YTQ0NS8qIn0.Wrf113C4khDl8Ui0CBKlMK6_XX7v0YmrvIdXTHmUkGh_RNXWK52PLEE0PY3sd7qIUACjy92iCowIIzYyO5UWRA17M6S35RUxOL0Nqqx1Ke3udEgBAjAhlBcnfE_HcPHu1eJpH5tFyhu985Rh9cnjyjeyYIu8J_sp8LtgQnHRDCL7y-Jcd60YojuDsILQwidry8TcGEcT_C6-LpwZKYC4TqLO511vE2dModgq-QYk0sHhT78iJc48Y9TaTPzrcXVWg13nDdPY8KDpR83OSC9jlnYj-F1-IE3fEi6jQu6gzBW5fQyb3PEr6E839-33KINt6JkcTRybKnCOUBeDDJcPXA&token_ak=st%3D1795718618%7Eexp%3D1796323418%7Eacl%3D*%2Fencodings%2F30628040a08d11f096a719c614d5a445%2F*%7Ehmac%3D3b0f69dbaa94826f34f7aa84b94854319be52cae7f1e2e5cfd6f0dda16b19615&token_cf=1796323418-JrvIPuB%2BWx5%2FtcBzdkxqd6uRfZDvcajuWBVz0ipjeaA%3D\",\"segments\":1,\"avg_bw\":5619905.6865465},{\"url\":\"https://video-cf.spotifycdn.com/segments/v1/origins/663f2769e1d1428189d67704a5271cf8/sources/1886cc8b42a53e3db69757d582e1db58/encodings/30628040a08d11f096a719c614d5a445/profiles/1/{{segment_timestamp}}.webm?fauth=eyJraWQiOiJTUE9UWjM2S1lGRkVNNDZaRVlYMzdVUTNPMjJXTjE1REw2Q1QiLCJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzY2RuLXVybC1zaWduZXIiLCJleHAiOjE3OTYzMjM0MTgsIm5iZiI6MTc5NTcxODYxOCwicGF0aHMiOiIqL2VuY29kaW5ncy8zMDYyODA0MGEwOGQxMWYwOTZhNzE5YzYxNGQ1YTQ0NS8qIn0.Wrf113C4khDl8Ui0CBKlMK6_XX7v0YmrvIdXTHmUkGh_RNXWK52PLEE0PY3sd7qIUACjy92iCowIIzYyO5UWRA17M6S35RUxOL0Nqqx1Ke3udEgBAjAhlBcnfE_HcPHu1eJpH5tFyhu985Rh9cnjyjeyYIu8J_sp8LtgQnHRDCL7y-Jcd60YojuDsILQwidry8TcGEcT_C6-LpwZKYC4TqLO511vE2dModgq-QYk0sHhT78iJc48Y9TaTPzrcXVWg13nDdPY8KDpR83OSC9jlnYj-F1-IE3fEi6jQu6gzBW5fQyb3PEr6E839-33KINt6JkcTRybKnCOUBeDDJcPXA&token_ak=st%3D1795718618%7Eexp%3D1796323418%7Eacl%3D*%2Fencodings%2F30628040a08d11f096a719c614d5a445%2F*%7Ehmac%3D3b0f69dbaa94826f34f7aa84b94854319be52cae7f1e2e5cfd6f0dda16b19615&token_cf=1796323418-JrvIPuB%2BWx5%2FtcBzdkxqd6uRfZDvcajuWBVz0ipjeaA%3D\",\"segments\":1,\"avg_bw\":92838921.3483146}]}",
+    "start_time": 1795718618643,
+    "end_time": 1795718681044,
+    "external_start_time": 0,
+    "ms_play_latency": 3132,
+    "ms_init_latency": 1019,
+    "ms_head_latency": 1150,
+    "ms_first_bytes_latency": 2474,
+    "ms_manifest_latency": 630,
+    "ms_resolve_latency": 0,
+    "ms_license_session_latency": null,
+    "ms_license_generation_latency": null,
+    "ms_license_request_latency": null,
+    "ms_license_update_latency": null,
+    "ms_played": 58384,
+    "ms_nominal_played": 58384,
+    "ms_file_duration": 7941,
+    "ms_actual_duration": 7938,
+    "ms_metadata_duration": 0,
+    "ms_start_position": 2838,
+    "ms_end_position": 5720,
+    "ms_initial_rebuffer": 1814,
+    "ms_seek_rebuffer": 0,
+    "ms_seek_rebuffer_longest": 0,
+    "ms_stall_rebuffer": 0,
+    "ms_stall_rebuffer_longest": 0,
+    "ms_played_per_surface": {},
+    "ms_played_visible": 0,
+    "n_stalls": 0,
+    "n_rendition_upgrade": 1,
+    "n_rendition_downgrade": 0,
+    "bps_bandwidth_max": 92838921.34831461,
+    "bps_bandwidth_min": 6476.190476190476,
+    "bps_bandwidth_avg": 47127467.62796971,
+    "n_seekback": 0,
+    "n_seekforward": 0,
+    "audio_start_bitrate": null,
+    "video_start_bitrate": 1089834,
+    "start_bitrate": 1089834,
+    "time_weighted_bitrate": 1902135,
+    "reason_start": "unknown",
+    "reason_end": "endplay",
+    "initially_paused": false,
+    "had_error": false,
+    "n_warnings": 0,
+    "n_navigator_offline": 0,
+    "session_id": "1795718587480",
+    "sequence_id": 0,
+    "client_id": "",
+    "correlation_id": "",
+    "n_dropped_video_frames": 0,
+    "n_total_video_frames": 1866,
+    "resolution_max": 720,
+    "resolution_min": 480,
+    "total_bytes": 1539327,
+    "strategy": "MSE",
+    "ms_played_per_audio_format": {},
+    "ms_played_per_video_format": {
+     "vp9;1089834;480": 30104,
+     "vp9;1923783;720": 28280
+    }
+   }
+  }
+ ],
+ "sdk_id": "overture:4.77.1",
+ "platform": "Partner spotify desktop",
+ "client_version": "1.2.95.453"
+}
+-- response 202
+content-type: application/json
+cache-control: private, max-age=0
+content-length: 14
+access-control-allow-origin: https://xpui.app.spotify.com
+server-timing: edge;dur=1
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:44:41 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+{
+ "status": 202
+}
+====================================================================================================
+POST https://gew1-spclient.spotify.com/melody/v1/msg/batch  [HTTP/2.0] ts=1795718683.042
+-- request headers
+content-length: 1972
+accept: */*
+content-type: text/plain;charset=UTF-8
+origin: https://xpui.app.spotify.com
+user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.7680.179 Spotify/1.2.95.453 Safari/537.36
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+sec-ch-ua: "Not-A.Brand";v="24", "Chromium";v="146"
+sec-ch-ua-mobile: ?0
+sec-ch-ua-platform: "Linux"
+sec-fetch-site: same-site
+sec-fetch-mode: cors
+sec-fetch-dest: empty
+referer: https://xpui.app.spotify.com/
+accept-encoding: gzip, deflate, br, zstd
+accept-language: en
+priority: u=1, i
+-- request body
+{
+ "messages": [
+  {
+   "type": "jssdk_playback_stats",
+   "message": {
+    "play_track": "spotify:canvas:3H9AVtquXxntzjvjyZaQ1y",
+    "file_id": "874ae5f5e5c2333baf060542fb6c99e2",
+    "playback_id": "41d6639a75ca4eb292350f85b8139c09",
+    "internal_play_id": "3",
+    "memory_cached": false,
+    "persistent_cached": false,
+    "audio_format": "",
+    "video_format": "vp9",
+    "manifest_id": "874ae5f5e5c2333baf060542fb6c99e2",
+    "protected": false,
+    "key_system": "",
+    "key_system_impl": "",
+    "urls_json": "{\"version\":\"1.0.0\",\"urls\":[]}",
+    "start_time": 1795718681112,
+    "end_time": 1795718682922,
+    "external_start_time": 0,
+    "ms_play_latency": null,
+    "ms_init_latency": null,
+    "ms_head_latency": null,
+    "ms_first_bytes_latency": null,
+    "ms_manifest_latency": 506,
+    "ms_resolve_latency": 0,
+    "ms_license_session_latency": null,
+    "ms_license_generation_latency": null,
+    "ms_license_request_latency": null,
+    "ms_license_update_latency": null,
+    "ms_played": 0,
+    "ms_nominal_played": 0,
+    "ms_file_duration": 7807,
+    "ms_actual_duration": 0,
+    "ms_metadata_duration": 0,
+    "ms_start_position": 6708,
+    "ms_end_position": 0,
+    "ms_initial_rebuffer": 0,
+    "ms_seek_rebuffer": 0,
+    "ms_seek_rebuffer_longest": 0,
+    "ms_stall_rebuffer": 0,
+    "ms_stall_rebuffer_longest": 0,
+    "ms_played_per_surface": {},
+    "ms_played_visible": 0,
+    "n_stalls": 0,
+    "n_rendition_upgrade": 0,
+    "n_rendition_downgrade": 0,
+    "bps_bandwidth_max": 11090.128755364807,
+    "bps_bandwidth_min": 11090.128755364807,
+    "bps_bandwidth_avg": 11090.128755364807,
+    "n_seekback": 0,
+    "n_seekforward": 0,
+    "audio_start_bitrate": null,
+    "video_start_bitrate": 772717,
+    "start_bitrate": 772717,
+    "time_weighted_bitrate": 0,
+    "reason_start": "unknown",
+    "reason_end": "endplay",
+    "initially_paused": false,
+    "had_error": false,
+    "n_warnings": 0,
+    "n_navigator_offline": 0,
+    "session_id": "1795718587480",
+    "sequence_id": 0,
+    "client_id": "",
+    "correlation_id": "",
+    "n_dropped_video_frames": 0,
+    "n_total_video_frames": 0,
+    "resolution_max": 404,
+    "resolution_min": 404,
+    "total_bytes": 0,
+    "strategy": "MSE",
+    "ms_played_per_audio_format": {},
+    "ms_played_per_video_format": {}
+   }
+  }
+ ],
+ "sdk_id": "overture:4.77.1",
+ "platform": "Partner spotify desktop",
+ "client_version": "1.2.95.453"
+}
+-- response 202
+content-type: application/json
+cache-control: private, max-age=0
+content-length: 14
+access-control-allow-origin: https://xpui.app.spotify.com
+server-timing: edge;dur=2
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:44:42 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+{
+ "status": 202
+}
+====================================================================================================
+POST https://gew1-spclient.spotify.com/melody/v1/msg/batch  [HTTP/2.0] ts=1795718684.376
+-- request headers
+content-length: 437
+accept: */*
+content-type: text/plain;charset=UTF-8
+origin: https://xpui.app.spotify.com
+user-agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.7680.179 Spotify/1.2.95.453 Safari/537.36
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+sec-ch-ua: "Not-A.Brand";v="24", "Chromium";v="146"
+sec-ch-ua-mobile: ?0
+sec-ch-ua-platform: "Linux"
+sec-fetch-site: same-site
+sec-fetch-mode: cors
+sec-fetch-dest: empty
+referer: https://xpui.app.spotify.com/
+accept-encoding: gzip, deflate, br, zstd
+accept-language: en
+priority: u=1, i
+-- request body
+{
+ "messages": [
+  {
+   "type": "jssdk_playback_start",
+   "message": {
+    "play_track": "spotify:canvas:7bVFtkYeKWx0HsGupYVmId",
+    "file_id": "82df232dae9d377d81d8c333fbd7357e",
+    "playback_id": "397e4905e6d54c158b52d6dd0e5e58b7",
+    "session_id": "1795718587480",
+    "ms_start_position": 7214,
+    "initially_paused": false,
+    "client_id": "",
+    "correlation_id": "",
+    "feature_identifier": ""
+   }
+  }
+ ],
+ "sdk_id": "overture:4.77.1",
+ "platform": "Partner spotify desktop",
+ "client_version": "1.2.95.453"
+}
+-- response 202
+content-type: application/json
+cache-control: private, max-age=0
+content-length: 14
+access-control-allow-origin: https://xpui.app.spotify.com
+server-timing: edge;dur=2
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:44:44 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+{
+ "status": 202
+}
+====================================================================================================
+POST https://gew1-spclient.spotify.com/herodotus/spotify.resumption.v1.ResumePointRevisionService/CreateResumePointRevision  [HTTP/2.0] ts=1795718690.628
+-- request headers
+content-length: 86
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-type: application/x-protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://gew1-spclient.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[protobuf decode_raw]
+2: "spotify:list:play-history:v1"
+4 {
+  2 {
+    6: "spotify:track:0EKbLCccNFaaGcgVRaanyO"
+  }
+  3 {
+    1: 1795718682
+    2: 536000000
+  }
+}
+
+-- response 200
+content-type: application/grpc
+cache-control: private, max-age=0
+date: Thu, 26 Nov 2026 18:44:50 GMT
+grpc-status: 0
+grpc-accept-encoding: gzip,x-snappy-framed
+grpc-encoding: identity
+content-length: 139
+access-control-allow-origin: *
+server-timing: edge;dur=3
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+[protobuf decode_raw]
+1 {
+  1: "bd2d3a56-afb7-427a-ada3-73797985af5f"
+  2 {
+    1: "spotify:list:play-history:v1"
+    6: "spotify:track:0EKbLCccNFaaGcgVRaanyO"
+  }
+  3 {
+    1: 1795718682
+    2: 536000000
+  }
+  4 {
+    1: 1795718690
+    2: 641000000
+  }
+}
+
+====================================================================================================
+POST https://spclient.wg.spotify.com/gabo-receiver-service/v3/events/  [HTTP/2.0] ts=1795718707.567
+-- request headers
+content-length: 4592
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-encoding: gzip
+content-type: application/x-protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://spclient.wg.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[binary 4592 bytes] 1f8b0800000000000003ed9c7b741bd59dc7e78ee4d8190875458060609986474c5239a399d18b478864cb965f7a5b9674728e332fc9b2a4195923c9920ea7c73884401648e00035690a810596840552871037a1c42750c8a6852665e986ec6e
+-- response 200
+cache-control: no-cache
+content-length: 0
+access-control-allow-origin: https://spclient.wg.spotify.com
+server-timing: edge;dur=40
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:45:07 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+(empty)
+
+# total matches: 27

@@ -1,0 +1,380 @@
+====================================================================================================
+GET https://audio-fa.scdn.co/audio/517af76aae6c8efcaa9e409fbb7f444a85a10ad5?1795805000_c0Ap3s0qqQjlh_iKMIfgXvZGzIXdyHyAxSbiAYJ1Nj8=  [HTTP/1.1] ts=1795718600.311
+-- request headers
+Host: audio-fa.scdn.co
+Connection: keep-alive
+Pragma: no-cache
+Cache-Control: no-cache, no-store
+Accept-Encoding: 
+Range: bytes=0-9437183
+User-Agent: Spotify/129500453 Linux/0 (PC desktop)
+x-playback-id: 00000000000000000000000000000000
+Accept-Language: en
+Sec-Fetch-Site: same-origin
+Sec-Fetch-Mode: no-cors
+Sec-Fetch-Dest: empty
+-- request body
+(empty)
+-- response 206
+Connection: keep-alive
+Content-Length: 3179112
+content-type: application/octet-stream
+last-modified: Fri, 24 Oct 2025 01:21:12 GMT
+etag: "d5ca5a47a20f8e1eb7007d86831bbae2"
+x-goog-generation: 1761268872715755
+x-goog-metageneration: 1
+x-goog-stored-content-encoding: identity
+x-goog-stored-content-length: 3179112
+x-amz-checksum-crc32c: dI5G5w==
+accept-ranges: bytes
+age: 706666
+content-range: bytes 0-3179111/3179112
+date: Thu, 26 Nov 2026 18:43:20 GMT
+x-served-by: cache-chi-kmdw8640039-CHI, cache-lcy-egml8630066-LCY
+x-cache: HIT, HIT
+x-cache-hits: 131, 0
+access-control-allow-origin: *
+cache-control: max-age=315360000, no-transform
+-- response body
+(empty)
+====================================================================================================
+GET https://audio-fa.scdn.co/audio/cbb73fc000ce40915f9a5002aebf892610ed1f15?1795805018_1h5Edr3RGjJ4DclbeJpFPzKxe9qJmXm2xIzD1MT60Hk=  [HTTP/1.1] ts=1795718618.086
+-- request headers
+Host: audio-fa.scdn.co
+Connection: keep-alive
+Pragma: no-cache
+Cache-Control: no-cache, no-store
+Accept-Encoding: 
+Range: bytes=0-3145727
+User-Agent: Spotify/129500453 Linux/0 (PC desktop)
+x-playback-id: bfc69ce695cc3943e4fb6fb5824c5714
+Accept-Language: en
+Sec-Fetch-Site: same-origin
+Sec-Fetch-Mode: no-cors
+Sec-Fetch-Dest: empty
+-- request body
+(empty)
+-- response 206
+Connection: keep-alive
+Content-Length: 3145728
+content-type: application/octet-stream
+last-modified: Fri, 03 Oct 2025 05:06:22 GMT
+etag: "1be64477b665f3f12fb466b547cfa502"
+x-goog-generation: 1759467982876436
+x-goog-metageneration: 1
+x-goog-stored-content-encoding: identity
+x-goog-stored-content-length: 4198453
+x-amz-checksum-crc32c: I7dOgg==
+accept-ranges: bytes
+age: 1522915
+content-range: bytes 0-3145727/4198453
+date: Thu, 26 Nov 2026 18:43:38 GMT
+x-served-by: cache-chi-kigq8000126-CHI, cache-lcy-egml8630073-LCY
+x-cache: HIT, HIT
+x-cache-hits: 551, 0
+access-control-allow-origin: *
+cache-control: max-age=315360000, no-transform
+-- response body
+(empty)
+====================================================================================================
+GET https://audio-fa.scdn.co/audio/cbb73fc000ce40915f9a5002aebf892610ed1f15?1795805018_1h5Edr3RGjJ4DclbeJpFPzKxe9qJmXm2xIzD1MT60Hk=  [HTTP/1.1] ts=1795718618.159
+-- request headers
+Host: audio-fa.scdn.co
+Connection: keep-alive
+Pragma: no-cache
+Cache-Control: no-cache, no-store
+Accept-Encoding: 
+Range: bytes=3145728-4198452
+User-Agent: Spotify/129500453 Linux/0 (PC desktop)
+x-playback-id: bfc69ce695cc3943e4fb6fb5824c5714
+Accept-Language: en
+Sec-Fetch-Site: same-origin
+Sec-Fetch-Mode: no-cors
+Sec-Fetch-Dest: empty
+-- request body
+(empty)
+-- response 206
+Connection: keep-alive
+Content-Length: 1052725
+Content-Type: application/octet-stream
+Last-Modified: Fri, 03 Oct 2025 05:06:22 GMT
+ETag: "1be64477b665f3f12fb466b547cfa502"
+x-goog-generation: 1759467982876436
+x-goog-metageneration: 1
+x-goog-stored-content-encoding: identity
+x-goog-stored-content-length: 4198453
+x-amz-checksum-crc32c: I7dOgg==
+Accept-Ranges: bytes
+Date: Thu, 26 Nov 2026 18:43:38 GMT
+Age: 1522915
+X-Served-By: cache-chi-kigq8000126-CHI, cache-lcy-egml8630063-LCY
+X-Cache: HIT, HIT
+X-Cache-Hits: 551, 1164
+Access-Control-Allow-Origin: *
+Cache-Control: max-age=315360000, no-transform
+Content-Range: bytes 3145728-4198452/4198453
+-- response body
+(empty)
+====================================================================================================
+GET https://heads-fa-tls13.spotifycdn.com/head/cbb73fc000ce40915f9a5002aebf892610ed1f15  [HTTP/2.0] ts=1795718618.143
+-- request headers
+accept-encoding: 
+user-agent: Spotify/129500453 Linux/0 (PC desktop)
+x-playback-id: bfc69ce695cc3943e4fb6fb5824c5714
+accept-language: en
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+priority: u=4, i
+-- request body
+(empty)
+-- response 200
+content-type: application/octet-stream
+last-modified: Fri, 03 Oct 2025 05:06:22 GMT
+etag: "d962f7aa4c1f61b1d291329dc489940d"
+x-goog-generation: 1759467982884503
+x-goog-metageneration: 1
+x-goog-stored-content-encoding: identity
+x-goog-stored-content-length: 199381
+x-amz-checksum-crc32c: fh4mPA==
+accept-ranges: bytes
+age: 1881083
+date: Thu, 26 Nov 2026 18:43:38 GMT
+x-served-by: cache-chi-kmdw8640022-CHI, cache-fra-etou8220044-FRA, cache-lcy-egml8630044-LCY
+x-cache: HIT, HIT, HIT
+x-cache-hits: 381, 198, 0
+access-control-allow-origin: *
+cache-control: max-age=315360000, no-transform
+content-length: 199381
+-- response body
+[binary 199381 bytes] 4f676753000600000000000000000000000000000000b0247414018b816e0000c36b940096fe3f000194979697909b78785e7972837674606c82959b98939580799e868d8e5f664e6c6365605a6958759c879d9494849a9379a192aba6848b8d
+====================================================================================================
+GET https://heads-fa-tls13.spotifycdn.com/head/2b4379a1716d1067637ff272dd233a049448d953  [HTTP/2.0] ts=1795718682.623
+-- request headers
+accept-encoding: 
+user-agent: Spotify/129500453 Linux/0 (PC desktop)
+x-playback-id: a22250f4af8fc2d09ffbb569f2a5fc4d
+accept-language: en
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+priority: u=4, i
+-- request body
+(empty)
+-- response 200
+content-type: application/octet-stream
+last-modified: Thu, 11 Dec 2025 23:06:43 GMT
+etag: "5cf0d7ce8cf9ed4272ba58d0f052c8c4"
+x-goog-generation: 1765494403356316
+x-goog-metageneration: 1
+x-goog-stored-content-encoding: identity
+x-goog-stored-content-length: 186588
+x-amz-checksum-crc32c: KuxhwA==
+accept-ranges: bytes
+age: 0
+date: Thu, 26 Nov 2026 18:44:42 GMT
+x-served-by: cache-chi-klot8100160-CHI, cache-fra-eddf8230173-FRA, cache-lcy-egml8630075-LCY
+x-cache: HIT, HIT, MISS
+x-cache-hits: 3, 1, 0
+access-control-allow-origin: *
+cache-control: max-age=315360000, no-transform
+content-length: 186588
+-- response body
+[binary 186588 bytes] 4f6767530006000000000000000000000000000000004e33efdc018b816e00002c56aa00d7304a00017b636a716c72496c586e7168736e7a607059828d9669925c9073746386869490877d957d8677797c9587a390b07f80ac878b879a96a18e
+====================================================================================================
+GET https://audio-fa.scdn.co/audio/2b4379a1716d1067637ff272dd233a049448d953?1795805082_k57MjNpL1TwtBzF0NIo2yaJ2OWQZB58rN1NLzYPdyOM=  [HTTP/1.1] ts=1795718682.724
+-- request headers
+Host: audio-fa.scdn.co
+Connection: keep-alive
+Pragma: no-cache
+Cache-Control: no-cache, no-store
+Accept-Encoding: 
+Range: bytes=0-3145727
+User-Agent: Spotify/129500453 Linux/0 (PC desktop)
+x-playback-id: a22250f4af8fc2d09ffbb569f2a5fc4d
+Accept-Language: en
+Sec-Fetch-Site: same-origin
+Sec-Fetch-Mode: no-cors
+Sec-Fetch-Dest: empty
+-- request body
+(empty)
+-- response 206
+Connection: keep-alive
+Content-Length: 3145728
+content-type: application/octet-stream
+last-modified: Thu, 11 Dec 2025 23:06:43 GMT
+etag: "8c088a8681a89e3fd6a15c7b4453386e"
+x-goog-generation: 1765494403404133
+x-goog-metageneration: 5
+x-goog-stored-content-encoding: identity
+x-goog-stored-content-length: 4866678
+x-amz-checksum-crc32c: DxGD9A==
+accept-ranges: bytes
+age: 0
+content-range: bytes 0-3145727/4866678
+date: Thu, 26 Nov 2026 18:44:42 GMT
+x-served-by: cache-chi-kigq8000153-CHI, cache-lcy-egml8630026-LCY
+x-cache: HIT, HIT
+x-cache-hits: 2, 0
+access-control-allow-origin: *
+cache-control: max-age=315360000, no-transform
+-- response body
+(empty)
+====================================================================================================
+GET https://audio-fa.scdn.co/audio/2b4379a1716d1067637ff272dd233a049448d953?1795805082_k57MjNpL1TwtBzF0NIo2yaJ2OWQZB58rN1NLzYPdyOM=  [HTTP/1.1] ts=1795718683.040
+-- request headers
+Host: audio-fa.scdn.co
+Connection: keep-alive
+Pragma: no-cache
+Cache-Control: no-cache, no-store
+Accept-Encoding: 
+Range: bytes=3145728-4866677
+User-Agent: Spotify/129500453 Linux/0 (PC desktop)
+x-playback-id: a22250f4af8fc2d09ffbb569f2a5fc4d
+Accept-Language: en
+Sec-Fetch-Site: same-origin
+Sec-Fetch-Mode: no-cors
+Sec-Fetch-Dest: empty
+-- request body
+(empty)
+-- response 206
+Connection: keep-alive
+Content-Length: 1720950
+Content-Type: application/octet-stream
+Last-Modified: Thu, 11 Dec 2025 23:06:43 GMT
+ETag: "8c088a8681a89e3fd6a15c7b4453386e"
+x-goog-generation: 1765494403404133
+x-goog-metageneration: 7
+x-goog-stored-content-encoding: identity
+x-goog-stored-content-length: 4866678
+x-amz-checksum-crc32c: DxGD9A==
+Accept-Ranges: bytes
+Date: Thu, 26 Nov 2026 18:44:43 GMT
+Age: 0
+X-Served-By: cache-chi-kigq8000153-CHI, cache-lcy-egml8630028-LCY
+X-Cache: HIT, MISS
+X-Cache-Hits: 1, 0
+Access-Control-Allow-Origin: *
+Cache-Control: max-age=315360000, no-transform
+Content-Range: bytes 3145728-4866677/4866678
+-- response body
+(empty)
+====================================================================================================
+GET https://audio-fa.scdn.co/audio/231d036cff1f06bbb33d229efc1b7725ce52dd83?1795805087_TGgxFwQhIsZo45chcKQKr5yd-TrkihrbWQFuxbUHPXY=  [HTTP/1.1] ts=1795718687.591
+-- request headers
+Host: audio-fa.scdn.co
+Connection: keep-alive
+Pragma: no-cache
+Cache-Control: no-cache, no-store
+Accept-Encoding: 
+Range: bytes=0-9437183
+User-Agent: Spotify/129500453 Linux/0 (PC desktop)
+x-playback-id: 00000000000000000000000000000000
+Accept-Language: en
+Sec-Fetch-Site: same-origin
+Sec-Fetch-Mode: no-cors
+Sec-Fetch-Dest: empty
+-- request body
+(empty)
+-- response 206
+Connection: keep-alive
+Content-Length: 3265344
+Content-Type: application/octet-stream
+Last-Modified: Fri, 31 Jul 2026 15:24:22 GMT
+ETag: "ce837624d3319ae356722a33796ddf78"
+x-goog-generation: 1785511462569087
+x-goog-metageneration: 1
+x-goog-stored-content-encoding: identity
+x-goog-stored-content-length: 3265344
+x-amz-checksum-crc32c: uKts9A==
+Accept-Ranges: bytes
+Age: 0
+Content-Range: bytes 0-3265343/3265344
+Date: Thu, 26 Nov 2026 18:44:47 GMT
+X-Served-By: cache-chi-klot8100058-CHI, cache-lcy-egml8630028-LCY
+X-Cache: MISS, MISS
+X-Cache-Hits: 0, 0
+Access-Control-Allow-Origin: *
+Cache-Control: max-age=315360000, no-transform
+-- response body
+(empty)
+====================================================================================================
+GET https://audio-fa.scdn.co/audio/ec7a8d4a0ed90df4aa8f609e55f53d9a1db6f6a4?1795805087_jnBm3nSXuGkZrK9o04xdER49xJAA80xAi6JP5-d9vsY=  [HTTP/1.1] ts=1795718687.991
+-- request headers
+Host: audio-fa.scdn.co
+Connection: keep-alive
+Pragma: no-cache
+Cache-Control: no-cache, no-store
+Accept-Encoding: 
+Range: bytes=0-9437183
+User-Agent: Spotify/129500453 Linux/0 (PC desktop)
+x-playback-id: 00000000000000000000000000000000
+Accept-Language: en
+Sec-Fetch-Site: same-origin
+Sec-Fetch-Mode: no-cors
+Sec-Fetch-Dest: empty
+-- request body
+(empty)
+-- response 206
+Connection: keep-alive
+Content-Length: 4025028
+Content-Type: application/octet-stream
+Last-Modified: Wed, 26 Oct 2022 19:27:31 GMT
+ETag: "14eeb2bc56d354a4bb197a6f9964838b"
+x-goog-generation: 1666812451210448
+x-goog-metageneration: 1
+x-goog-stored-content-encoding: identity
+x-goog-stored-content-length: 4025028
+x-amz-checksum-crc32c: UvVeGA==
+Accept-Ranges: bytes
+Age: 88039
+Content-Range: bytes 0-4025027/4025028
+Date: Thu, 26 Nov 2026 18:44:47 GMT
+X-Served-By: cache-chi-kmdw8640088-CHI, cache-lcy-egml8630028-LCY
+X-Cache: HIT, HIT
+X-Cache-Hits: 50, 0
+Access-Control-Allow-Origin: *
+Cache-Control: max-age=315360000, no-transform
+-- response body
+(empty)
+====================================================================================================
+GET https://audio-fa.scdn.co/audio/055150b731095f1c90a2744b60842d751fbcad20?1795805094_xN6b1z2GVWYQPV0vFdoQbQBC-pItXMif6exAzO8UD44=  [HTTP/1.1] ts=1795718694.824
+-- request headers
+Host: audio-fa.scdn.co
+Connection: keep-alive
+Pragma: no-cache
+Cache-Control: no-cache, no-store
+Accept-Encoding: 
+Range: bytes=0-9437183
+User-Agent: Spotify/129500453 Linux/0 (PC desktop)
+x-playback-id: 00000000000000000000000000000000
+Accept-Language: en
+Sec-Fetch-Site: same-origin
+Sec-Fetch-Mode: no-cors
+Sec-Fetch-Dest: empty
+-- request body
+(empty)
+-- response 206
+Connection: keep-alive
+Content-Length: 5104153
+content-type: application/octet-stream
+last-modified: Tue, 26 May 2026 08:51:03 GMT
+etag: "9563219d6418aba9b0595cbbc447add7"
+x-goog-generation: 1779785463947127
+x-goog-metageneration: 1
+x-goog-stored-content-encoding: identity
+x-goog-stored-content-length: 5104153
+x-amz-checksum-crc32c: V4cbeQ==
+accept-ranges: bytes
+age: 69892
+content-range: bytes 0-5104152/5104153
+date: Thu, 26 Nov 2026 18:44:54 GMT
+x-served-by: cache-chi-klot8100162-CHI, cache-lcy-egml8630028-LCY
+x-cache: HIT, HIT
+x-cache-hits: 32, 0
+access-control-allow-origin: *
+cache-control: max-age=315360000, no-transform
+-- response body
+(empty)
+
+# total matches: 10

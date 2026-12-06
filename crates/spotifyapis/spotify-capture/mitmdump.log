@@ -1,0 +1,2294 @@
+[18:43:03.039] Loading script /tmp/claude-1000/-home-dan-Downloads/86fe625e-fdc4-4e5f-9e28-5607eeba7215/scratchpad/logger.py
+[18:43:03.040] HTTP(S) proxy listening at *:18080.
+[18:43:06.964][127.0.0.1:51232] client connect
+[18:43:06.966][127.0.0.1:51232] error establishing server connection: [Errno -2] Name or service not known
+127.0.0.1:51232: CONNECT xpui.app.spotify.com:443
+              << 502 Bad Gateway 216b
+[18:43:06.967][127.0.0.1:51232] client disconnect
+[18:43:06.971][127.0.0.1:51234] client connect
+[18:43:06.973][127.0.0.1:51244] client connect
+[18:43:06.973][127.0.0.1:51256] client connect
+[18:43:06.975][127.0.0.1:51268] client connect
+[18:43:06.976][127.0.0.1:51244] error establishing server connection: [Errno -2] Name or service not known
+127.0.0.1:51244: CONNECT xpui.app.spotify.com:443
+              << 502 Bad Gateway 216b
+[18:43:06.976][127.0.0.1:51256] error establishing server connection: [Errno -2] Name or service not known
+127.0.0.1:51256: CONNECT xpui.app.spotify.com:443
+              << 502 Bad Gateway 216b
+[18:43:06.977][127.0.0.1:51284] client connect
+[18:43:06.977][127.0.0.1:51298] client connect
+[18:43:06.978][127.0.0.1:51244] client disconnect
+[18:43:06.978][127.0.0.1:51256] client disconnect
+[18:43:06.984][127.0.0.1:51234] server connect apresolve.spotify.com:443 (35.186.224.24:443)
+[18:43:06.996][127.0.0.1:51304] client connect
+[18:43:06.998][127.0.0.1:51284] server connect accounts.google.com:443 (192.178.223.84:443)
+[18:43:06.999][127.0.0.1:51298] server connect accounts.google.com:443 (192.178.223.84:443)
+[18:43:07.008][127.0.0.1:51268] server connect update.googleapis.com:443 (142.250.140.100:443)
+[18:43:07.009][127.0.0.1:51320] client connect
+[18:43:07.012][127.0.0.1:51324] client connect
+[18:43:07.012][127.0.0.1:51326] client connect
+[18:43:07.024][127.0.0.1:51320] server connect widget-content.spotify.com:443 (35.186.224.24:443)
+[18:43:07.028][127.0.0.1:51334] client connect
+[18:43:07.032][127.0.0.1:51350] client connect
+[18:43:07.032][127.0.0.1:51324] server connect apresolve.spotify.com:443 (35.186.224.24:443)
+[18:43:07.033][127.0.0.1:51354] client connect
+[18:43:07.036][127.0.0.1:51326] server connect accounts.spotify.com:443 (151.101.195.42:443)
+[18:43:07.036][127.0.0.1:51362] client connect
+[18:43:07.037][127.0.0.1:51364] client connect
+[18:43:07.037][127.0.0.1:51372] client connect
+[18:43:07.037][127.0.0.1:51376] client connect
+[18:43:07.038][127.0.0.1:51384] client connect
+[18:43:07.038][127.0.0.1:51388] client connect
+[18:43:07.039][127.0.0.1:51400] client connect
+[18:43:07.039][127.0.0.1:51406] client connect
+[18:43:07.039][127.0.0.1:51412] client connect
+[18:43:07.039][127.0.0.1:51426] client connect
+[18:43:07.042][127.0.0.1:51304] server connect www.google.com:443 (142.251.152.119:443)
+[18:43:07.048][127.0.0.1:51364] error establishing server connection: [Errno -2] Name or service not known
+127.0.0.1:51364: CONNECT pl.scdn.co:443
+              << 502 Bad Gateway 206b
+[18:43:07.050][127.0.0.1:51354] server connect www.google.com:443 (142.251.157.119:443)
+[18:43:07.050][127.0.0.1:51334] server connect www.google.com:443 (142.251.153.119:443)
+[18:43:07.051][127.0.0.1:51364] client disconnect
+[18:43:07.051][127.0.0.1:51350] server connect www.google.com:443 (142.251.157.119:443)
+[18:43:07.052][127.0.0.1:51436] client connect
+[18:43:07.066][127.0.0.1:51376] server connect pixel-static.spotify.com:443 (35.186.224.24:443)
+[18:43:07.070][127.0.0.1:51372] server connect pixel.spotify.com:443 (35.186.224.24:443)
+[18:43:07.071][127.0.0.1:51412] server connect exp.wg.spotify.com:443 (35.186.224.24:443)
+[18:43:07.071][127.0.0.1:51384] server connect open.spotifycdn.com:443 (199.232.210.251:443)
+[18:43:07.072][127.0.0.1:51362] server connect api.spotify.com:443 (35.186.224.24:443)
+[18:43:07.074][127.0.0.1:51436] server connect spclient.wg.spotify.com:443 (35.186.224.24:443)
+[18:43:07.089][127.0.0.1:51406] server connect i.scdn.co:443 (2.21.1.162:443)
+[18:43:07.091][127.0.0.1:51400] server connect lineup-images.scdn.co:443 (2.21.1.162:443)
+[18:43:07.099][127.0.0.1:51388] server connect mosaic.scdn.co:443 (199.232.214.248:443)
+[18:43:07.101][127.0.0.1:51426] server connect daily-mix.scdn.co:443 (199.232.214.248:443)
+[18:43:07.143][127.0.0.1:51324] client disconnect
+[18:43:07.147][127.0.0.1:51324] server disconnect apresolve.spotify.com:443 (35.186.224.24:443)
+127.0.0.1:51298: POST https://accounts.google.com/ListAccounts?gpsia=1&source… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51268: POST https://update.googleapis.com/service/update2/json?cup2… HTTP/2.0
+     << HTTP/2.0 200 OK 206b
+127.0.0.1:51284: POST https://accounts.google.com/ListAccounts?gpsia=1&source… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51234: GET https://apresolve.spotify.com/?time=1795718586&type=acc… HTTP/2.0
+     << HTTP/2.0 200 OK 93b
+127.0.0.1:51320: GET https://widget-content.spotify.com/v1/network-check HTTP/2.0
+     << HTTP/2.0 200 OK 22b
+[18:43:07.187][127.0.0.1:51448] client connect
+127.0.0.1:51234: GET https://apresolve.spotify.com/?time=1795718586&type=acc… HTTP/2.0
+     << HTTP/2.0 200 OK 164b
+127.0.0.1:51304: GET https://www.google.com/async/folae?async=_fmt:pb&client… HTTP/2.0
+     << HTTP/2.0 200 OK 432b
+127.0.0.1:51436: POST https://spclient.wg.spotify.com/gabo-receiver-service/p… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51354: GET https://www.google.com/async/folae?async=_fmt:pb&client… HTTP/2.0
+     << HTTP/2.0 200 OK 461b
+127.0.0.1:51350: GET https://www.google.com/async/folae?async=_fmt:pb&client… HTTP/2.0
+     << HTTP/2.0 200 OK 461b
+127.0.0.1:51334: GET https://www.google.com/async/folae?async=_fmt:pb&client… HTTP/2.0
+     << HTTP/2.0 200 OK 461b
+127.0.0.1:51326: POST https://accounts.spotify.com/api/token HTTP/2.0
+     << HTTP/2.0 200 OK 742b
+[18:43:07.210][127.0.0.1:51452] client connect
+[18:43:07.210][127.0.0.1:51458] client connect
+[18:43:07.211][127.0.0.1:51468] client connect
+[18:43:07.211][127.0.0.1:51478] client connect
+[18:43:07.211][127.0.0.1:51482] client connect
+[18:43:07.212][127.0.0.1:51492] client connect
+[18:43:07.216][127.0.0.1:51448] server connect ap-gew1.spotify.com:4070 (104.199.65.9:4070)
+127.0.0.1:51448 -> tcp -> ap-gew1.spotify.com:4070
+[18:43:07.234][127.0.0.1:51452] server connect gew1-spclient.spotify.com:443 (35.186.224.26:443)
+[18:43:07.239][127.0.0.1:51492] server connect gew1-spclient.spotify.com:443 (35.186.224.26:443)
+[18:43:07.240][127.0.0.1:51458] server connect gew1-spclient.spotify.com:443 (35.186.224.26:443)
+[18:43:07.241][127.0.0.1:51482] server connect gew1-spclient.spotify.com:443 (35.186.224.26:443)
+[18:43:07.241][127.0.0.1:51478] server connect gew1-spclient.spotify.com:443 (35.186.224.26:443)
+[18:43:07.242][127.0.0.1:51468] server connect gew1-spclient.spotify.com:443 (35.186.224.26:443)
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51448 -> tcp -> ap-gew1.spotify.com:4070
+127.0.0.1:51436: POST https://spclient.wg.spotify.com/gabo-receiver-service/v… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+[18:43:07.274][127.0.0.1:51492] client disconnect
+[18:43:07.276][127.0.0.1:51492] server disconnect gew1-spclient.spotify.com:443 (35.186.224.26:443)
+[18:43:07.277][127.0.0.1:51458] client disconnect
+[18:43:07.277][127.0.0.1:51458] server disconnect gew1-spclient.spotify.com:443 (35.186.224.26:443)
+[18:43:07.277][127.0.0.1:51482] client disconnect
+[18:43:07.278][127.0.0.1:51482] server disconnect gew1-spclient.spotify.com:443 (35.186.224.26:443)
+[18:43:07.278][127.0.0.1:51478] client disconnect
+[18:43:07.278][127.0.0.1:51468] client disconnect
+[18:43:07.278][127.0.0.1:51478] server disconnect gew1-spclient.spotify.com:443 (35.186.224.26:443)
+[18:43:07.279][127.0.0.1:51468] server disconnect gew1-spclient.spotify.com:443 (35.186.224.26:443)
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51448 -> tcp -> ap-gew1.spotify.com:4070
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+[18:43:07.316][127.0.0.1:51502] client connect
+[18:43:07.317][127.0.0.1:51510] client connect
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/social-connect/v2/ses… HTTP/2.0
+     << HTTP/2.0 404 Not Found 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/net-fortune/v2/fortun… HTTP/2.0
+     << HTTP/2.0 200 OK 42b
+127.0.0.1:51436: POST https://spclient.wg.spotify.com/gabo-receiver-service/v… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 17b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/device-capabilities/v… HTTP/2.0
+     << HTTP/2.0 200 OK 303b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/recently-played/v3/re… HTTP/2.0
+     << HTTP/2.0 200 OK 2.3k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 17b
+[18:43:07.339][127.0.0.1:51502] server connect apresolve.spotify.com:443 (35.186.224.24:443)
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 17b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/user/31ok… HTTP/2.0
+     << HTTP/2.0 200 OK 7.5k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 17b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 17b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 17b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 17b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 470b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 258b
+[18:43:07.357][127.0.0.1:51510] server connect cdn.jsdelivr.net:443 (104.16.179.112:443)
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/user/31ok… HTTP/2.0
+     << HTTP/2.0 200 OK 80b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/herodotus/spotify.res… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/playback-settings/spo… HTTP/2.0
+     << HTTP/2.0 200 OK 105b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/offline/v1/devices/64… HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/herodotus/spotify.res… HTTP/2.0
+     << HTTP/2.0 200 OK 28.3k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/playback-settings/spo… HTTP/2.0
+     << HTTP/2.0 200 OK 7b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/ad-logic/v3/config HTTP/2.0
+     << HTTP/2.0 200 OK 196b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/playback-settings/spo… HTTP/2.0
+     << HTTP/2.0 200 OK 15.1k
+[18:43:07.386][127.0.0.1:51524] client connect
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/recently-played/v3/re… HTTP/2.0
+     << HTTP/2.0 200 OK 2.3k
+127.0.0.1:51502: OPTIONS https://apresolve.spotify.com/?type=dealer-g2&type=spcl… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/clientsettings/api/v1… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51436: POST https://spclient.wg.spotify.com/gabo-receiver-service/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+[18:43:07.414][127.0.0.1:51524] server connect gew1-dealer.g2.spotify.com:443 (35.186.224.33:443)
+127.0.0.1:51510: GET https://cdn.jsdelivr.net/gh/Spikerko/spicy-lyrics@main/… HTTP/2.0
+     << HTTP/2.0 200 OK 14.9k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 259b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 17b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/social-connect/v2/ses… HTTP/2.0
+     << HTTP/2.0 404 Not Found 0b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 17b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 17b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 17b
+127.0.0.1:51502: GET https://apresolve.spotify.com/?type=dealer-g2&type=spcl… HTTP/2.0
+     << HTTP/2.0 200 OK 114b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 17b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 17b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 17b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 262b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 262b
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 7.7k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 257b
+127.0.0.1:51524: GET https://gew1-dealer.g2.spotify.com/?access_token=BQA2tN…
+              << 101 Switching Protocols 0b
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+[18:43:07.482][127.0.0.1:51538] client connect
+127.0.0.1:51436: POST https://spclient.wg.spotify.com/gabo-receiver-service/v… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 261b
+[18:43:07.506][127.0.0.1:51538] server connect gew1-spclient.spotify.com:443 (35.186.224.26:443)
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51436: POST https://spclient.wg.spotify.com/gabo-receiver-service/p… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+[18:43:07.564][127.0.0.1:51546] client connect
+127.0.0.1:51538: OPTIONS https://gew1-spclient.spotify.com/remote-config-resolve… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+[18:43:07.596][127.0.0.1:51546] server connect o22381.ingest.sentry.io:443 (34.160.81.0:443)
+127.0.0.1:51538: POST https://gew1-spclient.spotify.com/remote-config-resolve… HTTP/2.0
+     << HTTP/2.0 404 Not Found 123b
+[18:43:07.658][127.0.0.1:51558] client connect
+127.0.0.1:51546: POST https://o22381.ingest.sentry.io/api/114855/envelope/?se… HTTP/2.0
+     << HTTP/2.0 200 OK 2b
+127.0.0.1:51502: OPTIONS https://apresolve.spotify.com/?type=dealer-g2&type=spcl… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+[18:43:07.676][127.0.0.1:51558] server connect spclient.wg.spotify.com:443 (35.186.224.24:443)
+127.0.0.1:51502: GET https://apresolve.spotify.com/?type=dealer-g2&type=spcl… HTTP/2.0
+     << HTTP/2.0 200 OK 117b
+127.0.0.1:51538: OPTIONS https://gew1-spclient.spotify.com/social-connect/v2/dev… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51558: OPTIONS https://spclient.wg.spotify.com/ads/v2/config HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51538: GET https://gew1-spclient.spotify.com/social-connect/v2/dev… HTTP/2.0
+     << HTTP/2.0 200 OK 186b
+127.0.0.1:51538: OPTIONS https://gew1-spclient.spotify.com/quicksilver/v2/trigge… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51538: GET https://gew1-spclient.spotify.com/quicksilver/v2/trigge… HTTP/2.0
+     << HTTP/2.0 200 OK 184b
+127.0.0.1:51558: GET https://spclient.wg.spotify.com/ads/v2/config HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 17b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 17b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 17b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 17b
+[18:43:07.822][127.0.0.1:51570] client connect
+[18:43:07.854][127.0.0.1:51570] server connect content-autofill.googleapis.com:443 (172.217.116.4:443)
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 71.2k
+127.0.0.1:51558: OPTIONS https://spclient.wg.spotify.com/widevine-license/v1/app… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51570: GET https://content-autofill.googleapis.com/v1/pages/ChVDaH… HTTP/2.0
+     << HTTP/2.0 400 Bad Request 179b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/capping-api/spotify.c… HTTP/2.0
+     << HTTP/2.0 200 OK 229b
+[18:43:08.042][127.0.0.1:51576] client connect
+127.0.0.1:51558: OPTIONS https://spclient.wg.spotify.com/metadata/4/track/b49ec0… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51558: OPTIONS https://spclient.wg.spotify.com/gander/v2/GetUserHasUnr… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+[18:43:08.064][127.0.0.1:51576] server connect i.scdn.co:443 (2.21.1.137:443)
+127.0.0.1:51558: GET https://spclient.wg.spotify.com/metadata/4/track/b49ec0… HTTP/2.0
+     << HTTP/2.0 200 OK 969b
+127.0.0.1:51558: GET https://spclient.wg.spotify.com/gander/v2/GetUserHasUnr… HTTP/2.0
+     << HTTP/2.0 200 OK 55b
+127.0.0.1:51576: GET https://i.scdn.co/image/ab6742d3000052b734ca19c3146e53c… HTTP/2.0
+     << HTTP/2.0 200 OK 88.7k
+127.0.0.1:51538: OPTIONS https://gew1-spclient.spotify.com/manifests/v9/json/sou… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51576: GET https://i.scdn.co/image/ab6742d3000053b7d7b8743df5f81a3… HTTP/2.0
+     << HTTP/2.0 200 OK 159k
+127.0.0.1:51538: GET https://gew1-spclient.spotify.com/manifests/v9/json/sou… HTTP/2.0
+     << HTTP/2.0 200 OK 2.1k
+[18:43:08.272][127.0.0.1:51586] client connect
+[18:43:08.292][127.0.0.1:51586] server connect raw.githubusercontent.com:443 (185.199.108.133:443)
+[18:43:08.298][127.0.0.1:51596] client connect
+[18:43:08.313][127.0.0.1:51596] server connect api.spicylyrics.org:443 (104.26.6.188:443)
+[18:43:08.326][127.0.0.1:51610] client connect
+[18:43:08.343][127.0.0.1:51610] server connect pickasso.spotifycdn.com:443 (199.232.210.250:443)
+127.0.0.1:51586: GET https://raw.githubusercontent.com/spicetify/marketplace… HTTP/2.0
+     << HTTP/2.0 200 OK 458b
+127.0.0.1:51596: GET https://api.spicylyrics.org/bp/loader/grabClientInfo HTTP/2.0
+     << HTTP/2.0 200 OK 122b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 195b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 1.8k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 6.2k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51610: GET https://pickasso.spotifycdn.com/image/ab67c0de0000bada/… HTTP/2.0
+     << HTTP/2.0 200 OK 164k
+[18:43:08.512][127.0.0.1:51614] client connect
+[18:43:08.513][127.0.0.1:51628] client connect
+[18:43:08.529][127.0.0.1:51628] server connect fonts.gstatic.com:443 (142.251.30.94:443)
+[18:43:08.531][127.0.0.1:51614] server connect api-partner.spotify.com:443 (35.186.224.24:443)
+127.0.0.1:51558: OPTIONS https://spclient.wg.spotify.com/metadata/4/album/834e2e… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51614: OPTIONS https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51558: GET https://spclient.wg.spotify.com/metadata/4/album/834e2e… HTTP/2.0
+     << HTTP/2.0 200 OK 903b
+127.0.0.1:51558: OPTIONS https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+[18:43:08.678][127.0.0.1:51640] client connect
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 128b
+127.0.0.1:51596: GET https://api.spicylyrics.org/bp/loader/grabPluginFile HTTP/2.0
+     << HTTP/2.0 302 Found 0b
+127.0.0.1:51510: GET https://cdn.jsdelivr.net/ HTTP/2.0
+     << HTTP/2.0 301 Moved Permanently 58b
+127.0.0.1:51558: GET https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 90.5k
+[18:43:08.724][127.0.0.1:51640] server connect api.github.com:443 (20.26.156.210:443)
+[18:43:08.734][127.0.0.1:51642] client connect
+[18:43:08.753][127.0.0.1:51642] server connect public.storage.spicylyrics.org:443 (172.67.72.84:443)
+[18:43:08.811][127.0.0.1:51644] client connect
+[18:43:08.842][127.0.0.1:51644] server connect video-cf.spotifycdn.com:443 (172.66.1.120:443)
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:51644: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 323b
+127.0.0.1:51642: GET https://public.storage.spicylyrics.org/spicy-lyrics@6.5… HTTP/2.0
+     << HTTP/2.0 200 OK 577k
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:51576: GET https://i.scdn.co/image/ab67616d0000b273fd9909c2f3591d0… HTTP/2.0
+     << HTTP/2.0 200 OK 65.9k
+127.0.0.1:51576: GET https://i.scdn.co/image/ab67616d0000b273620b8b4e40e1f9f… HTTP/2.0
+     << HTTP/2.0 200 OK 137k
+127.0.0.1:51644: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 403k
+127.0.0.1:51576: GET https://i.scdn.co/image/ab67616d0000b27315ba138a939eac2… HTTP/2.0
+     << HTTP/2.0 200 OK 139k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 27.2k
+[18:43:09.122][127.0.0.1:51660] client connect
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 23.9k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 195b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 404 Not Found 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 313b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+[18:43:09.133][127.0.0.1:51672] client connect
+[18:43:09.144][127.0.0.1:51660] server connect pkgs.spikerko.org:443 (172.67.186.10:443)
+[18:43:09.145][127.0.0.1:51672] server connect fonts.spikerko.org:443 (172.67.186.10:443)
+127.0.0.1:51596: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51596: OPTIONS https://api.spicylyrics.org/bp/init?_=1795718589132 HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 675b
+127.0.0.1:51596: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:51596: GET https://api.spicylyrics.org/bp/init?_=1795718589132 HTTP/2.0
+     << HTTP/2.0 200 OK 227b
+127.0.0.1:51660: GET https://pkgs.spikerko.org/GreekRomanization/GreekRomani… HTTP/2.0
+     << HTTP/2.0 200 OK 3.3k
+127.0.0.1:51672: GET https://fonts.spikerko.org/NotoSansGeorgian/source.css HTTP/2.0
+     << HTTP/2.0 200 OK 1.5k
+127.0.0.1:51672: GET https://fonts.spikerko.org/spicy-lyrics/source.css HTTP/2.0
+     << HTTP/2.0 200 OK 147b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 262b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 262b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 261b
+127.0.0.1:51660: GET https://pkgs.spikerko.org/Kuromoji/Kuromoji@1.0.0.js HTTP/2.0
+     << HTTP/2.0 200 OK 75.0k
+127.0.0.1:51596: OPTIONS https://api.spicylyrics.org/query HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 262b
+127.0.0.1:51672: GET https://fonts.spikerko.org/Vazirmatn/source.css HTTP/2.0
+     << HTTP/2.0 200 OK 247b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 263b
+127.0.0.1:51660: GET https://pkgs.spikerko.org/pinyin/pinyin@4.0.0.mjs HTTP/2.0
+     << HTTP/2.0 200 OK 2.1m
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 263b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 261b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 263b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 264b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 262b
+127.0.0.1:51596: POST https://api.spicylyrics.org/query HTTP/2.0
+     << HTTP/2.0 200 OK 370b
+[18:43:09.433][127.0.0.1:51674] client connect
+[18:43:09.449][127.0.0.1:51674] server connect fonts.spikerko.org:443 (172.67.186.10:443)
+127.0.0.1:51674: GET https://fonts.spikerko.org/spicy-lyrics/LyricsMedium.wo… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51674: GET https://fonts.spikerko.org/spicy-lyrics/LyricsBold.woff… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51674: GET https://fonts.spikerko.org/spicy-lyrics/LyricsRegular.w… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51674: GET https://fonts.spikerko.org/spicy-lyrics/LyricsSemibold.… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51674: GET https://fonts.spikerko.org/NotoSansGeorgian/PlIgFke5O6R… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51674: GET https://fonts.spikerko.org/NotoSansGeorgian/PlIgFke5O6R… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+[18:43:09.596][127.0.0.1:51684] client connect
+127.0.0.1:51674: GET https://fonts.spikerko.org/Vazirmatn/Vazirmatn-Regular.… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51644: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 402k
+[18:43:09.654][127.0.0.1:51684] server connect kuromoji.pkgs.spikerko.org:443 (104.21.88.163:443)
+127.0.0.1:51596: OPTIONS https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51596: GET https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 200 OK 262b
+127.0.0.1:51684: GET https://kuromoji.pkgs.spikerko.org/base.dat.gz HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51684: GET https://kuromoji.pkgs.spikerko.org/check.dat.gz HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51684: GET https://kuromoji.pkgs.spikerko.org/tid.dat.gz HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51684: GET https://kuromoji.pkgs.spikerko.org/unk_char.dat.gz HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51684: GET https://kuromoji.pkgs.spikerko.org/tid_pos.dat.gz HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51684: GET https://kuromoji.pkgs.spikerko.org/unk_compat.dat.gz HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51684: GET https://kuromoji.pkgs.spikerko.org/unk.dat.gz HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51684: GET https://kuromoji.pkgs.spikerko.org/unk_invoke.dat.gz HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51684: GET https://kuromoji.pkgs.spikerko.org/cc.dat.gz HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51684: GET https://kuromoji.pkgs.spikerko.org/unk_pos.dat.gz HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51684: GET https://kuromoji.pkgs.spikerko.org/unk_map.dat.gz HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51684: GET https://kuromoji.pkgs.spikerko.org/tid_map.dat.gz HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51644: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 402k
+[18:43:09.897][127.0.0.1:51694] client connect
+[18:43:09.912][127.0.0.1:51694] server connect cdn.discordapp.com:443 (162.159.130.233:443)
+127.0.0.1:51694: GET https://cdn.discordapp.com/avatars/1227571558395154484/… HTTP/2.0
+     << HTTP/2.0 200 OK 4.2k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/popcount/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+ << stream reset by client (CANCEL)
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 657b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/list/rece… HTTP/2.0
+     << HTTP/2.0 200 OK 1.6k
+127.0.0.1:51640: GET https://api.github.com/search/repositories?q=topic%3Asp… HTTP/2.0
+     << HTTP/2.0 200 OK 54.5k
+127.0.0.1:51640: GET https://api.github.com/search/repositories?q=topic%3Asp… HTTP/2.0
+     << HTTP/2.0 200 OK 45.0k
+127.0.0.1:51558: OPTIONS https://spclient.wg.spotify.com/timesynced-text-distrib… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+[18:43:10.576][127.0.0.1:51696] client connect
+[18:43:10.589][127.0.0.1:51696] server connect image-cdn-fa.spotifycdn.com:443 (199.232.214.250:443)
+127.0.0.1:51610: GET https://pickasso.spotifycdn.com/image/ab67c0de0000deef/… HTTP/2.0
+     << HTTP/2.0 200 OK 22.4k
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 779b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/ads/v3/ads?slots=hpto HTTP/2.0
+     << HTTP/2.0 200 OK 15.3k
+127.0.0.1:51576: GET https://i.scdn.co/image/ab67616d00001e020857dc1a676e09e… HTTP/2.0
+     << HTTP/2.0 200 OK 45.4k
+127.0.0.1:51576: GET https://i.scdn.co/image/ab67706f000000024bf68a14b5ac7aa… HTTP/2.0
+     << HTTP/2.0 200 OK 30.1k
+127.0.0.1:51576: GET https://i.scdn.co/image/ab67706f000000023d4fb2db36fe9a5… HTTP/2.0
+     << HTTP/2.0 200 OK 53.0k
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 298b
+127.0.0.1:51558: GET https://spclient.wg.spotify.com/timesynced-text-distrib… HTTP/2.0
+     << HTTP/2.0 200 OK 2.5k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51696: GET https://image-cdn-fa.spotifycdn.com/image/ab67616d0000a… HTTP/2.0
+     << HTTP/2.0 200 OK 59.0k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51640: GET https://api.github.com/search/repositories?q=topic%3Asp… HTTP/2.0
+     << HTTP/2.0 200 OK 54.4k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51596: OPTIONS https://api.spicylyrics.org/bp/svc?selector=version HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 15.4k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 10.5k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51596: GET https://api.spicylyrics.org/bp/svc?selector=version HTTP/2.0
+     << HTTP/2.0 200 OK 122b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 3.3k
+127.0.0.1:51570: GET https://content-autofill.googleapis.com/v1/pages/ChVDaH… HTTP/2.0
+     << HTTP/2.0 400 Bad Request 179b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 214b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+[18:43:11.300][127.0.0.1:51698] client connect
+[18:43:11.300][127.0.0.1:51362] client disconnect
+[18:43:11.301][127.0.0.1:51362] server disconnect api.spotify.com:443 (35.186.224.24:443)
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+[18:43:11.318][127.0.0.1:51698] server connect aet.spotify.com:443 (35.186.224.24:443)
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 258b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51698: GET https://aet.spotify.com/v2/t?p=AABWSeOhngzq30kEM-hBDvWS… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 27.3k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51586: GET https://raw.githubusercontent.com/spicetify/cli/main/ma… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51586: GET https://raw.githubusercontent.com/harbassan/spicetify-a… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+[18:43:11.985][127.0.0.1:51714] client connect
+[18:43:11.985][127.0.0.1:51426] client disconnect
+[18:43:11.986][127.0.0.1:51426] server disconnect daily-mix.scdn.co:443 (199.232.214.248:443)
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 298b
+[18:43:12.007][127.0.0.1:51714] server connect seed-mix-image.spotifycdn.com:443 (199.232.210.250:443)
+127.0.0.1:51586: GET https://raw.githubusercontent.com/spicetify/spicetify-t… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51610: GET https://pickasso.spotifycdn.com/image/ab67c0de0000deef/… HTTP/2.0
+     << HTTP/2.0 200 OK 28.7k
+127.0.0.1:51610: GET https://pickasso.spotifycdn.com/image/ab67c0de0000deef/… HTTP/2.0
+     << HTTP/2.0 200 OK 25.3k
+127.0.0.1:51610: GET https://pickasso.spotifycdn.com/image/ab67c0de0000deef/… HTTP/2.0
+     << HTTP/2.0 200 OK 22.1k
+127.0.0.1:51610: GET https://pickasso.spotifycdn.com/image/ab67c0de0000deef/… HTTP/2.0
+     << HTTP/2.0 200 OK 27.7k
+127.0.0.1:51558: OPTIONS https://spclient.wg.spotify.com/manifests/v6/json/sourc… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51714: GET https://seed-mix-image.spotifycdn.com/v6/img/desc/Soft%… HTTP/2.0
+     << HTTP/2.0 200 OK 13.6k
+127.0.0.1:51714: GET https://seed-mix-image.spotifycdn.com/v6/img/desc/Break… HTTP/2.0
+     << HTTP/2.0 200 OK 13.2k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 11b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.4k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.4k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 14.0k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 90b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 13.3k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.7k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.4k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.4k
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 13.7k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.9k
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.4k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.4k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 3.7k
+127.0.0.1:51640: GET https://api.github.com/search/repositories?q=topic%3Asp… HTTP/2.0
+     << HTTP/2.0 200 OK 54.5k
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 789b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.4k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 735b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.4k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.4k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.4k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/offline/v1/devices/64… HTTP/2.0
+     << HTTP/2.0 200 OK 16b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51576: GET https://i.scdn.co/image/ab67616d0000b2733c16761584c4015… HTTP/2.0
+     << HTTP/2.0 200 OK 109k
+127.0.0.1:51576: GET https://i.scdn.co/image/ab67616d0000b273f33f1738a276448… HTTP/2.0
+     << HTTP/2.0 200 OK 128k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.6k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.6k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.4k
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51586: GET https://raw.githubusercontent.com/tlozs/spicetify-seekS… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.0k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 1.1k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.6k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.6k
+127.0.0.1:51698: GET https://aet.spotify.com/v2/t?p=AAARu64IVMr3lPrgYPIGObob… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51698: GET https://aet.spotify.com/v2/t?p=AACx_lBh21Vc1gXXM1zDnDXx… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.4k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.1k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.1k
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.7k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 1.2k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 660b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 1.2k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 1.1k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.7k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.5k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.4k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.1k
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 13.5k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 13.3k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 4.0k
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.1k
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 1.6k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.0k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.1k
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 655b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 655b
+127.0.0.1:51640: GET https://api.github.com/search/repositories?q=topic%3Asp… HTTP/2.0
+     << HTTP/2.0 200 OK 51.7k
+127.0.0.1:51586: GET https://raw.githubusercontent.com/wlygon7/Flexoki-Spoti… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51640: GET https://api.github.com/search/repositories?q=topic%3Asp… HTTP/2.0
+     << HTTP/2.0 200 OK 18.0k
+127.0.0.1:51640: GET https://api.github.com/search/repositories?q=topic%3Asp… HTTP/2.0
+     << HTTP/2.0 200 OK 52.6k
+127.0.0.1:51596: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51596: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:51698: GET https://aet.spotify.com/v2/t?p=AAB_PE9OH9crBuTK3jz9lE3H… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51586: GET https://raw.githubusercontent.com/Shahisha1/Lucent/main… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51586: GET https://raw.githubusercontent.com/jesusguzmanjs/crate-d… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51538: OPTIONS https://gew1-spclient.spotify.com/melody/v1/msg/batch HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51538: POST https://gew1-spclient.spotify.com/melody/v1/msg/batch HTTP/2.0
+     << HTTP/2.0 202 Accepted 14b
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+ << stream reset by client (CANCEL)
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/playplay/v1/key/1c950… HTTP/2.0
+     << HTTP/2.0 200 OK 24b
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 7.7k
+127.0.0.1:51640: GET https://api.github.com/search/repositories?q=topic%3Asp… HTTP/2.0
+     << HTTP/2.0 200 OK 50.9k
+127.0.0.1:51586: GET https://raw.githubusercontent.com/qupe/single-click-pla… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51698: GET https://aet.spotify.com/v2/t?p=AAC2l9-GDMs418rntmAc5L9O… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 6.9k
+[18:43:17.132][127.0.0.1:51406] server disconnect i.scdn.co:443 (2.21.1.162:443)
+[18:43:17.142][127.0.0.1:51400] server disconnect lineup-images.scdn.co:443 (2.21.1.162:443)
+127.0.0.1:51698: GET https://aet.spotify.com/v2/t?p=AABWSeOhngzq30kEM-hBDvWS… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51640: GET https://api.github.com/search/repositories?q=topic%3Asp… HTTP/2.0
+     << HTTP/2.0 200 OK 52.8k
+127.0.0.1:51586: GET https://raw.githubusercontent.com/mokk01/ysr/main/manif… HTTP/2.0
+     << HTTP/2.0 404 Not Found 14b
+127.0.0.1:51586: GET https://raw.githubusercontent.com/guhschoolacc/RemoveUn… HTTP/2.0
+     << HTTP/2.0 404 Not Found 14b
+127.0.0.1:51586: GET https://raw.githubusercontent.com/MrBaconChops/made-For… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51640: GET https://api.github.com/search/repositories?q=topic%3Asp… HTTP/2.0
+     << HTTP/2.0 200 OK 35.8k
+127.0.0.1:51586: GET https://raw.githubusercontent.com/leahsweeteies-cell/sp… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 70.8k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/storage-resolve/v2/fi… HTTP/2.0
+     << HTTP/2.0 200 OK 346b
+[18:43:20.171][127.0.0.1:56328] client connect
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/playplay/v1/key/517af… HTTP/2.0
+     << HTTP/2.0 200 OK 24b
+[18:43:20.283][127.0.0.1:56328] server connect audio-fa.scdn.co:443 (199.232.210.248:443)
+127.0.0.1:51698: GET https://aet.spotify.com/v2/t?p=AACSV37EOO6iV8czSDIWAQ6Q… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:56328: GET https://audio-fa.scdn.co/audio/517af76aae6c8efcaa9e409f…
+              << 206 Partial Content 3.0m
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/net-fortune/v2/fortun… HTTP/2.0
+     << HTTP/2.0 200 OK 42b
+127.0.0.1:51698: GET https://aet.spotify.com/v2/t?p=AAAKJPFs08aHusWIjKCpib7l… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51596: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51596: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:51698: GET https://aet.spotify.com/v2/t?p=AAB_PE9OH9crBuTK3jz9lE3H… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 7.6k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 6.9k
+127.0.0.1:51698: GET https://aet.spotify.com/v2/t?p=AAAr9ENzR6cEBViBrHPN_fF7… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 7.6k
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 7.6k
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 7.6k
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 7.6k
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 7.6k
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 7.6k
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 7.6k
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 7.7k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/herodotus/spotify.res… HTTP/2.0
+     << HTTP/2.0 200 OK 137b
+127.0.0.1:51558: OPTIONS https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:51558: GET https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 87.8k
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+ << stream reset by client (CANCEL)
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 7.7k
+[18:43:33.674][127.0.0.1:50180] client connect
+127.0.0.1:51558: OPTIONS https://spclient.wg.spotify.com/metadata/4/track/253c85… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51558: GET https://spclient.wg.spotify.com/metadata/4/track/253c85… HTTP/2.0
+     << HTTP/2.0 200 OK 899b
+[18:43:33.787][127.0.0.1:50180] server connect i.scdn.co:443 (184.26.136.9:443)
+127.0.0.1:51558: OPTIONS https://spclient.wg.spotify.com/metadata/4/album/5d3787… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51538: POST https://gew1-spclient.spotify.com/melody/v1/msg/batch HTTP/2.0
+     << HTTP/2.0 202 Accepted 14b
+127.0.0.1:51558: GET https://spclient.wg.spotify.com/metadata/4/album/5d3787… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:50180: GET https://i.scdn.co/image/ab67616d0000e1a35caedc2e29bf01b… HTTP/2.0
+     << HTTP/2.0 200 OK 18.1k
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 3.2k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 85b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 128b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 128b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:51558: GET https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 87.8k
+127.0.0.1:50180: GET https://i.scdn.co/image/ab67616d0000b2735caedc2e29bf01b… HTTP/2.0
+     << HTTP/2.0 200 OK 125k
+127.0.0.1:51596: POST https://api.spicylyrics.org/query HTTP/2.0
+     << HTTP/2.0 200 OK 1.3k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 262b
+127.0.0.1:51558: OPTIONS https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 75b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 3.0k
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 128b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.4k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.7k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 87b
+127.0.0.1:51558: GET https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 108k
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 128b
+127.0.0.1:51558: OPTIONS https://spclient.wg.spotify.com/metadata/4/track/6536c3… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51558: GET https://spclient.wg.spotify.com/metadata/4/track/6536c3… HTTP/2.0
+     << HTTP/2.0 200 OK 865b
+127.0.0.1:50180: GET https://i.scdn.co/image/ab67616d0000e1a3603a5fede652c2d… HTTP/2.0
+     << HTTP/2.0 200 OK 9.5k
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+ << stream reset by client (CANCEL)
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 5.2k
+127.0.0.1:51558: OPTIONS https://spclient.wg.spotify.com/metadata/4/album/8f9f80… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 85b
+127.0.0.1:51558: GET https://spclient.wg.spotify.com/metadata/4/album/8f9f80… HTTP/2.0
+     << HTTP/2.0 200 OK 740b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 128b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 3.1k
+127.0.0.1:50180: GET https://i.scdn.co/image/ab67616d0000b273727ecc0bd8f5112… HTTP/2.0
+     << HTTP/2.0 200 OK 113k
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 123b
+127.0.0.1:51538: OPTIONS https://gew1-spclient.spotify.com/manifests/v9/json/sou… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51538: GET https://gew1-spclient.spotify.com/manifests/v9/json/sou… HTTP/2.0
+     << HTTP/2.0 200 OK 2.1k
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 123b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 123b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:51436: POST https://spclient.wg.spotify.com/user-customization-serv… HTTP/2.0
+     << HTTP/2.0 200 OK 8.5k
+127.0.0.1:51558: GET https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 108k
+127.0.0.1:50180: GET https://i.scdn.co/image/ab67616d0000b273603a5fede652c2d… HTTP/2.0
+     << HTTP/2.0 200 OK 62.1k
+127.0.0.1:51596: POST https://api.spicylyrics.org/query HTTP/2.0
+     << HTTP/2.0 200 OK 1.6k
+127.0.0.1:51644: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 323b
+127.0.0.1:51644: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 1.7m
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51436: POST https://spclient.wg.spotify.com/gabo-receiver-service/v… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 258b
+[18:43:38.021][127.0.0.1:39784] client connect
+127.0.0.1:51644: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 323b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/playplay/v1/key/cbb73… HTTP/2.0
+     << HTTP/2.0 200 OK 24b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/storage-resolve/v2/fi… HTTP/2.0
+     << HTTP/2.0 200 OK 344b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/device-capabilities/v… HTTP/2.0
+     << HTTP/2.0 200 OK 303b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 3.9k
+[18:43:38.104][127.0.0.1:39784] server connect heads-fa-tls13.spotifycdn.com:443 (151.101.2.250:443)
+127.0.0.1:51436: POST https://spclient.wg.spotify.com/gabo-receiver-service/v… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.1k
+127.0.0.1:56328: GET https://audio-fa.scdn.co/audio/cbb73fc000ce40915f9a5002…
+              << 206 Partial Content 3.0m
+127.0.0.1:56328: GET https://audio-fa.scdn.co/audio/cbb73fc000ce40915f9a5002…
+              << 206 Partial Content 1.0m
+127.0.0.1:39784: GET https://heads-fa-tls13.spotifycdn.com/head/cbb73fc000ce… HTTP/2.0
+     << HTTP/2.0 200 OK 195k
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 5.4k
+127.0.0.1:51538: POST https://gew1-spclient.spotify.com/melody/v1/msg/batch HTTP/2.0
+     << HTTP/2.0 202 Accepted 14b
+127.0.0.1:51558: OPTIONS https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:51558: GET https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 129k
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:51644: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 518k
+127.0.0.1:50180: GET https://i.scdn.co/image/ab67616d0000e1a3cc75fb42d5d558f… HTTP/2.0
+     << HTTP/2.0 200 OK 20.4k
+127.0.0.1:51558: OPTIONS https://spclient.wg.spotify.com/metadata/4/track/c6b04b… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51538: OPTIONS https://gew1-spclient.spotify.com/manifests/v9/json/sou… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51558: GET https://spclient.wg.spotify.com/metadata/4/track/c6b04b… HTTP/2.0
+     << HTTP/2.0 200 OK 930b
+127.0.0.1:51538: GET https://gew1-spclient.spotify.com/manifests/v9/json/sou… HTTP/2.0
+     << HTTP/2.0 200 OK 2.1k
+127.0.0.1:51558: OPTIONS https://spclient.wg.spotify.com/metadata/4/album/88c8f8… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51538: POST https://gew1-spclient.spotify.com/melody/v1/msg/batch HTTP/2.0
+     << HTTP/2.0 202 Accepted 14b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 3.9k
+127.0.0.1:51558: GET https://spclient.wg.spotify.com/metadata/4/album/88c8f8… HTTP/2.0
+     << HTTP/2.0 200 OK 1.1k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 85b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 117b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 117b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 117b
+127.0.0.1:51596: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51596: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:51596: POST https://api.spicylyrics.org/query HTTP/2.0
+     << HTTP/2.0 200 OK 4.5k
+127.0.0.1:51558: GET https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 129k
+127.0.0.1:51644: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 323b
+127.0.0.1:50180: GET https://i.scdn.co/image/ab67616d0000b273cc75fb42d5d558f… HTTP/2.0
+     << HTTP/2.0 200 OK 162k
+127.0.0.1:51644: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 495k
+127.0.0.1:51644: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 323b
+127.0.0.1:51538: POST https://gew1-spclient.spotify.com/melody/v1/msg/batch HTTP/2.0
+     << HTTP/2.0 202 Accepted 14b
+127.0.0.1:51644: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 1009k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/playback-settings/spo… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 5.5k
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/popcount/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 6b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 608b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/popcount/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 6b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 608b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 22.1k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 5.4k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 717b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 717b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 6.8k
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+ << stream reset by client (CANCEL)
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 4.6k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 5.4k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 4.7k
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 6.5k
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/popcount/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 6b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+ << stream reset by client (CANCEL)
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:51452: GET https://gew1-spclient.spotify.com/popcount/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 6b
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/herodotus/spotify.res… HTTP/2.0
+     << HTTP/2.0 200 OK 240b
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 122b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 22.1k
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 122b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 1.1k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 4.1k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 5.8k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 1.1k
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 2.2k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.9k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 2.9k
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 3.3k
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 6.5k
+127.0.0.1:51452: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 10.7k
+127.0.0.1:50180: GET https://i.scdn.co/image/ab67616d0000b2732fc34f3a4ddea57… HTTP/2.0
+     << HTTP/2.0 200 OK 114k
+127.0.0.1:50180: GET https://i.scdn.co/image/ab67616d0000e1a3adb5b56eca0d3b4… HTTP/2.0
+     << HTTP/2.0 200 OK 16.1k
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:50180: GET https://i.scdn.co/image/ab67616d0000b273adb5b56eca0d3b4… HTTP/2.0
+     << HTTP/2.0 200 OK 122k
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:51452: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 6.5k
+127.0.0.1:51698: GET https://aet.spotify.com/v2/t?p=AABWSeOhngzq30kEM-hBDvWS… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:51614: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+[18:43:49.350][127.0.0.1:51640] server disconnect api.github.com:443 (20.26.156.210:443)
+127.0.0.1:51268: POST https://update.googleapis.com/service/update2/json?cup2… HTTP/2.0
+     << HTTP/2.0 200 OK 2.6k
+[18:44:06.995][127.0.0.1:51062] client connect
+[18:44:07.076][127.0.0.1:51062] server connect edgedl.me.gvt1.com:80 (34.104.35.123:80)
+127.0.0.1:51062: GET http://edgedl.me.gvt1.com/edgedl/diffgen-puffin/lmelgle…
+              << 200 OK 288k
+[18:44:07.363][127.0.0.1:51062] client disconnect
+[18:44:07.364][127.0.0.1:51062] server disconnect edgedl.me.gvt1.com:80 (34.104.35.123:80)
+[18:44:07.365][127.0.0.1:51412] client disconnect
+[18:44:07.367][127.0.0.1:51412] server disconnect exp.wg.spotify.com:443 (35.186.224.24:443)
+[18:44:07.367][127.0.0.1:51628] client disconnect
+[18:44:07.367][127.0.0.1:51406] client disconnect
+[18:44:07.367][127.0.0.1:51400] client disconnect
+[18:44:07.367][127.0.0.1:51388] client disconnect
+[18:44:07.367][127.0.0.1:51384] client disconnect
+[18:44:07.367][127.0.0.1:51376] client disconnect
+[18:44:07.368][127.0.0.1:51372] client disconnect
+[18:44:07.368][127.0.0.1:51644] client disconnect
+[18:44:07.368][127.0.0.1:51268] client disconnect
+[18:44:07.370][127.0.0.1:51628] server disconnect fonts.gstatic.com:443 (142.251.30.94:443)
+[18:44:07.370][127.0.0.1:51388] server disconnect mosaic.scdn.co:443 (199.232.214.248:443)
+[18:44:07.371][127.0.0.1:51384] server disconnect open.spotifycdn.com:443 (199.232.210.251:443)
+[18:44:07.371][127.0.0.1:51376] server disconnect pixel-static.spotify.com:443 (35.186.224.24:443)
+[18:44:07.371][127.0.0.1:51372] server disconnect pixel.spotify.com:443 (35.186.224.24:443)
+[18:44:07.372][127.0.0.1:51644] server disconnect video-cf.spotifycdn.com:443 (172.66.1.120:443)
+[18:44:07.372][127.0.0.1:51268] server disconnect update.googleapis.com:443 (142.250.140.100:443)
+[18:44:07.372][127.0.0.1:56328] client disconnect
+[18:44:07.372][127.0.0.1:51558] client disconnect
+[18:44:07.372][127.0.0.1:51610] client disconnect
+[18:44:07.372][127.0.0.1:51538] client disconnect
+[18:44:07.373][127.0.0.1:51614] client disconnect
+[18:44:07.373][127.0.0.1:51546] client disconnect
+[18:44:07.373][127.0.0.1:51714] client disconnect
+[18:44:07.373][127.0.0.1:51672] client disconnect
+[18:44:07.373][127.0.0.1:51284] client disconnect
+[18:44:07.373][127.0.0.1:51304] client disconnect
+[18:44:07.373][127.0.0.1:51510] client disconnect
+[18:44:07.373][127.0.0.1:51576] client disconnect
+[18:44:07.374][127.0.0.1:51642] client disconnect
+[18:44:07.374][127.0.0.1:51640] client disconnect
+[18:44:07.375][127.0.0.1:56328] server disconnect audio-fa.scdn.co:443 (199.232.210.248:443)
+[18:44:07.375][127.0.0.1:51558] server disconnect spclient.wg.spotify.com:443 (35.186.224.24:443)
+[18:44:07.376][127.0.0.1:51610] server disconnect pickasso.spotifycdn.com:443 (199.232.210.250:443)
+[18:44:07.376][127.0.0.1:51538] server disconnect gew1-spclient.spotify.com:443 (35.186.224.26:443)
+[18:44:07.377][127.0.0.1:51614] server disconnect api-partner.spotify.com:443 (35.186.224.24:443)
+[18:44:07.377][127.0.0.1:51546] server disconnect o22381.ingest.sentry.io:443 (34.160.81.0:443)
+[18:44:07.377][127.0.0.1:51714] server disconnect seed-mix-image.spotifycdn.com:443 (199.232.210.250:443)
+[18:44:07.377][127.0.0.1:51672] server disconnect fonts.spikerko.org:443 (172.67.186.10:443)
+[18:44:07.378][127.0.0.1:51284] server disconnect accounts.google.com:443 (192.178.223.84:443)
+[18:44:07.378][127.0.0.1:51304] server disconnect www.google.com:443 (142.251.152.119:443)
+[18:44:07.378][127.0.0.1:51510] server disconnect cdn.jsdelivr.net:443 (104.16.179.112:443)
+[18:44:07.379][127.0.0.1:51576] server disconnect i.scdn.co:443 (2.21.1.137:443)
+[18:44:07.379][127.0.0.1:51642] server disconnect public.storage.spicylyrics.org:443 (172.67.72.84:443)
+[18:44:07.379][127.0.0.1:51586] client disconnect
+[18:44:07.379][127.0.0.1:51660] client disconnect
+[18:44:07.379][127.0.0.1:51694] client disconnect
+[18:44:07.379][127.0.0.1:51684] client disconnect
+[18:44:07.379][127.0.0.1:51502] client disconnect
+[18:44:07.380][127.0.0.1:51596] client disconnect
+[18:44:07.380][127.0.0.1:51570] client disconnect
+[18:44:07.380][127.0.0.1:51674] client disconnect
+[18:44:07.380][127.0.0.1:51698] client disconnect
+[18:44:07.380][127.0.0.1:51696] client disconnect
+[18:44:07.380][127.0.0.1:51334] client disconnect
+[18:44:07.380][127.0.0.1:51298] client disconnect
+[18:44:07.380][127.0.0.1:51350] client disconnect
+[18:44:07.380][127.0.0.1:51234] client disconnect
+[18:44:07.380][127.0.0.1:51436] client disconnect
+[18:44:07.380][127.0.0.1:51354] client disconnect
+[18:44:07.380][127.0.0.1:51320] client disconnect
+[18:44:07.381][127.0.0.1:51326] client disconnect
+[18:44:07.381][127.0.0.1:51452] client disconnect
+[18:44:07.381][127.0.0.1:50180] client disconnect
+[18:44:07.381][127.0.0.1:39784] client disconnect
+[18:44:07.382][127.0.0.1:51586] server disconnect raw.githubusercontent.com:443 (185.199.108.133:443)
+[18:44:07.382][127.0.0.1:51660] server disconnect pkgs.spikerko.org:443 (172.67.186.10:443)
+[18:44:07.382][127.0.0.1:51694] server disconnect cdn.discordapp.com:443 (162.159.130.233:443)
+[18:44:07.383][127.0.0.1:51684] server disconnect kuromoji.pkgs.spikerko.org:443 (104.21.88.163:443)
+[18:44:07.383][127.0.0.1:51502] server disconnect apresolve.spotify.com:443 (35.186.224.24:443)
+[18:44:07.383][127.0.0.1:51596] server disconnect api.spicylyrics.org:443 (104.26.6.188:443)
+[18:44:07.384][127.0.0.1:51570] server disconnect content-autofill.googleapis.com:443 (172.217.116.4:443)
+[18:44:07.384][127.0.0.1:51674] server disconnect fonts.spikerko.org:443 (172.67.186.10:443)
+[18:44:07.384][127.0.0.1:51698] server disconnect aet.spotify.com:443 (35.186.224.24:443)
+[18:44:07.384][127.0.0.1:51696] server disconnect image-cdn-fa.spotifycdn.com:443 (199.232.214.250:443)
+[18:44:07.385][127.0.0.1:51334] server disconnect www.google.com:443 (142.251.153.119:443)
+[18:44:07.385][127.0.0.1:51298] server disconnect accounts.google.com:443 (192.178.223.84:443)
+[18:44:07.385][127.0.0.1:51350] server disconnect www.google.com:443 (142.251.157.119:443)
+[18:44:07.385][127.0.0.1:51234] server disconnect apresolve.spotify.com:443 (35.186.224.24:443)
+[18:44:07.385][127.0.0.1:51436] server disconnect spclient.wg.spotify.com:443 (35.186.224.24:443)
+[18:44:07.385][127.0.0.1:51354] server disconnect www.google.com:443 (142.251.157.119:443)
+[18:44:07.386][127.0.0.1:51320] server disconnect widget-content.spotify.com:443 (35.186.224.24:443)
+[18:44:07.386][127.0.0.1:51326] server disconnect accounts.spotify.com:443 (151.101.195.42:443)
+[18:44:07.386][127.0.0.1:51452] server disconnect gew1-spclient.spotify.com:443 (35.186.224.26:443)
+[18:44:07.386][127.0.0.1:50180] server disconnect i.scdn.co:443 (184.26.136.9:443)
+[18:44:07.386][127.0.0.1:39784] server disconnect heads-fa-tls13.spotifycdn.com:443 (151.101.2.250:443)
+[18:44:07.415][127.0.0.1:51068] client connect
+[18:44:07.420][127.0.0.1:51068] client disconnect
+[18:44:07.421][127.0.0.1:51084] client connect
+[18:44:07.421][127.0.0.1:51068] error establishing server connection: client disconnected
+127.0.0.1:51068: CONNECT update.googleapis.com:443
+              << 502 Bad Gateway 200b
+[18:44:07.484][127.0.0.1:51084] server connect update.googleapis.com:443 (142.250.129.102:443)
+127.0.0.1:51084: POST https://update.googleapis.com/service/update2/json HTTP/2.0
+     << HTTP/2.0 200 OK 172b
+[18:44:07.550][127.0.0.1:51086] client connect
+[18:44:07.560][127.0.0.1:51086] server connect edgedl.me.gvt1.com:80 (34.104.35.123:80)
+[18:44:07.561][127.0.0.1:51102] client connect
+127.0.0.1:51086: GET http://edgedl.me.gvt1.com/edgedl/diffgen-puffin/hfnkpim…
+              << 200 OK 97.8k
+[18:44:07.646][127.0.0.1:51102] server connect spclient.wg.spotify.com:443 (35.186.224.24:443)
+127.0.0.1:51084: POST https://update.googleapis.com/service/update2/json HTTP/2.0
+     << HTTP/2.0 200 OK 173b
+[18:44:07.745][127.0.0.1:51086] client disconnect
+[18:44:07.746][127.0.0.1:51086] server disconnect edgedl.me.gvt1.com:80 (34.104.35.123:80)
+[18:44:07.746][127.0.0.1:51084] client disconnect
+[18:44:07.747][127.0.0.1:51084] server disconnect update.googleapis.com:443 (142.250.129.102:443)
+127.0.0.1:51102: POST https://spclient.wg.spotify.com/gabo-receiver-service/v… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+[18:44:07.752][127.0.0.1:51102] client disconnect
+[18:44:07.752][127.0.0.1:51102] server disconnect spclient.wg.spotify.com:443 (35.186.224.24:443)
+[18:44:07.915][127.0.0.1:51116] client connect
+[18:44:07.938][127.0.0.1:51116] server connect edgedl.me.gvt1.com:80 (34.104.35.123:80)
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51116: GET http://edgedl.me.gvt1.com/edgedl/diffgen-puffin/efniojl…
+              << 200 OK 4.9k
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+[18:44:07.985][127.0.0.1:51120] client connect
+[18:44:07.987][127.0.0.1:51126] client connect
+[18:44:07.987][127.0.0.1:51116] client disconnect
+[18:44:07.987][127.0.0.1:51120] client disconnect
+[18:44:07.988][127.0.0.1:51116] server disconnect edgedl.me.gvt1.com:80 (34.104.35.123:80)
+[18:44:07.988][127.0.0.1:51120] error establishing server connection: client disconnected
+127.0.0.1:51120: CONNECT update.googleapis.com:443
+              << 502 Bad Gateway 200b
+[18:44:08.013][127.0.0.1:51126] server connect update.googleapis.com:443 (142.250.129.113:443)
+127.0.0.1:51126: POST https://update.googleapis.com/service/update2/json HTTP/2.0
+     << HTTP/2.0 200 OK 171b
+[18:44:08.318][127.0.0.1:51130] client connect
+[18:44:08.341][127.0.0.1:51130] server connect edgedl.me.gvt1.com:80 (34.104.35.123:80)
+127.0.0.1:51130: GET http://edgedl.me.gvt1.com/edgedl/diffgen-puffin/ggkkehg…
+              << 200 OK 30.6k
+127.0.0.1:51126: POST https://update.googleapis.com/service/update2/json HTTP/2.0
+     << HTTP/2.0 200 OK 172b
+[18:44:09.766][127.0.0.1:51138] client connect
+[18:44:09.783][127.0.0.1:51138] server connect api.spicylyrics.org:443 (172.67.72.84:443)
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 200 OK 262b
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+[18:44:36.427][127.0.0.1:54598] client connect
+[18:44:36.442][127.0.0.1:54598] server connect aet.spotify.com:443 (35.186.224.24:443)
+127.0.0.1:54598: GET https://aet.spotify.com/v2/t?p=AAB_PE9OH9crBuTK3jz9lE3H… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54598: GET https://aet.spotify.com/v2/t?p=AABWSeOhngzq30kEM-hBDvWS… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:54598: GET https://aet.spotify.com/v2/t?p=AAB_PE9OH9crBuTK3jz9lE3H… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+[18:44:40.641][127.0.0.1:54608] client connect
+[18:44:40.641][127.0.0.1:54610] client connect
+[18:44:40.644][127.0.0.1:54626] client connect
+[18:44:40.657][127.0.0.1:54608] server connect spclient.wg.spotify.com:443 (35.186.224.24:443)
+[18:44:40.659][127.0.0.1:54626] server connect spclient.wg.spotify.com:443 (35.186.224.24:443)
+[18:44:40.679][127.0.0.1:54610] server connect gew1-spclient.spotify.com:443 (35.186.224.26:443)
+[18:44:40.717][127.0.0.1:54628] client connect
+127.0.0.1:54626: OPTIONS https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+[18:44:40.730][127.0.0.1:54628] server connect api-partner.spotify.com:443 (35.186.224.24:443)
+127.0.0.1:54608: POST https://spclient.wg.spotify.com/gabo-receiver-service/v… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/net-fortune/v2/fortun… HTTP/2.0
+     << HTTP/2.0 200 OK 42b
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/herodotus/spotify.res… HTTP/2.0
+     << HTTP/2.0 200 OK 139b
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:54626: GET https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 404 Not Found 86b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54610: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 6.6k
+[18:44:41.045][127.0.0.1:54630] client connect
+[18:44:41.115][127.0.0.1:54644] client connect
+[18:44:41.131][127.0.0.1:54644] server connect gew1-spclient.spotify.com:443 (35.186.224.26:443)
+127.0.0.1:54626: OPTIONS https://spclient.wg.spotify.com/metadata/4/track/0bfd55… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54644: OPTIONS https://gew1-spclient.spotify.com/manifests/v9/json/sou… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54626: GET https://spclient.wg.spotify.com/metadata/4/track/0bfd55… HTTP/2.0
+     << HTTP/2.0 200 OK 983b
+127.0.0.1:54644: GET https://gew1-spclient.spotify.com/manifests/v9/json/sou… HTTP/2.0
+     << HTTP/2.0 200 OK 1.9k
+[18:44:41.261][127.0.0.1:54630] server connect i.scdn.co:443 (2.21.1.128:443)
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 2.2k
+127.0.0.1:54630: GET https://i.scdn.co/image/ab67616d0000b273adb5b56eca0d3b4… HTTP/2.0
+     << HTTP/2.0 200 OK 122k
+[18:44:41.334][127.0.0.1:54658] client connect
+[18:44:41.344][127.0.0.1:54658] server connect i.scdn.co:443 (2.21.1.251:443)
+127.0.0.1:54644: POST https://gew1-spclient.spotify.com/melody/v1/msg/batch HTTP/2.0
+     << HTTP/2.0 202 Accepted 14b
+127.0.0.1:54626: OPTIONS https://spclient.wg.spotify.com/metadata/4/album/58c9da… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54626: GET https://spclient.wg.spotify.com/metadata/4/album/58c9da… HTTP/2.0
+     << HTTP/2.0 200 OK 734b
+127.0.0.1:54658: GET https://i.scdn.co/image/ab67616d0000b273adb5b56eca0d3b4… HTTP/2.0
+     << HTTP/2.0 200 OK 122k
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 85b
+127.0.0.1:54610: PUT https://gew1-spclient.spotify.com/presence2/publish/use… HTTP/2.0
+     << HTTP/2.0 200 OK 4b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+[18:44:42.167][127.0.0.1:54666] client connect
+[18:44:42.182][127.0.0.1:54666] server connect video-cf.spotifycdn.com:443 (172.66.1.120:443)
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54626: GET https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 404 Not Found 86b
+127.0.0.1:54666: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 323b
+[18:44:42.535][127.0.0.1:54682] client connect
+[18:44:42.592][127.0.0.1:54682] server connect heads-fa-tls13.spotifycdn.com:443 (151.101.2.250:443)
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/storage-resolve/v2/fi… HTTP/2.0
+     << HTTP/2.0 200 OK 339b
+[18:44:42.612][127.0.0.1:54692] client connect
+127.0.0.1:54626: OPTIONS https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54666: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 350k
+[18:44:42.662][127.0.0.1:54692] server connect audio-fa.scdn.co:443 (199.232.214.248:443)
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/playplay/v1/key/2b437… HTTP/2.0
+     << HTTP/2.0 200 OK 24b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:51138: POST https://api.spicylyrics.org/query HTTP/2.0
+     << HTTP/2.0 200 OK 1.4k
+127.0.0.1:54626: GET https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 142k
+127.0.0.1:54682: GET https://heads-fa-tls13.spotifycdn.com/head/2b4379a1716d… HTTP/2.0
+     << HTTP/2.0 200 OK 182k
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/popcount/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 6b
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+[18:44:42.923][127.0.0.1:54694] client connect
+127.0.0.1:54610: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 6.8k
+[18:44:42.940][127.0.0.1:54694] server connect i.scdn.co:443 (2.21.1.139:443)
+127.0.0.1:54694: GET https://i.scdn.co/image/ab67616d0000e1a37c600569fd2e75a… HTTP/2.0
+     << HTTP/2.0 200 OK 10.3k
+127.0.0.1:54626: OPTIONS https://spclient.wg.spotify.com/metadata/4/track/1597c0… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54692: GET https://audio-fa.scdn.co/audio/2b4379a1716d1067637ff272…
+              << 206 Partial Content 3.0m
+127.0.0.1:54644: OPTIONS https://gew1-spclient.spotify.com/manifests/v9/json/sou… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54626: OPTIONS https://spclient.wg.spotify.com/metadata/4/album/3ce730… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54626: GET https://spclient.wg.spotify.com/metadata/4/track/1597c0… HTTP/2.0
+     << HTTP/2.0 200 OK 884b
+127.0.0.1:54644: POST https://gew1-spclient.spotify.com/melody/v1/msg/batch HTTP/2.0
+     << HTTP/2.0 202 Accepted 14b
+127.0.0.1:54626: GET https://spclient.wg.spotify.com/metadata/4/album/3ce730… HTTP/2.0
+     << HTTP/2.0 200 OK 1005b
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 85b
+127.0.0.1:54644: GET https://gew1-spclient.spotify.com/manifests/v9/json/sou… HTTP/2.0
+     << HTTP/2.0 200 OK 2.0k
+127.0.0.1:54694: GET https://i.scdn.co/image/ab67616d0000b273dca7d2b7d55891d… HTTP/2.0
+     << HTTP/2.0 200 OK 84.0k
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 3.2k
+127.0.0.1:54692: GET https://audio-fa.scdn.co/audio/2b4379a1716d1067637ff272…
+              << 206 Partial Content 1.6m
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54626: GET https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 142k
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 129b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 124b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 129b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 124b
+127.0.0.1:54666: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 323b
+127.0.0.1:54694: GET https://i.scdn.co/image/ab67616d0000b2737c600569fd2e75a… HTTP/2.0
+     << HTTP/2.0 200 OK 80.2k
+127.0.0.1:54666: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 540k
+127.0.0.1:54666: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 540k
+127.0.0.1:54644: POST https://gew1-spclient.spotify.com/melody/v1/msg/batch HTTP/2.0
+     << HTTP/2.0 202 Accepted 14b
+127.0.0.1:51138: POST https://api.spicylyrics.org/query HTTP/2.0
+     << HTTP/2.0 200 OK 2.0k
+127.0.0.1:54666: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 1.2m
+127.0.0.1:54666: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 540k
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/storage-resolve/v2/fi… HTTP/2.0
+     << HTTP/2.0 200 OK 340b
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/playplay/v1/key/231d0… HTTP/2.0
+     << HTTP/2.0 200 OK 24b
+127.0.0.1:54692: GET https://audio-fa.scdn.co/audio/231d036cff1f06bbb33d229e…
+              << 206 Partial Content 3.1m
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/storage-resolve/v2/fi… HTTP/2.0
+     << HTTP/2.0 200 OK 344b
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/net-fortune/v2/fortun… HTTP/2.0
+     << HTTP/2.0 200 OK 42b
+127.0.0.1:54692: GET https://audio-fa.scdn.co/audio/ec7a8d4a0ed90df4aa8f609e…
+              << 206 Partial Content 3.8m
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/playplay/v1/key/ec7a8… HTTP/2.0
+     << HTTP/2.0 200 OK 24b
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/net-fortune/v2/fortun… HTTP/2.0
+     << HTTP/2.0 200 OK 42b
+127.0.0.1:54610: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+ << stream reset by client (CANCEL)
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/playback-settings/spo… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 15.5k
+127.0.0.1:54610: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 6.3k
+127.0.0.1:54610: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 5.9k
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/popcount/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 6b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 90b
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 90b
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 90b
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/popcount/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 6b
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+     << HTTP/2.0 200 OK 12b
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=version HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/popcount/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 6b
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/playlist-permission/v… HTTP/2.0
+ << stream reset by client (CANCEL)
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=version HTTP/2.0
+     << HTTP/2.0 200 OK 122b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 117b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 117b
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/herodotus/spotify.res… HTTP/2.0
+     << HTTP/2.0 200 OK 139b
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 404 Not Found 0b
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+ << stream reset by client (CANCEL)
+127.0.0.1:54598: GET https://aet.spotify.com/v2/t?p=AABWSeOhngzq30kEM-hBDvWS… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/storage-resolve/v2/fi… HTTP/2.0
+     << HTTP/2.0 200 OK 337b
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/playplay/v1/key/05515… HTTP/2.0
+     << HTTP/2.0 200 OK 24b
+127.0.0.1:54692: GET https://audio-fa.scdn.co/audio/055150b731095f1c90a2744b…
+              << 206 Partial Content 4.9m
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/net-fortune/v2/fortun… HTTP/2.0
+     << HTTP/2.0 200 OK 42b
+127.0.0.1:54644: OPTIONS https://gew1-spclient.spotify.com/connect-state/v1/clus… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54644: GET https://gew1-spclient.spotify.com/connect-state/v1/clus… HTTP/2.0
+     << HTTP/2.0 200 OK 6.6k
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:54608: POST https://spclient.wg.spotify.com/gabo-receiver-service/v… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 200 OK 262b
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 404 Not Found 0b
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:54598: GET https://aet.spotify.com/v2/t?p=AAB_PE9OH9crBuTK3jz9lE3H… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 59b
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/collection/v2/delta HTTP/2.0
+     << HTTP/2.0 200 OK 59b
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 394b
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 71.2k
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:54598: GET https://aet.spotify.com/v2/t?p=AABWSeOhngzq30kEM-hBDvWS… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/playlist/v2/playlist/… HTTP/2.0
+     << HTTP/2.0 200 OK 394b
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 200 OK 262b
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:51448 -> tcp -> ap-gew1.spotify.com:4070
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+[18:46:41.410][127.0.0.1:54630] server disconnect i.scdn.co:443 (2.21.1.128:443)
+[18:46:41.492][127.0.0.1:54658] server disconnect i.scdn.co:443 (2.21.1.251:443)
+[18:46:44.159][127.0.0.1:54694] server disconnect i.scdn.co:443 (2.21.1.139:443)
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=version HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=version HTTP/2.0
+     << HTTP/2.0 200 OK 122b
+127.0.0.1:54610: PUT https://gew1-spclient.spotify.com/offline/v1/devices/64… HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 200 OK 262b
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51138: POST https://api.spicylyrics.org/query HTTP/2.0
+     << HTTP/2.0 200 OK 253b
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+[18:47:52.024][127.0.0.1:48760] client connect
+[18:47:52.124][127.0.0.1:48760] server connect safebrowsing.googleapis.com:443 (142.250.129.95:443)
+127.0.0.1:48760: GET https://safebrowsing.googleapis.com/v4/threatListUpdate… HTTP/2.0
+     << HTTP/2.0 400 Bad Request 279b
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:54610: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 200 OK 6.0k
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:54610: PUT https://gew1-spclient.spotify.com/connect-state/v1/devi… HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:54608: POST https://spclient.wg.spotify.com/gabo-receiver-service/v… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54610: GET https://gew1-spclient.spotify.com/net-fortune/v2/fortun… HTTP/2.0
+     << HTTP/2.0 200 OK 42b
+127.0.0.1:54626: OPTIONS https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54626: GET https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 108k
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 117b
+[18:47:59.322][127.0.0.1:54630] server connect i.scdn.co:443 (2.21.1.137:443)
+127.0.0.1:54630: GET https://i.scdn.co/image/ab67616d0000b273cc75fb42d5d558f… HTTP/2.0
+     << HTTP/2.0 200 OK 162k
+127.0.0.1:54644: OPTIONS https://gew1-spclient.spotify.com/manifests/v9/json/sou… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+[18:47:59.416][127.0.0.1:54658] server connect i.scdn.co:443 (2.21.1.243:443)
+127.0.0.1:54626: OPTIONS https://spclient.wg.spotify.com/metadata/4/track/cf32e2… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54644: POST https://gew1-spclient.spotify.com/melody/v1/msg/batch HTTP/2.0
+     << HTTP/2.0 202 Accepted 14b
+127.0.0.1:54644: GET https://gew1-spclient.spotify.com/manifests/v9/json/sou… HTTP/2.0
+     << HTTP/2.0 200 OK 2.1k
+127.0.0.1:54626: GET https://spclient.wg.spotify.com/metadata/4/track/cf32e2… HTTP/2.0
+     << HTTP/2.0 200 OK 920b
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 85b
+127.0.0.1:54626: OPTIONS https://spclient.wg.spotify.com/metadata/4/album/1ffa4d… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54658: GET https://i.scdn.co/image/ab67616d0000b273cc75fb42d5d558f… HTTP/2.0
+     << HTTP/2.0 200 OK 162k
+127.0.0.1:54626: GET https://spclient.wg.spotify.com/metadata/4/album/1ffa4d… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 117b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 3.8k
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 117b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54610: PUT https://gew1-spclient.spotify.com/presence2/publish/use… HTTP/2.0
+     << HTTP/2.0 200 OK 4b
+[18:47:59.912][127.0.0.1:54694] server connect i.scdn.co:443 (2.21.1.248:443)
+127.0.0.1:54694: GET https://i.scdn.co/image/ab67616d0000e1a3ab015b86525ecb2… HTTP/2.0
+     << HTTP/2.0 200 OK 24.2k
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:51138: POST https://api.spicylyrics.org/query HTTP/2.0
+     << HTTP/2.0 200 OK 3.8k
+127.0.0.1:54626: OPTIONS https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:54626: GET https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 124k
+127.0.0.1:54630: GET https://i.scdn.co/image/ab67616d0000b273ab015b86525ecb2… HTTP/2.0
+     << HTTP/2.0 200 OK 169k
+127.0.0.1:54644: OPTIONS https://gew1-spclient.spotify.com/manifests/v9/json/sou… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54626: OPTIONS https://spclient.wg.spotify.com/metadata/4/track/22e5b4… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54694: GET https://i.scdn.co/image/ab67616d0000e1a31b8754034be4149… HTTP/2.0
+     << HTTP/2.0 200 OK 10.5k
+127.0.0.1:54644: GET https://gew1-spclient.spotify.com/manifests/v9/json/sou… HTTP/2.0
+     << HTTP/2.0 200 OK 2.0k
+127.0.0.1:54626: GET https://spclient.wg.spotify.com/metadata/4/track/22e5b4… HTTP/2.0
+     << HTTP/2.0 200 OK 991b
+127.0.0.1:54644: POST https://gew1-spclient.spotify.com/melody/v1/msg/batch HTTP/2.0
+     << HTTP/2.0 202 Accepted 14b
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 85b
+127.0.0.1:54626: OPTIONS https://spclient.wg.spotify.com/metadata/4/album/cfc74a… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:54626: GET https://spclient.wg.spotify.com/metadata/4/album/cfc74a… HTTP/2.0
+     << HTTP/2.0 304 Not Modified 0b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 4.4k
+127.0.0.1:54626: GET https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 108k
+127.0.0.1:54694: GET https://i.scdn.co/image/ab67616d0000b273ab015b86525ecb2… HTTP/2.0
+     << HTTP/2.0 200 OK 169k
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 117b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 117b
+127.0.0.1:54658: GET https://i.scdn.co/image/ab67616d0000b273ab015b86525ecb2… HTTP/2.0
+     << HTTP/2.0 200 OK 169k
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 117b
+127.0.0.1:54626: GET https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 108k
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 117b
+127.0.0.1:54630: GET https://i.scdn.co/image/ab67616d0000b273cc75fb42d5d558f… HTTP/2.0
+     << HTTP/2.0 200 OK 162k
+127.0.0.1:54644: POST https://gew1-spclient.spotify.com/melody/v1/msg/batch HTTP/2.0
+     << HTTP/2.0 202 Accepted 14b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54666: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 323b
+127.0.0.1:54626: GET https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 124k
+127.0.0.1:54658: GET https://i.scdn.co/image/ab67616d0000b273cc75fb42d5d558f… HTTP/2.0
+     << HTTP/2.0 200 OK 162k
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:54666: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 504k
+127.0.0.1:54694: GET https://i.scdn.co/image/ab67616d0000b2731b8754034be4149… HTTP/2.0
+     << HTTP/2.0 200 OK 97.9k
+127.0.0.1:54666: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 504k
+127.0.0.1:54644: POST https://gew1-spclient.spotify.com/melody/v1/msg/batch HTTP/2.0
+     << HTTP/2.0 202 Accepted 14b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 117b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:54666: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 1.4m
+127.0.0.1:54666: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 504k
+127.0.0.1:54608: POST https://spclient.wg.spotify.com/gabo-receiver-service/p… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54608: POST https://spclient.wg.spotify.com/gabo-receiver-service/v… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+[18:48:08.431][127.0.0.1:51126] 142.250.129.113:443: HTTP/2 protocol error: Invalid input ConnectionInputs.RECV_PING in state ConnectionState.CLOSED
+[18:48:08.432][127.0.0.1:51126] server disconnect update.googleapis.com:443 (142.250.129.113:443)
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 200 OK 262b
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:54608: POST https://spclient.wg.spotify.com/gabo-receiver-service/v… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 200 OK 262b
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=version HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=version HTTP/2.0
+     << HTTP/2.0 200 OK 122b
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+[18:50:01.703][127.0.0.1:54630] server disconnect i.scdn.co:443 (2.21.1.137:443)
+[18:50:02.923][127.0.0.1:54658] server disconnect i.scdn.co:443 (2.21.1.243:443)
+[18:50:03.446][127.0.0.1:54694] server disconnect i.scdn.co:443 (2.21.1.248:443)
+127.0.0.1:51448 -> tcp -> ap-gew1.spotify.com:4070
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 200 OK 262b
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:54598: GET https://aet.spotify.com/v2/t?p=AAB_PE9OH9crBuTK3jz9lE3H… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:54598: GET https://aet.spotify.com/v2/t?p=AABWSeOhngzq30kEM-hBDvWS… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=version HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=version HTTP/2.0
+     << HTTP/2.0 200 OK 122b
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 200 OK 262b
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+[18:51:52.182][127.0.0.1:48760] 142.250.129.95:443: HTTP/2 protocol error: Invalid input ConnectionInputs.RECV_PING in state ConnectionState.CLOSED
+[18:51:52.183][127.0.0.1:48760] server disconnect safebrowsing.googleapis.com:443 (142.250.129.95:443)
+127.0.0.1:51448 -> tcp -> ap-gew1.spotify.com:4070
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 200 OK 262b
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 117b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 117b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:54626: GET https://spclient.wg.spotify.com/audio-attributes/v1/aud… HTTP/2.0
+     << HTTP/2.0 200 OK 124k
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 4.4k
+127.0.0.1:54644: POST https://gew1-spclient.spotify.com/melody/v1/msg/batch HTTP/2.0
+     << HTTP/2.0 202 Accepted 14b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 130b
+[18:52:17.116][127.0.0.1:54630] server connect i.scdn.co:443 (2.21.1.209:443)
+127.0.0.1:54630: GET https://i.scdn.co/image/ab67616d0000b273ab015b86525ecb2… HTTP/2.0
+     << HTTP/2.0 200 OK 169k
+[18:52:17.195][127.0.0.1:54658] server connect i.scdn.co:443 (2.21.1.129:443)
+127.0.0.1:54658: GET https://i.scdn.co/image/ab67616d0000b273ab015b86525ecb2… HTTP/2.0
+     << HTTP/2.0 200 OK 169k
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 117b
+127.0.0.1:54666: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 323b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 117b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54666: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 886k
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 127b
+127.0.0.1:51138: POST https://api.spicylyrics.org/query HTTP/2.0
+     << HTTP/2.0 200 OK 1.6k
+127.0.0.1:54666: GET https://video-cf.spotifycdn.com/segments/v1/origins/663…
+              << 200 OK 906k
+127.0.0.1:54628: POST https://api-partner.spotify.com/pathfinder/v2/query HTTP/2.0
+     << HTTP/2.0 200 OK 125b
+127.0.0.1:54644: POST https://gew1-spclient.spotify.com/melody/v1/msg/batch HTTP/2.0
+     << HTTP/2.0 202 Accepted 14b
+127.0.0.1:51138: POST https://api.spicylyrics.org/query HTTP/2.0
+     << HTTP/2.0 200 OK 253b
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:54608: POST https://spclient.wg.spotify.com/gabo-receiver-service/p… HTTP/2.0
+     << HTTP/2.0 200 OK 0b
+127.0.0.1:51448 <- tcp <- ap-gew1.spotify.com:4070
+127.0.0.1:54644: GET https://gew1-spclient.spotify.com/quicksilver/v2/trigge… HTTP/2.0
+     << HTTP/2.0 200 OK 184b
+127.0.0.1:51524 -> WebSocket text message -> gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51524 <- WebSocket text message <- gew1-dealer.g2.spotify.com:443/?access_token=BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=experiments… HTTP/2.0
+     << HTTP/2.0 200 OK 262b
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=config HTTP/2.0
+     << HTTP/2.0 200 OK 861b
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 693b
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 693b
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 602b
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 602b
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 602b
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 602b
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 602b
+127.0.0.1:54610: POST https://gew1-spclient.spotify.com/extended-metadata/v0/… HTTP/2.0
+     << HTTP/2.0 200 OK 602b
+127.0.0.1:51138: OPTIONS https://api.spicylyrics.org/bp/svc?selector=version HTTP/2.0
+     << HTTP/2.0 204 No Content 0b
+127.0.0.1:51138: GET https://api.spicylyrics.org/bp/svc?selector=version HTTP/2.0
+     << HTTP/2.0 200 OK 122b
+Error in WebSocket connection to gew1-dealer.g2.spotify.com:443: WebSocket Error: ABNORMAL_CLOSURE

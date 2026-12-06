@@ -1,0 +1,1156 @@
+====================================================================================================
+POST https://gew1-spclient.spotify.com/extended-metadata/v0/extended-metadata  [HTTP/2.0] ts=1795718589.055
+-- request headers
+content-length: 7769
+accept: application/protobuf
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-encoding: gzip
+content-type: application/protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-feature-id: track_metadata_loader
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://gew1-spclient.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[binary 7769 bytes] 1f8b0800000000000003757c39b2eb4a905d841c29daeae890254372b4000c85a9438630120001121331d0234012134182c440005a8296a305c8d002e46a15b2658a285ce2be8eaef7ef7f2fbe53b70a5999e7649eccfafff09ffee1df6c847f
+-- response 200
+content-type: application/protobuf
+cache-control: private, max-age=0
+access-control-allow-origin: https://gew1-spclient.spotify.com
+vary: origin
+content-encoding: zstd
+content-length: 27805
+server-timing: edge;dur=14
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:43:08 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+[protobuf decode_raw]
+2 {
+  1 {
+    1: 200
+    2: 86371
+    3: 2592000
+  }
+  2: 10
+  3 {
+    1 {
+      1: 304
+      2: "3046424537443345"
+      4: 81384
+      5: 2592000
+    }
+    2: "spotify:track:0486NoRItdcZ1k42ErhWHG"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "4230344138423145"
+      4: 74957
+      5: 2592000
+    }
+    2: "spotify:track:04cZibf4B5Uj7MP2OuAjL3"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "3944343046353341"
+      4: 83933
+      5: 2592000
+    }
+    2: "spotify:track:07dWf1Lnt3lLjSMmpfpqCF"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "4644423045384139"
+      4: 76384
+      5: 2592000
+    }
+    2: "spotify:track:07nd9H2REZKIhVgp3n36YL"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "3133424242443037"
+      4: 73207
+      5: 2592000
+    }
+    2: "spotify:track:0ABzIY91gN0rNzZsoCQPhm"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "3446303735413931"
+      4: 83216
+      5: 2592000
+    }
+    2: "spotify:track:0C1J9WEWIskxtqN9nTpl44"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "4237454331303941"
+      4: 78591
+      5: 2592000
+    }
+    2: "spotify:track:0CF9ZyQR7X9DpgwJSBOwja"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "4245363835324339"
+      4: 79510
+      5: 2592000
+    }
+    2: "spotify:track:0D7ptTqe5bFfHPn2PWJWoC"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "3042343332433631"
+      4: 75979
+      5: 2592000
+    }
+    2: "spotify:track:0FK8BAIYOcmxiMGlhOPclz"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "4446364635463236"
+      4: 80613
+      5: 2592000
+    }
+    2: "spotify:track:0IspqeDVLIw46spUMhOKRL"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "3836423033333338"
+      4: 80995
+      5: 2592000
+    }
+    2: "spotify:track:0JTXulpbImtGNUitblwbmC"
+  }
+  3 {
+    1 {
+      1: 200
+      2: "4434304339444635"
+      4: 76358
+      5: 2592000
+    }
+    2: "spotify:track:0N0XI4g2MLQudookL1UBUr"
+    3 {
+      1: "type.googleapis.com/spotify.metadata.Track"
+      2 {
+        1: "\031\371\312\214\317\014C\201\274\263\250\222Bj<\257"
+        2: "66 Days"
+        3 {
+          1: "\214\206\351\231|/L\225\245\270\340\221\262\305\234\t"
+          2: "Bad Together"
+          3 {
+            1: "\211\322\215\222.\306@\333\207~\365)\247\247q\302"
+            2: "Rozzi"
+          }
+          4: 1
+          5: "Small Giant Records"
+          6 {
+            1: 4036
+            2: 22
+            3: 32
+          }
+          17 {
+            1 {
+              1: "\253gam\000\000\036\002\242#\257\013\367\363\230\257\355\035e\224"
+              2: 0
+              3: 600
+              4: 600
+            }
+            1 {
+              1: "\253gam\000\000HQ\242#\257\013\367\363\230\257\355\035e\224"
+              2: 1
+              3: 128
+              4: 128
+            }
+            1 {
+              1: "\253gam\000\000\262s\242#\257\013\367\363\230\257\355\035e\224"
+              2: 2
+              3: 1280
+              4: 1280
+            }
+          }
+          25 {
+            1: "\221_\230hW\371Lm\216\336t\031\036\277a\261"
+          }
+        }
+        4 {
+          1: "\211\322\215\222.\306@\333\207~\365)\247\247q\302"
+          2: "Rozzi"
+        }
+        5: 18
+        6: 2
+        7: 402882
+        8: 78
+        10 {
+          1: "isrc"
+          2: "QM24S1840874"
+        }
+        12 {
+          1: "y\311\300\315\351X\260\232\026\014\331\222\006\345\277\3268+I\356"
+          2: 2
+        }
+        12 {
+          1: "Z\245Go\177aJj\242\342\016\"\212\332s\217[\314H\212"
+          2: 1
+        }
+        12 {
+          1: "\262n\316(6m\347<\347+P\373~G\025=\255\225\030\\"
+          2: 0
+        }
+        12 {
+          1: "\013\367\335\313\304\314\377\210(\001<<\317\266\336Kj%Y\244"
+          2: 8
+        }
+        15 {
+          1: "$31\007\374&\357\364\205\341\370\314\037\307\254\374\343\260q\261"
+          2: 6
+        }
+        17: 1542276000
+        18: 1
+        21 {
+          1: "\221_\230hW\371Lm\216\336t\031\036\277a\261"
+        }
+        22: "en"
+        24 {
+          1: "N(w\377\244\260C\003\236\235\005\224\000Nu\273"
+          2: 1
+        }
+        27: "66 Days"
+        32 {
+          1: "\211\322\215\222.\306@\333\207~\365)\247\247q\302"
+          2: "Rozzi"
+          3: 1
+        }
+        36: "spotify:track:0N0XI4g2MLQudookL1UBUr"
+        39 {
+          1 {
+            3: 3
+            10 {
+              1: "915f9868-57f9-4c6d-8ede-74191ebf61b1"
+              2: 3
+            }
+          }
+        }
+        41 {
+          1 {
+            1: "N(w\377\244\260C\003\236\235\005\224\000Nu\273"
+            2: 1
+          }
+        }
+        43: 0
+        44 {
+          2 {
+            1: 1540785640
+            2: 944000000
+          }
+        }
+      }
+    }
+  }
+  3 {
+    1 {
+      1: 304
+      2: "4535394233384242"
+      4: 78253
+      5: 2592000
+    }
+    2: "spotify:track:0PlzctO0nv2sSIFmqDSE6h"
+  }
+  3 {
+    1 {
+      1: 200
+      2: "3930334442383241"
+      4: 73102
+      5: 2592000
+    }
+    2: "spotify:track:0WnKK37K0P4e7FJSjTZn4M"
+    3 {
+      1: "type.googleapis.com/spotify.metadata.Track"
+      2 {
+        1: "\036\360\252.#lGv\210D\300[~\033\036\254"
+        2: "Nothing Magic"
+        3 {
+          1: "Gq\220=.3J\332\227W\3261\007\366rm"
+          2: "Nothing Magic"
+          3 {
+            1: "\2214\\\363\246\032I>\203.\317Ji\255f\210"
+            2: "Haley Joelle"
+          }
+          4: 2
+          5: "Haley Joelle"
+          6 {
+            1: 4050
+            2: 10
+            3: 32
+          }
+          17 {
+            1 {
+              1: "\253gam\000\000\036\002X\237\262\334\025a\223\210\035\013\177R"
+              2: 0
+              3: 600
+              4: 600
+            }
+            1 {
+              1: "\253gam\000\000HQX\237\262\334\025a\223\210\035\013\177R"
+              2: 1
+              3: 128
+              4: 128
+            }
+            1 {
+              1: "\253gam\000\000\262sX\237\262\334\025a\223\210\035\013\177R"
+              2: 2
+              3: 1280
+              4: 1280
+            }
+          }
+          25 {
+            1: "\030\373\316\364\373bO\305\215J\177\335#\013\325#"
+          }
+   
+====================================================================================================
+POST https://gew1-spclient.spotify.com/extended-metadata/v0/extended-metadata  [HTTP/2.0] ts=1795718589.057
+-- request headers
+content-length: 7486
+accept: application/protobuf
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-encoding: gzip
+content-type: application/protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-feature-id: track_metadata_loader
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://gew1-spclient.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[binary 7486 bytes] 1f8b0800000000000003757bb9aef34ab31de0c4c6efe4e28701034e9cf801380f174e388f9a384924e08022c55924258aa2a8d8b95fe402f7119c187e06c39963477e03934d897b5f9cfeb071ce3ec1a9ddcdeeaa55ab5655ffed3ffeed5f29
+-- response 200
+content-type: application/protobuf
+cache-control: private, max-age=0
+access-control-allow-origin: https://gew1-spclient.spotify.com
+vary: origin
+content-encoding: zstd
+content-length: 24435
+server-timing: edge;dur=30
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:43:08 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+[protobuf decode_raw]
+2 {
+  1 {
+    1: 200
+    2: 86345
+    3: 2592000
+  }
+  2: 10
+  3 {
+    1 {
+      1: 304
+      2: "3030363139323239"
+      4: 80408
+      5: 2592000
+    }
+    2: "spotify:track:00ZKOSaoZTT6yjfLwwY0Y8"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "3330314133433845"
+      4: 84474
+      5: 2592000
+    }
+    2: "spotify:track:02ZhaPjgCzidCbPHBuzHzN"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "3743354442443146"
+      4: 76726
+      5: 2592000
+    }
+    2: "spotify:track:04AUmglbOe2mpKbZTzQ3uk"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "4330383646383037"
+      4: 77663
+      5: 2592000
+    }
+    2: "spotify:track:04F42oEuKrRComYJfJuyVR"
+  }
+  3 {
+    1 {
+      1: 200
+      2: "4439463239314135"
+      4: 85720
+      5: 2592000
+    }
+    2: "spotify:track:07AUok6XJ4PDVwQqHZMXSk"
+    3 {
+      1: "type.googleapis.com/spotify.metadata.Track"
+      2 {
+        1: "\004\006o\0147<G:\220\367\247)\372\363\"\204"
+        2: "Day Dreaming"
+        3 {
+          1: "\37471(\200\307BZ\241\324N\036\310.\335\211"
+          2: "Day Dreaming"
+          3 {
+            1: "\310\352\254\025\333\331Oh\220V\331\230X\034\017\254"
+            2: "Sopha"
+          }
+          4: 2
+          5: "lil shorty"
+          6 {
+            1: 4040
+            2: 16
+            3: 26
+          }
+          17 {
+            1 {
+              1: "\253gam\000\000\036\002\366\322\327t\037\231\021\234\2625\023o"
+              2: 0
+              3: 600
+              4: 600
+            }
+            1 {
+              1: "\253gam\000\000HQ\366\322\327t\037\231\021\234\2625\023o"
+              2: 1
+              3: 128
+              4: 128
+            }
+            1 {
+              1: "\253gam\000\000\262s\366\322\327t\037\231\021\234\2625\023o"
+              2: 2
+              3: 1280
+              4: 1280
+            }
+          }
+          25 {
+            1: "\030\373\316\364\373bO\305\215J\177\335#\013\325#"
+          }
+        }
+        4 {
+          1: "\310\352\254\025\333\331Oh\220V\331\230X\034\017\254"
+          2: "Sopha"
+        }
+        5: 2
+        6: 2
+        7: 412136
+        8: 0
+        10 {
+          1: "isrc"
+          2: "QZK6P2012998"
+        }
+        11 {
+          2: ""
+        }
+        17: 1597298400
+        18: 1
+        21 {
+          1: "\030\373\316\364\373bO\305\215J\177\335#\013\325#"
+        }
+        22: "en"
+        24 {
+          1: "\302\'M\377g\317O\003\272^\032)\350\205x\263"
+          2: 1
+        }
+        27: "Day Dreaming"
+        32 {
+          1: "\310\352\254\025\333\331Oh\220V\331\230X\034\017\254"
+          2: "Sopha"
+          3: 1
+        }
+        36: "spotify:track:07AUok6XJ4PDVwQqHZMXSk"
+        39 {
+          1 {
+            3: 3
+            10 {
+              1: "18fbcef4-fb62-4fc5-8d4a-7fdd230bd523"
+              2: 3
+            }
+          }
+        }
+        41 {
+          1 {
+            1: "\302\'M\377g\317O\003\272^\032)\350\205x\263"
+            2: 1
+          }
+        }
+        43: 0
+        44 {
+          2 {
+            1: 1596351708
+            2: 693000000
+          }
+        }
+      }
+    }
+  }
+  3 {
+    1 {
+      1: 304
+      2: "3239434442453031"
+      4: 75058
+      5: 2592000
+    }
+    2: "spotify:track:07LnlO6efG3J0M6jyjo2cl"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "3534353938363242"
+      4: 78325
+      5: 2592000
+    }
+    2: "spotify:track:09mOX5o0uOgl5KbDTM7w5k"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "4241354234313244"
+      4: 83319
+      5: 2592000
+    }
+    2: "spotify:track:09mn6y5UgAbCmaHK29jAY8"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "3034344141394439"
+      4: 80177
+      5: 2592000
+    }
+    2: "spotify:track:09u787BYeYIGd2mFIJ505t"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "4333413332344142"
+      4: 75445
+      5: 2592000
+    }
+    2: "spotify:track:0AXB2KmgSGjB886FJglrgJ"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "3944463635443138"
+      4: 73997
+      5: 2592000
+    }
+    2: "spotify:track:0CZ8lquoTX2Dkg7Ak2inwA"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "3931343946323241"
+      4: 72481
+      5: 2592000
+    }
+    2: "spotify:track:0D3ajMZc16iOnJIoCRfrE3"
+  }
+  3 {
+    1 {
+      1: 200
+      2: "4441463737383942"
+      4: 85132
+      5: 2592000
+    }
+    2: "spotify:track:0Dn5VLtkHjX8en1RKIuQY3"
+    3 {
+      1: "type.googleapis.com/spotify.metadata.Track"
+      2 {
+        1: "\024\335\215\024~^C\377\242\243\210\277\215m\t+"
+        2: "HOT"
+        3 {
+          1: "u\t\377\276\353\227G\213\264\342\332\252\236\270\204\371"
+          2: "HOT"
+          3 {
+            1: "\262\t_\301+\001M\260\254\201\335y\342^\315\252"
+            2: "kenzie"
+          }
+          4: 2
+          5: "Arista Records"
+          6 {
+            1: 4038
+            2: 14
+            3: 34
+          }
+          17 {
+            1 {
+              1: "\253gam\000\000\036\002>\315\023\255\252CL\344\367\"\213\321"
+              2: 0
+              3: 600
+              4: 600
+            }
+            1 {
+              1: "\253gam\000\000HQ>\315\023\255\252CL\344\367\"\213\321"
+              2: 1
+              3: 128
+              4: 128
+            }
+            1 {
+              1: "\253gam\000\000\262s>\315\023\255\252CL\344\367\"\213\321"
+              2: 2
+              3: 1280
+              4: 1280
+            }
+          }
+          25 {
+            1: "\252\224hS\235\031@\014\244\303/\334\025\231&\251"
+          }
+        }
+        4 {
+          1: "\262\t_\301+\001M\260\254\201\335y\342^\315\252"
+          2: "kenzie"
+        }
+        5: 2
+        6: 2
+        7: 358904
+        8: 56
+        10 {
+          1: "isrc"
+          2: "USQX91901608"
+        }
+        12 {
+          1: "]\001\373\360W\036\0212\3473\r\277\"\223\302\240\250\205:\006"
+          2: 2
+        }
+        12 {
+          1: "\205v\365Gbj\264\247\226\236\002@\307\334\302\201\24192."
+          2: 1
+        }
+        12 {
+          1: "7|\244s\273\030\021\216\341\006\264\224{\351T\303NjL1"
+          2: 0
+        }
+        12 {
+          1: "\023\r\017\226c~\224\250\314+\001P\003K?\016\177\250W\024"
+       
+====================================================================================================
+POST https://gew1-spclient.spotify.com/extended-metadata/v0/extended-metadata  [HTTP/2.0] ts=1795718589.135
+-- request headers
+content-length: 77
+accept: application/protobuf
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-type: application/protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-feature-id: track_metadata_loader
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://gew1-spclient.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[protobuf decode_raw]
+1 {
+  1: "GB"
+  2 {
+    14: 114
+    12: 0x6d75696d
+  }
+  3: ";\001\030]\330n\337\301\010g8y\233\3148?"
+}
+2 {
+  1: "spotify:track:7pMZ5uiSbU8SmdyN9f1bwU"
+  2 {
+    1: 10
+  }
+}
+
+-- response 200
+content-type: application/protobuf
+cache-control: private, max-age=0
+access-control-allow-origin: https://gew1-spclient.spotify.com
+vary: origin
+content-encoding: zstd
+content-length: 675
+server-timing: edge;dur=4
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:43:08 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+[protobuf decode_raw]
+2 {
+  1 {
+    1: 200
+    2: 84176
+    3: 2592000
+  }
+  2: 10
+  3 {
+    1 {
+      1: 200
+      2: "4330313736443141"
+      4: 84176
+      5: 2592000
+    }
+    2: "spotify:track:7pMZ5uiSbU8SmdyN9f1bwU"
+    3 {
+      1: "type.googleapis.com/spotify.metadata.Track"
+      2 {
+        1: "\363\252Yj\307dFw\257\352e\324U\370P,"
+        2: "White Winter Hymnal"
+        3 {
+          1: "yOnOV\006N\326\255e\240\030R\2634Z"
+          2: "Fleet Foxes"
+          3 {
+            1: "\231\035\270\327\033\\E\363\256\314|B\372\3277\373"
+            2: "Fleet Foxes"
+          }
+          4: 1
+          5: "Best New Records"
+          6 {
+            1: 4016
+            2: 12
+            3: 6
+          }
+          17 {
+            1 {
+              1: "\253gam\000\000\036\002\221N\361\256]|\216\333\314\354\253\021"
+              2: 0
+              3: 600
+              4: 600
+            }
+            1 {
+              1: "\253gam\000\000HQ\221N\361\256]|\216\333\314\354\253\021"
+              2: 1
+              3: 128
+              4: 128
+            }
+            1 {
+              1: "\253gam\000\000\262s\221N\361\256]|\216\333\314\354\253\021"
+              2: 2
+              3: 1280
+              4: 1280
+            }
+          }
+          25 {
+            1: "u\221\351<l\271O\305\271\217\000\230c;\022\246"
+          }
+        }
+        4 {
+          1: "\231\035\270\327\033\\E\363\256\314|B\372\3277\373"
+          2: "Fleet Foxes"
+        }
+        5: 4
+        6: 2
+        7: 294052
+        8: 10
+        10 {
+          1: "isrc"
+          2: "GBBRP0816702"
+        }
+        12 {
+          1: "\210\374\220Q\210\311\312\"\312A\227\363Z\000\255c\374@Y\023"
+          2: 2
+        }
+        12 {
+          1: "cA\240\223l\246\037lW\202\224\3021\022\233\3240Hlh"
+          2: 1
+        }
+        12 {
+          1: "\350\232\223A\275\357\030p\302}l6!\212Q#&o\326\332"
+          2: 0
+        }
+        12 {
+          1: "\320\rD/\372t\311\007M\350C\206\261\252\320C\221\241\004\206"
+          2: 8
+        }
+        15 {
+          1: "\373\335ii\237ZH\030\310/\350AWQ>Y\3745_\330"
+          2: 6
+        }
+        17: 1793736471
+        21 {
+          1: "u\221\351<l\271O\305\271\217\000\230c;\022\246"
+        }
+        22: "en"
+        24 {
+          1: "h\007M%\014\311L\036\252=FE\312\273\253`"
+          2: 1
+        }
+        27: "White Winter Hymnal"
+        32 {
+          1: "\231\035\270\327\033\\E\363\256\314|B\372\3277\373"
+          2: "Fleet Foxes"
+          3: 1
+        }
+        36: "spotify:track:4XTuSMs47SIg35KxhNIUGe"
+        39 {
+          1 {
+            3: 3
+            10 {
+              1: "7591e93c-6cb9-4fc5-b98f-0098633b12a6"
+              2: 3
+            }
+          }
+        }
+        41 {
+          1 {
+            1: "h\007M%\014\311L\036\252=FE\312\273\253`"
+            2: 1
+          }
+        }
+        43: 0
+        44 {
+          2 {
+            1: 1793735129
+            2: 610000000
+          }
+        }
+      }
+    }
+  }
+}
+
+====================================================================================================
+POST https://gew1-spclient.spotify.com/extended-metadata/v0/extended-metadata  [HTTP/2.0] ts=1795718590.683
+-- request headers
+content-length: 2013
+accept: application/protobuf
+accept-language: en
+app-platform: Linux
+authorization: Bearer BQA2tNSHKEJwSSpeBE8cw7u9Gs16ex5BjqpOv7S0FkAREz_DnGsVJS8zLWiCHdzhsiIvc2xizTKN8KkQnee0kFnCIn1uC4OPhaSgiRCgDkRH1llGXD97zz7JtpTsunZK8gCjXS90zgKyK9cXmr9VDvR8bZCSp3X2D3wF6nsjxVMbGzoWx_wm7DzWb3QFIo5LupKpDWwuXEENpCJQbhNwkQ7wzBu_o43XMjiqO5A64wONyHTNDslT1eCBmIu9s9xvFmBATguDalV9nr2UVopsTP4oKtbuNYGnQapwgMbVXE0Akpn9UbdwBQU6N7USwlh5PppYOPB70vhyAiZx4xQQ0StnYAxd9h0YL6KQcXyxXm0pGZMllvdRxs6qbjfri6k-SIBI7eL9REhnCt7NQmxDcFfHu8mmSzUttsNeKacI_Qwvn4lj0NAifpBmUQuDtSXG4fuu2JBm8NkvdwJvS2ETLvAHVCG1HfWd8Va--de_7U5eFi6_I3XK-pwi2bK3TTSW6EctDEIi
+content-encoding: gzip
+content-type: application/protobuf
+spotify-app-version: 129500453
+user-agent: Spotify/129500453 Linux/Unknown
+client-feature-id: track_metadata_loader
+client-token: AAFSwgpK8YB8VOwbA92OLltOA/6qdcLWANsM7tSv8CvwSMiVznxEe1BDvCX5+0wKn/pO3MiJlub+GIhjKQmIc1cOycSOPKlL11JLaRlhzTOBM4AtLzGmETyJOQnOUqfrXPtXQ+l3nnorL4F9/WkkpWIqfiVmwsJeJQu3p9gNQGzE7bPOq3YtEx7tzRA0IlC+kyh7SUWKC/QYbT2ydWIy2si9Nmq3gAettLnoU/CfhcWHLhXUneNRSqQBnBvPz9cN+pbgulu99I0TAB1cNKmWN8T/5wg4GMn3lKb5XF9z90+r+d5npCKmqWYEJhCrM3rjUgsBodklUxs4NW0ZPXQeRPuk
+origin: https://gew1-spclient.spotify.com
+sec-fetch-site: same-origin
+sec-fetch-mode: no-cors
+sec-fetch-dest: empty
+accept-encoding: gzip, deflate, br, zstd
+priority: u=4, i
+-- request body
+[binary 2013 bytes] 1f8b08000000000000037557c9aeabca159532497495c1cb55469964920f00aae89e32a1b30d06db181b1b666e308d319d01637e267f9169be20f980281f1045ca3cca2855d8e65ee956ced191ce64d56ed6da6b6fbefcfecb2fa6f2d75f1655
+-- response 200
+content-type: application/protobuf
+cache-control: private, max-age=0
+access-control-allow-origin: https://gew1-spclient.spotify.com
+vary: origin
+content-encoding: zstd
+content-length: 15750
+server-timing: edge;dur=9
+strict-transport-security: max-age=31536000
+x-content-type-options: nosniff
+alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+alt-svc: h3=":443"; ma=2592000
+access-control-allow-credentials: true
+date: Thu, 26 Nov 2026 18:43:10 GMT
+server: envoy
+via: HTTP/2 edgeproxy, 1.1 google
+-- response body
+[protobuf decode_raw]
+2 {
+  1 {
+    1: 200
+    2: 86335
+    3: 2592000
+  }
+  2: 10
+  3 {
+    1 {
+      1: 304
+      2: "3837463233393136"
+      4: 73076
+      5: 2592000
+    }
+    2: "spotify:track:08DdQe8ybw5ya8ZMeYXkIu"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "4137354536374333"
+      4: 82923
+      5: 2592000
+    }
+    2: "spotify:track:0GBIruvIhleCfVPB1RhIg4"
+  }
+  3 {
+    1 {
+      1: 304
+      2: "3837354442443241"
+      4: 86235
+      5: 2592000
+    }
+    2: "spotify:track:0Q7ftlfflhME92u9oOH7bj"
+  }
+  3 {
+    1 {
+      1: 200
+      2: "4237323637363433"
+      4: 81534
+      5: 2592000
+    }
+    2: "spotify:track:0bQ2vLgoYgLnBrt2jnnxL9"
+    3 {
+      1: "type.googleapis.com/spotify.metadata.Track"
+      2 {
+        1: "\006F6\n)fD_\204o\230B\365\273\231G"
+        2: "Clean Slate"
+        3 {
+          1: "\316\345j75\210M\223\231\017\001\254C\357\264\253"
+          2: "Clean Slate"
+          3 {
+            1: "( \260\036\204\306G`\245\3771\007-1R\034"
+            2: "Dustin Lynch"
+          }
+          4: 1
+          5: "Broken Bow Records"
+          6 {
+            1: 4052
+            2: 20
+            3: 60
+          }
+          17 {
+            1 {
+              1: "\253gam\000\000\036\002\002ED\033\367U\306\3346\273\200\t"
+              2: 0
+              3: 600
+              4: 600
+            }
+            1 {
+              1: "\253gam\000\000HQ\002ED\033\367U\306\3346\273\200\t"
+              2: 1
+              3: 128
+              4: 128
+            }
+            1 {
+              1: "\253gam\000\000\262s\002ED\033\367U\306\3346\273\200\t"
+              2: 2
+              3: 1280
+              4: 1280
+            }
+          }
+          25 {
+            1: "|\275\213\307\032UB=\235\367w\274:iK\276"
+          }
+        }
+        4 {
+          1: "( \260\036\204\306G`\245\3771\007-1R\034"
+          2: "Dustin Lynch"
+        }
+        5: 6
+        6: 2
+        7: 362906
+        8: 120
+        10 {
+          1: "isrc"
+          2: "QMRSZ2602688"
+        }
+        12 {
+          1: "\220\327\017\377\221c\2552\364\003f%\373\205\303v\225k\210\255"
+          2: 2
+        }
+        12 {
+          1: "\303\275\306\036\010\317P\t\221N\324\334\346F9\215\343\245\354\335"
+          2: 1
+        }
+        12 {
+          1: "#]nJ/g\231\345\322\224\274RR\253\372\313\360v\203r"
+          2: 0
+        }
+        12 {
+          1: "i\240\322\206\351 ,&\375D\242\377H\255c\214\200v\211\336"
+          2: 8
+        }
+        15 {
+          1: "T\364Z\221\210\276ft \364\246\243\236\033\255\241N:\3360"
+          2: 6
+        }
+        17: 1793271600
+        18: 1
+        21 {
+          1: "|\275\213\307\032UB=\235\367w\274:iK\276"
+        }
+        22: "en"
+        24 {
+          1: "\366\201\351\343\2279Nq\2221\236\345\001\206\352\014"
+          2: 1
+        }
+        27: "Clean Slate"
+        32 {
+          1: "( \260\036\204\306G`\245\3771\007-1R\034"
+          2: "Dustin Lynch"
+          3: 1
+        }
+        36: "spotify:track:0bQ2vLgoYgLnBrt2jnnxL9"
+        39 {
+          1 {
+            3: 3
+            10 {
+              1: "7cbd8bc7-1a55-423d-9df7-77bc3a694bbe"
+              2: 3
+            }
+          }
+        }
+        41 {
+          1 {
+            1: "\366\201\351\343\2279Nq\2221\236\345\001\206\352\014"
+            2: 1
+          }
+        }
+        43: 0
+        44 {
+          2 {
+            1: 1786730667
+            2: 207000000
+          }
+        }
+      }
+    }
+  }
+  3 {
+    1 {
+      1: 200
+      2: "4332324635374433"
+      4: 84696
+      5: 2592000
+    }
+    2: "spotify:track:0cCyMQoRm3ofgJVb26APSn"
+    3 {
+      1: "type.googleapis.com/spotify.metadata.Track"
+      2 {
+        1: "\006\260a\372x-F\215\2613pS/$\3557"
+        2: "We\'ll Never Be This Young Again"
+        3 {
+          1: "\333.\343/\275)H\361\242\005d\035#^\267\257"
+          2: "We\'ll Never Be This Young Again"
+          3 {
+            1: "\365\275\337\377U\362N\365\211\206|\302\340\224\r\227"
+            2: "Laila!"
+          }
+          4: 2
+          5: "Three Times Louder/Warner Records"
+          6 {
+            1: 4052
+            2: 20
+            3: 18
+          }
+          17 {
+            1 {
+              1: "\253gam\000\000\036\002\206P\004\262\034\214\252\3650t+\202"
+              2: 0
+              3: 600
+              4: 600
+            }
+            1 {
+              1: "\253gam\000\000HQ\206P\004\262\034\214\252\3650t+\202"
+              2: 1
+              3: 128
+              4: 128
+            }
+            1 {
+              1: "\253gam\000\000\262s\206P\004\262\034\214\252\3650t+\202"
+              2: 2
+              3: 1280
+              4: 1280
+            }
+          }
+          25 {
+            1: "\2037\246\256\254\247D\247\263 P\360\306n\023\217"
+          }
+          37 {
+            1 {
+              1: 4052
+              2: 20
+              3: 18
+              4: 8
+            }
+            2 {
+              1: 4052
+              2: 20
+              3: 18
+              4: 8
+            }
+          }
+        }
+        4 {
+          1: "\365\275\337\377U\362N\365\211\206|\302\340\224\r\227"
+          2: "Laila!"
+        }
+        5: 2
+        6: 2
+        7: 283244
+        8: 100
+        10 {
+          1: "isrc"
+          2: "USWB12603483"
+        }
+        12 {
+          1: "B\212\313\357\201\355P\034\267\370\200\223\215\321\311\2470:\350\225"
+          2: 2
+        }
+        12 {
+          1: "_O{z\377\225o\206\032\236\362O\r\262\341;e\t\227\265"
+          2: 1
+        }
+        12 {
+          1: "\303$\346\003\254!)\306L\t\276\341\017\362x\272\365\237\376\276"
+          2: 0
+        }
+        12 {
+          1: "\237\335\252\364\322\361\202KI\003sX\0162\262\253z\235E\340"
+          2: 8
+        }
+        15 {
+          1: "\251\300T\001\307V)\327\256sX\2425c\277\016\r\207\311\224"
+          2: 6
+        }
+        17: 1791518400
+        18: 1
+        21 {
+          1: "\2037\246\256\254\247D\247\263 P\360\306n\023\217"
+        }
+        22: "en"
+        24 {
+          1: "S?\351q]\377@\014\266t{a\241
+
+# total matches: 57
