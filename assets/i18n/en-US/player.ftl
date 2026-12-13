@@ -186,3 +186,11 @@ likers-more = Liked by { $first }, { $second } and { $others ->
     [one] one more you follow
    *[other] { $others } more you follow
 }
+
+stage-album = From the album
+stage-plays = { $count ->
+    [one] { $value } play
+   *[other] { $value } plays
+}
+stage-related = Fans also like
+sidebar-overview-sections = Now Playing sections

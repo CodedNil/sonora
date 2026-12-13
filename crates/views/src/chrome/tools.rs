@@ -5,20 +5,24 @@ use crate::chrome::Tool;
 use gpui::prelude::*;
 use gpui::{App, div};
 use ui::{
-    ActiveTheme as _, Button, Filter, FilterChange, Label, MenuItem, Mode, Picker, Popovers,
-    RangeScrubber, RangeState, Sort, SortAxis, Text,
+    ActiveTheme as _, Button, Filter, FilterChange, Label, Menu, MenuItem, Mode, Picker, Popovers,
+    RangeScrubber, RangeState, Sort, SortAxis, SubmenuState, Text,
 };
 
 const FILTERS: &str = "filters";
 const SORTS: &str = "sorts";
 const VIEWS: &str = "view-toggle";
 
+/// Interaction state retained by the filter popover between renders.
 #[derive(Default)]
-pub(crate) struct Sliders(RefCell<Vec<(&'static str, RangeState)>>);
+pub(crate) struct Sliders {
+    sliders: RefCell<Vec<(&'static str, RangeState)>>,
+    choices: RefCell<std::collections::HashMap<&'static str, SubmenuState>>,
+}
 
 impl Sliders {
     fn state(&self, key: &'static str) -> RangeState {
-        let mut cache = self.0.borrow_mut();
+        let mut cache = self.sliders.borrow_mut();
         if let Some((_, state)) = cache.iter().find(|(known, _)| *known == key) {
             return state.clone();
         }
@@ -128,6 +132,27 @@ pub(crate) fn filters(
             MenuItem::new(key, axis.label.clone())
                 .selected(on)
                 .on_click(move |_, _, cx| filter_fn(FilterChange::Flag(key, !on), cx))
+        }
+        Filter::Choice(axis) => {
+            let key = axis.key;
+            let submenu = Menu::new(format!("{key}-values"))
+                .w(cx.theme().metrics.control * 7.)
+                .max_h(cx.theme().metrics.row * 8.)
+                .items(axis.options.iter().map(|option| {
+                    let filter_fn = filter_fn.clone();
+                    let id = option.id.clone();
+                    let on = option.on;
+                    MenuItem::new(format!("{key}-{id}"), option.label.clone())
+                        .checked(on)
+                        .stays_open()
+                        .on_click(move |_, _, cx| {
+                            filter_fn(FilterChange::Choice(key, id.clone(), !on), cx)
+                        })
+                }));
+            let state = sliders.choices.borrow_mut().entry(key).or_default().clone();
+            MenuItem::new(key, i18n::lookup(key, None))
+                .selected(axis.options.iter().any(|option| option.on))
+                .submenu(submenu, state)
         }
     });
 

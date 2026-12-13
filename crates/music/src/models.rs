@@ -142,6 +142,14 @@ pub struct ArtistRef {
     pub channel: bool,
 }
 
+/// A looping visual or still a provider supplies for a song.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Canvas {
+    pub url: String,
+    /// Whether the visual is a video clip.
+    pub video: bool,
+}
+
 /// Someone credited on a track. A provider lists one credit per role, so a person who both
 /// wrote and produced a song appears twice, and the song page joins them.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -312,6 +320,47 @@ pub struct Track {
     pub meta: Meta,
 }
 
+/// Measured musical attributes on a 0–1 scale, separate from a provider's descriptive mood tags.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct AudioFeatures {
+    /// How suitable the recording is for dancing.
+    pub danceability: Option<f32>,
+    /// Perceived intensity and activity.
+    pub energy: Option<f32>,
+    /// Musical positivity, from somber to cheerful.
+    pub valence: Option<f32>,
+    /// Confidence that the recording is acoustic.
+    pub acousticness: Option<f32>,
+    /// Confidence that the recording contains no vocals.
+    pub instrumentalness: Option<f32>,
+}
+
+impl AudioFeatures {
+    /// Classifies measured audio features using provider-neutral mood names.
+    pub fn moods(&self) -> impl Iterator<Item = &'static str> {
+        let at_least =
+            |value: Option<f32>, threshold| value.is_some_and(|value| value >= threshold);
+        let energy = self.energy;
+        let low_valence = self.valence.is_some_and(|value| value <= 0.3);
+        [
+            ("energetic", at_least(energy, 0.7)),
+            ("danceable", at_least(self.danceability, 0.7)),
+            ("positive", at_least(self.valence, 0.6)),
+            ("negative", low_valence && at_least(energy, 0.5)),
+            (
+                "sad",
+                low_valence && energy.is_some_and(|value| value < 0.5),
+            ),
+            ("calming", energy.is_some_and(|value| value <= 0.35)),
+            ("instrumental", at_least(self.instrumentalness, 0.5)),
+            ("acoustic", at_least(self.acousticness, 0.6)),
+        ]
+        .into_iter()
+        .filter(|(_, matches)| *matches)
+        .map(|(mood, _)| mood)
+    }
+}
+
 /// What only some providers know about a track. YouTube Music and Tidal list tracks with none of
 /// it, so a [`Track`] keeps it in a [`Meta`] that boxes it only when some of it is known.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -320,6 +369,9 @@ pub struct TrackMeta {
     pub added_by: Option<Arc<Contributor>>,
     pub playcount: Option<u64>,
     pub isrc: Option<String>,
+    /// Measured audio attributes, when the provider supplies them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audio_features: Option<AudioFeatures>,
     pub tags: Vec<String>,
     pub moods: Vec<String>,
     pub bpm: Option<f32>,
@@ -339,6 +391,7 @@ static NO_META: TrackMeta = TrackMeta {
     added_by: None,
     playcount: None,
     isrc: None,
+    audio_features: None,
     tags: Vec::new(),
     moods: Vec::new(),
     bpm: None,
@@ -410,6 +463,11 @@ impl<'de> Deserialize<'de> for Meta {
 }
 
 impl Track {
+    /// The release year, when the provider knows a release date.
+    pub fn year(&self) -> Option<u32> {
+        self.release_date.map(ReleaseDate::year)
+    }
+
     /// The id the signed-in provider knows the song by, or `None` for a file or a station.
     pub fn provider_id(&self) -> Option<&str> {
         self.id.as_ref().and_then(TrackId::provider)
@@ -1540,6 +1598,7 @@ mod tests {
                 })),
                 playcount: Some(123_456_789),
                 isrc: Some("GBAAP0300011".to_owned()),
+                audio_features: None,
                 tags: vec!["Dance".to_owned()],
                 moods: vec!["Energetic".to_owned()],
                 bpm: Some(130.5),

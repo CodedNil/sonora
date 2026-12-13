@@ -234,13 +234,15 @@ impl FullscreenControlsAutohide {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum SideTab {
-    #[default]
     Queue,
     Lyrics,
     /// The people in the Sonora Session or Spotify Jam the listener is in.
     Members,
     /// The listeners' comments on the song playing, on a provider that keeps them.
     Comments,
+    /// The current song and its previews in the workspace sidebar.
+    #[default]
+    Overview,
 }
 
 /// The writing systems lyrics romanization applies to. Only CJK are enabled by default.
@@ -315,7 +317,7 @@ impl VisualizerScreens {
             None => self.cover,
             Some(SideTab::Lyrics) => self.lyrics,
             Some(SideTab::Queue) => self.queue,
-            Some(SideTab::Members | SideTab::Comments) => false,
+            Some(SideTab::Members | SideTab::Comments | SideTab::Overview) => false,
         }
     }
 
@@ -324,7 +326,7 @@ impl VisualizerScreens {
             None => self.cover = shown,
             Some(SideTab::Lyrics) => self.lyrics = shown,
             Some(SideTab::Queue) => self.queue = shown,
-            Some(SideTab::Members | SideTab::Comments) => {}
+            Some(SideTab::Members | SideTab::Comments | SideTab::Overview) => {}
         }
     }
 }
@@ -540,6 +542,9 @@ struct Appearance {
     /// and pages without a picture a darkened accent, with the hero standing lower to leave it room.
     /// Set only in settings.toml.
     backdrops: bool,
+    /// The order and visibility of sections in the right sidebar's overview.
+    stage_order: Vec<String>,
+    stage_hidden: Vec<String>,
 }
 
 /// The `[window]` table: the window frame and its controls.
@@ -988,6 +993,8 @@ impl Default for Appearance {
             blur: true,
             fullscreen_controls_autohide: FullscreenControlsAutohide::Automatic.id().to_owned(),
             backdrops: true,
+            stage_order: Vec::new(),
+            stage_hidden: Vec::new(),
         }
     }
 }
@@ -1163,10 +1170,11 @@ impl Values {
 
 /// One narrowed filter axis as stored per table: a flag that is on, or a range the user
 /// shrank. Whole ranges and flags that are off read as untouched and take no space.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum FilterValue {
     Flag(bool),
     Range(f32, f32),
+    Choice(Vec<String>),
 }
 
 /// Everything `state.sqlite` holds under the `runtime` key: values the app changes on its own
@@ -1223,7 +1231,7 @@ impl Default for StateValues {
             sidebar_rail: false,
             sidebar_right_width: DEFAULT_SIDEBAR_RIGHT_WIDTH,
             sidebar_right_open: false,
-            sidebar_right_tab: SideTab::Queue,
+            sidebar_right_tab: SideTab::Overview,
             fullscreen_tab: Some(SideTab::Lyrics),
             shuffle: false,
             repeat: Repeat::Off,
@@ -1917,10 +1925,10 @@ impl AppSettings {
         self.state.sidebar_right_open
     }
 
-    /// The queue stands in for the lyrics while they are turned off.
+    /// The overview stands in for the lyrics while they are turned off.
     pub fn sidebar_right_tab(&self) -> SideTab {
         match self.state.sidebar_right_tab {
-            SideTab::Lyrics if !self.lyrics_enabled() => SideTab::Queue,
+            SideTab::Lyrics if !self.lyrics_enabled() => SideTab::Overview,
             tab => tab,
         }
     }
@@ -2117,6 +2125,33 @@ impl AppSettings {
     /// Whether pages lay a banner, a washed cover or a darkened accent behind the hero.
     pub fn backdrops(&self) -> bool {
         self.values.appearance.backdrops
+    }
+
+    /// The saved order of the right-sidebar overview sections, by section id.
+    pub fn stage_order(&self) -> &[String] {
+        &self.values.appearance.stage_order
+    }
+
+    /// Whether the overview section with this id is visible.
+    pub fn stage_shown(&self, section: &str) -> bool {
+        !self
+            .values
+            .appearance
+            .stage_hidden
+            .iter()
+            .any(|id| id == section)
+    }
+
+    /// Saves the order and visibility of the right-sidebar overview sections.
+    pub fn set_stage(&mut self, sections: Vec<(String, bool)>, cx: &mut Context<Self>) {
+        let appearance = &mut self.values.appearance;
+        appearance.stage_hidden = sections
+            .iter()
+            .filter(|(_, shown)| !shown)
+            .map(|(id, _)| id.clone())
+            .collect();
+        appearance.stage_order = sections.into_iter().map(|(id, _)| id).collect();
+        self.schedule_save(cx);
     }
 
     /// Whether the app paints its frosted treatments. See `ui::blurring`.

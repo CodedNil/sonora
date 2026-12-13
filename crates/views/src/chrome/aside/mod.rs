@@ -48,6 +48,8 @@ struct PanelFrame {
     /// Whether the panel stands in the workspace with its title, rather than in the fullscreen
     /// player.
     titled: bool,
+    /// The overview supplies the header and its own outer scroll.
+    embedded: bool,
     /// How far above the panel's bottom its scrollbar ends, clear of the fullscreen corner.
     bar_clearance: Pixels,
     /// Whether the panel is drawn anywhere. A hidden one leaves what it shows alone, and draws
@@ -113,6 +115,14 @@ impl Aside {
         cx.notify();
     }
 
+    /// Draws the lyrics inside the overview's own heading and scrolling container.
+    pub(crate) fn embed_lyrics(&self, cx: &mut Context<Self>) {
+        self.sheet.update(cx, |sheet, cx| {
+            sheet.panel.embedded = true;
+            cx.notify();
+        });
+    }
+
     /// Ends the panel's scrollbars `clearance` above its bottom, so they stop short of a control
     /// floating over its foot. The rows and verses keep their place.
     pub(crate) fn set_bar_clearance(&mut self, clearance: Pixels, cx: &mut Context<Self>) {
@@ -130,7 +140,7 @@ impl Aside {
         match self.tab {
             SideTab::Lyrics => self.sheet.read(cx).scrollbar_active(cx),
             // the members and comments are never drawn here, but by `Members` and `Comments`
-            SideTab::Members | SideTab::Comments => false,
+            SideTab::Members | SideTab::Comments | SideTab::Overview => false,
             SideTab::Queue => self.queue.read(cx).scrollbar_active(cx),
         }
     }
@@ -156,7 +166,7 @@ impl Aside {
         match self.tab {
             SideTab::Queue => self.queue.read(cx).recall(window, cx),
             SideTab::Lyrics => self.sheet.update(cx, |sheet, cx| sheet.follow(cx)),
-            SideTab::Members | SideTab::Comments => None,
+            SideTab::Members | SideTab::Comments | SideTab::Overview => None,
         }
     }
 
@@ -187,6 +197,7 @@ impl PanelFrame {
     fn new(titled: bool, visible: bool) -> Self {
         Self {
             titled,
+            embedded: false,
             bar_clearance: Pixels::ZERO,
             visible,
             remeasure: Rc::default(),
@@ -234,7 +245,7 @@ impl PanelFrame {
     /// How far the panel's content runs under the player bar. Only workspace asides sit behind
     /// it, while fullscreen keeps its own clearance.
     fn bottom(&self, cx: &App) -> Pixels {
-        match self.titled {
+        match self.titled && !self.embedded {
             true => Chrome::bottom(cx),
             false => Pixels::ZERO,
         }
@@ -321,6 +332,7 @@ impl Render for Aside {
                 SideTab::Lyrics => t!("lyrics-title"),
                 SideTab::Members => t!("members-title"),
                 SideTab::Comments => t!("comments-title"),
+                SideTab::Overview => t!("queue-now-playing"),
             })
             .flex()
             .flex_col()
@@ -336,6 +348,7 @@ impl Render for Aside {
                 SideTab::Comments => this.when(self.titled, |this| {
                     this.child(PanelHeader::new("comments-title"))
                 }),
+                SideTab::Overview => this,
             })
     }
 }

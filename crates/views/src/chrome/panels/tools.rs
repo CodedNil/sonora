@@ -356,6 +356,7 @@ impl Tool for Side {
             SideTab::Queue => "queue-title",
             SideTab::Members => "members-title",
             SideTab::Comments => "comments-title",
+            SideTab::Overview => "queue-now-playing",
         }
     }
 
@@ -365,6 +366,7 @@ impl Tool for Side {
             SideTab::Queue => "icons/list-music.svg",
             SideTab::Members => "icons/users-round-collaboration.svg",
             SideTab::Comments => "icons/message-circle.svg",
+            SideTab::Overview => "icons/music.svg",
         }
     }
 
@@ -376,7 +378,7 @@ impl Tool for Side {
             && match self.0 {
                 SideTab::Lyrics => sonora.settings.read(cx).lyrics_enabled(),
                 SideTab::Comments => sonora.comments.read(cx).available(cx),
-                SideTab::Queue | SideTab::Members => true,
+                SideTab::Queue | SideTab::Members | SideTab::Overview => true,
             }
     }
 
@@ -391,6 +393,7 @@ impl Tool for Side {
             SideTab::Queue => window.dispatch_action(Box::new(ToggleQueue), cx),
             SideTab::Members => window.dispatch_action(Box::new(ShowMembers), cx),
             SideTab::Comments => window.dispatch_action(Box::new(ToggleComments), cx),
+            SideTab::Overview => (),
         }
     }
 }

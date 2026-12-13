@@ -40,9 +40,17 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Sonora updates Soloist to the build Spotify publishes when it starts.
 - Select several songs in the queue, with Ctrl and Shift, and move them together.
 - Drag several songs at once to a new place in a playlist or the queue.
+- Place controls in the center of the title bar and use a wider search field there.
+- Open a Now Playing overview in the right sidebar, with separate tabs for the queue, lyrics, comments and members.
+- Keep playback controls in view as album, playlist, Songs and History headers scroll away.
+- Filter songs by genre, mood, tags, tempo, release year, play count or popularity.
+- See the next song above the player or inside the expanded sidebar.
 
 ### Changed
 
+- Get live title-bar search suggestions and press Enter for results.
+- Page through Quick Picks in unframed columns that slide into view.
+- Track menus show labeled actions alongside the Favorites, library and download icons.
 - Scrolling, lyrics and the fullscreen player use much less CPU.
 - The tag editor and other forms are more compact.
 - Settings previews show the song playing, or the last one you played.

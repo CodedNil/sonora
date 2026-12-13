@@ -14,7 +14,7 @@ use state::{Home, Network, Playback, Sonora};
 use ui::{ActiveTheme as _, Lazy, Mode, Popup, Scrollbar, Steady};
 
 use crate::shared::page::Page;
-use crate::shared::picks::{Picks, Shape};
+use crate::shared::picks::{Picks, PicksMotion, Shape};
 use crate::shared::shelves::Shelves;
 use crate::shared::tracks::{PlaybackStatus, playback_status};
 use crate::shared::trouble;
@@ -26,6 +26,7 @@ pub(crate) struct HomeView {
     shelves: Entity<Shelves>,
     width: Steady,
     quick_picks: Pager,
+    picks_motion: PicksMotion,
     scrollbar: Entity<Scrollbar>,
     /// The submenu state of a track's context menu.
     menus: ItemMenu,
@@ -89,6 +90,7 @@ impl HomeView {
             shelves,
             width: Steady::default(),
             quick_picks: Pager::default(),
+            picks_motion: PicksMotion::new(me),
             scrollbar: cx.new(|_| Scrollbar::new(ScrollHandle::new()).watching(me)),
             menus,
             context_menu: None,
@@ -115,7 +117,12 @@ impl HomeView {
 
     /// The Quick picks deck, the one deck on the page: what the provider lists as played lately
     /// and its picks after them, a skeleton while they are on their way.
-    fn quick_picks(&mut self, width: Pixels, cx: &mut Context<Self>) -> AnyElement {
+    fn quick_picks(
+        &mut self,
+        width: Pixels,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
         let items = self.home.read(cx).quick_picks();
         let shape = Shape::new(width, items.len());
         let pages = shape.pages;
@@ -127,6 +134,7 @@ impl HomeView {
             .title("home-quick-picks")
             .vacancy("home-quick-picks-empty")
             .loading(self.home.read(cx).is_loading(cx))
+            .sliding(&self.picks_motion, window)
             .on_previous(cx.listener(|this, _, _, cx| {
                 this.quick_picks.page = this.quick_picks.page.saturating_sub(1);
                 this.context_menu = None;
@@ -207,8 +215,8 @@ impl Render for HomeView {
         });
 
         let view = cx.entity();
-        let picks = Lazy::new("home-quick-picks", move |_, cx| {
-            view.update(cx, |this, cx| this.quick_picks(available, cx))
+        let picks = Lazy::new("home-quick-picks", move |window, cx| {
+            view.update(cx, |this, cx| this.quick_picks(available, window, cx))
         });
         let sections = self.home.read(cx).sections();
         let feeding = self.home.read(cx).is_feeding();

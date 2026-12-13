@@ -7,6 +7,8 @@ menu-no-playlists = No playlists
 menu-search-playlists = Search a playlist
 menu-search-folders = Search a folder
 menu-save-library = Library
+menu-add-provider-library = Add to Library
+menu-remove-provider-library = Remove from Library
 menu-add-to-library = Add to Favorites
 menu-remove-from-library = Remove from Favorites
 menu-remove-tracks-from-playlist = { $count ->
@@ -19,6 +21,7 @@ menu-remove-tracks-from-history = { $count ->
 }
 menu-download = Download
 menu-remove-download = Remove download
+menu-cancel-download = Cancel download
 menu-downloading = Downloading. Click to stop
 menu-start-radio = Start radio
 menu-repost = Repost

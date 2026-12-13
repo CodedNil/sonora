@@ -4,6 +4,7 @@ mod badge;
 mod button;
 mod card;
 mod checkbox;
+mod clip;
 mod controls;
 mod deck;
 mod drag;
@@ -81,6 +82,7 @@ pub use button::{Button, SMALL_INSET};
 pub use card::CARD_GROUP;
 pub use card::Card;
 pub use checkbox::Checkbox;
+pub use clip::ClipPlayer;
 pub use controls::WindowControls;
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
 pub use controls::WindowFrame;
@@ -88,11 +90,14 @@ pub use deck::Deck;
 pub use drag::{Edge, Ghost, drop_gap, drop_into, drop_marker, grip, picked_gap_sits};
 pub use dropdown::Dropdown;
 pub use filters::{
-    Filter, FilterChange, FlagAxis, RangeAxis, RangeScrubber, RangeState, SortAxis, Unit,
+    Choice, ChoiceAxis, Filter, FilterChange, FlagAxis, RangeAxis, RangeScrubber, RangeState,
+    SortAxis, Unit,
 };
 pub use flight::{Flight, Zoom};
 pub use form::{FORM_CONTEXT, Field, Form, NextField, PreviousField, Submit, step_focus};
-pub use glass::{BAR_FILL, GLASS_BLUR, GLASS_FILL, Glass, blurring, popover_fill};
+pub use glass::{
+    BAR_FILL, GLASS_BLUR, GLASS_FILL, Glass, blurring, floating_surface, popover_fill,
+};
 pub use glide::{Glide, ScrollPosition, scrolling};
 pub use hint::Hint;
 pub use hold::{Held, Hold, held};

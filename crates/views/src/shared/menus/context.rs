@@ -556,6 +556,7 @@ impl ItemMenu {
                     })
             });
         let tiles = track_tiles(tracks, &ids, shelf, imported, pinnable, cx);
+        let actions: Vec<_> = tiles.iter().filter_map(Tile::track_action).collect();
 
         sections(
             item_shell("track-context-menu", tiles)
@@ -564,6 +565,7 @@ impl ItemMenu {
             vec![
                 add_to_playlist
                     .into_iter()
+                    .chain(actions)
                     .chain(library_action)
                     .chain(repost)
                     .collect(),
@@ -711,6 +713,33 @@ impl Tile {
     fn on_click(mut self, handler: impl Fn(&mut Window, &mut App) + 'static) -> Self {
         self.on_click = Some(Rc::new(handler));
         self
+    }
+
+    /// Exposes the same track action as a labeled row, sharing its availability and callback.
+    fn track_action(&self) -> Option<MenuItem> {
+        let (id, label) = match self.id {
+            "tile-favorite" => ("track-favorite-action", self.tip),
+            "tile-library" => (
+                "track-library-action",
+                match self.active {
+                    true => "menu-remove-provider-library",
+                    false => "menu-add-provider-library",
+                },
+            ),
+            "tile-download" => (
+                "track-download-action",
+                match self.tip {
+                    "menu-downloading" => "menu-cancel-download",
+                    tip => tip,
+                },
+            ),
+            _ => return None,
+        };
+        let row = MenuItem::new(id, i18n::lookup(label, None)).icon(self.icon);
+        Some(match self.on_click.clone() {
+            Some(click) => row.on_click(move |_, window, cx| click(window, cx)),
+            None => row.disabled(),
+        })
     }
 }
 

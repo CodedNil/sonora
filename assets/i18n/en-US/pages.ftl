@@ -331,3 +331,26 @@ song-fan-plays = { $count ->
     [one] { $shown } play
    *[other] { $shown } plays
 }
+
+column-popularity = Popularity
+filter-bpm = BPM
+filter-collaborations = Collaborations
+filter-genre = { column-genre }
+filter-mood = Mood
+filter-play-count = Play count
+filter-playable = Playable only
+filter-popularity = { column-popularity }
+filter-tag = Tag
+artist-follow = Follow
+artist-following = Following
+mood-name = { $mood ->
+    [energetic] Energetic
+    [danceable] Danceable
+    [positive] Positive
+    [negative] Negative
+    [sad] Sad
+    [calming] Calming
+    [instrumental] Instrumental
+    [acoustic] Acoustic
+   *[other] { $fallback }
+}

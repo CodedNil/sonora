@@ -41,6 +41,7 @@ impl Unit {
 pub enum Filter {
     Range(RangeAxis),
     Flag(FlagAxis),
+    Choice(ChoiceAxis),
 }
 
 impl Filter {
@@ -48,6 +49,7 @@ impl Filter {
         match self {
             Self::Range(axis) => !axis.whole(),
             Self::Flag(axis) => axis.on,
+            Self::Choice(axis) => axis.options.iter().any(|option| option.on),
         }
     }
 }
@@ -55,7 +57,23 @@ impl Filter {
 pub enum FilterChange {
     Range(&'static str, (f32, f32)),
     Flag(&'static str, bool),
+    Choice(&'static str, String, bool),
     Reset,
+}
+
+/// A group of independently selectable values on one filter axis.
+#[derive(Clone)]
+pub struct ChoiceAxis {
+    pub key: &'static str,
+    pub options: Vec<Choice>,
+}
+
+/// One value of a choice filter and its display label.
+#[derive(Clone)]
+pub struct Choice {
+    pub id: String,
+    pub label: SharedString,
+    pub on: bool,
 }
 
 #[derive(Clone)]

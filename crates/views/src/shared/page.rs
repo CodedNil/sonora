@@ -3,7 +3,7 @@ use std::time::Duration;
 use gpui::prelude::*;
 use gpui::{AnyElement, App, ElementId, Entity, Pixels, StyleRefinement, Window, div, px};
 
-use ui::ActiveTheme as _;
+use ui::{ActiveTheme as _, Glass as _};
 use ui::{Listing, Scrollbar, Scroller, Table, TableSource, TableState, Viewport, scrolled};
 
 use crate::chrome::Chrome;
@@ -40,6 +40,7 @@ pub(crate) struct Page {
     parts: Vec<Part>,
     /// The table the page keeps in step, and its place among the page's children.
     table: Option<(usize, Box<dyn Listing>)>,
+    compact_header: Option<AnyElement>,
 }
 
 /// One child of a page, in order.
@@ -71,6 +72,7 @@ impl Page {
             snapped: false,
             parts: Vec::new(),
             table: None,
+            compact_header: None,
         }
     }
 
@@ -92,6 +94,21 @@ impl Page {
     pub(crate) fn snapped(mut self) -> Self {
         self.snapped = true;
         self
+    }
+
+    /// Keeps the hero's title and actions above the rows after the full hero scrolls away.
+    pub(crate) fn compact_header(mut self, header: impl IntoElement) -> Self {
+        self.compact_header = Some(header.into_any_element());
+        self
+    }
+
+    /// Whether the first child, a full-size hero, has scrolled beneath the compact header.
+    pub(crate) fn hero_scrolled(bar: &Entity<Scrollbar>, cx: &App) -> bool {
+        let bar = bar.read(cx);
+        let scroll = bar.scroll();
+        scroll.bounds_for_item(0).is_some_and(|hero| {
+            scrolled(scroll) + compact_header_height(cx) >= hero.bottom() - scroll.bounds().top()
+        })
     }
 
     /// Places the table that fills the page here among its children and keeps it in step with
@@ -166,6 +183,17 @@ impl Seat {
         window: &Window,
         cx: &mut App,
     ) {
+        self.follow_below(table, bar, Pixels::ZERO, window, cx);
+    }
+
+    fn follow_below(
+        self,
+        table: &dyn Listing,
+        bar: &Entity<Scrollbar>,
+        inset: Pixels,
+        window: &Window,
+        cx: &mut App,
+    ) {
         table.claim(cx);
         let viewport = {
             let bar = bar.read(cx);
@@ -176,8 +204,8 @@ impl Seat {
                 (Some(first), Some(table)) => table - first,
                 _ => Pixels::ZERO,
             };
-            let start = scrolled(scroll) - self.lead - above;
-            Viewport::measured(start, scroll.bounds().size.height, window)
+            let start = scrolled(scroll) - self.lead - above + inset;
+            Viewport::measured(start, scroll.bounds().size.height - inset, window)
                 .covered(Chrome::bottom(cx))
         };
         let viewport = match self.framed {
@@ -207,6 +235,11 @@ impl RenderOnce for Page {
     fn render(mut self, window: &mut Window, cx: &mut App) -> impl IntoElement {
         let framed = Self::framed(window, cx);
         let lead = self.lead(window);
+        let compact = self
+            .compact_header
+            .is_some()
+            .then(|| compact_header_height(cx));
+        let underlap = compact.unwrap_or(Pixels::ZERO);
         let top = match &self.table {
             Some((place, table)) => {
                 table.set_width(Self::table_width(window, cx), cx);
@@ -215,7 +248,7 @@ impl RenderOnce for Page {
                     lead,
                     framed,
                 };
-                seat.follow(table.as_ref(), &self.bar, window, cx);
+                seat.follow_below(table.as_ref(), &self.bar, underlap, window, cx);
                 self.coarsen_while_scrolling(window, cx);
                 // The table is measured where last frame laid it out, so when a child that comes
                 // or goes above it moves it to another place, the next frame measures it again.
@@ -235,14 +268,35 @@ impl RenderOnce for Page {
         let scroller = self
             .scroller
             .bottom_inset(Chrome::track_bottom(cx))
-            .top_inset(top)
+            .top_inset(top + underlap)
             .children(parts);
 
         let sides = match self.snapped {
             true => Chrome::snapped_sides(self.side, window, cx),
             false => Chrome::sides(self.side, window, cx),
         };
-        sides.pad(scroller)
+        let scroller = sides.pad(scroller);
+        let (Some(header), Some(height)) = (self.compact_header, compact) else {
+            return scroller.into_any_element();
+        };
+        let inset = cx.theme().metrics.inset;
+        div()
+            .relative()
+            .size_full()
+            .child(scroller)
+            .child(
+                div()
+                    .absolute()
+                    .top_0()
+                    .left(sides.left + inset)
+                    .right(sides.right + inset)
+                    .h(height)
+                    .px(cx.theme().metrics.pad)
+                    .occlude()
+                    .popover_surface(cx)
+                    .child(header),
+            )
+            .into_any_element()
     }
 }
 
@@ -265,4 +319,9 @@ fn bleed<S: TableSource>(table: Table<S>, framed: bool, cx: &App) -> impl IntoEl
 /// the table's head that sticks to the top as the page scrolls.
 fn below_head(window: &Window, cx: &App) -> Pixels {
     ui::snapped(cx.theme().metrics.header, window).max(Chrome::sheet_corners(cx).top_right)
+}
+
+fn compact_header_height(cx: &App) -> Pixels {
+    let metrics = cx.theme().metrics;
+    metrics.control + metrics.pad * 2.
 }

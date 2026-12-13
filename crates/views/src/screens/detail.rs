@@ -471,7 +471,7 @@ impl DetailView {
         TableMemory::of(&key).restore(&self.settings, &self.table, cx);
     }
 
-    fn header(&self, window: &Window, cx: &Context<Self>) -> AnyElement {
+    fn header(&self, compact: bool, window: &Window, cx: &Context<Self>) -> AnyElement {
         let theme = cx.theme();
         let muted = theme.muted_foreground;
         let header = self.detail.read(cx).header();
@@ -539,7 +539,8 @@ impl DetailView {
             strip = strip.text(runtime(duration));
         }
 
-        let mut play = HeroPlayButton::listed("play-detail", &self.table, self.playback.clone());
+        let mut play = HeroPlayButton::listed("play-detail", &self.table, self.playback.clone())
+            .compact(compact);
         let mut shuffle =
             HeroPlayButton::shuffle_listed("shuffle-detail", &self.table, self.playback.clone());
         if self.detail.read(cx).previewing_playlist() {
@@ -613,7 +614,13 @@ impl DetailView {
                 .ok();
             }
         });
-        PageHero::new("detail-hero", title)
+        let id = if compact {
+            "detail-compact-hero"
+        } else {
+            "detail-hero"
+        };
+        PageHero::new(id, title)
+            .compact(compact)
             .pending(header.is_none() && self.detail.read(cx).is_loading())
             .pin(pin)
             .when(cover.is_some() && Stage::shown(cx), PageHero::shadowed)
@@ -929,6 +936,9 @@ impl Render for DetailView {
                     .pt(inset)
                     .pb(inset)
                     .child(stage)
+                    .when(Page::hero_scrolled(&self.scrollbar, cx), |page| {
+                        page.compact_header(self.header(true, window, cx))
+                    })
                     // The countdown keeps its place while it is away, so the table stays the
                     // page's third child and its rows are measured from the same child each frame.
                     .child(div().when_some(countdown, |this, pill| {
@@ -960,7 +970,7 @@ impl DetailView {
         let header = self.detail.read(cx).header();
         let cover = header.map(|header| header.cover.clone());
         let preview = header.and_then(|header| header.cover_preview.clone());
-        Stage::new(self.header(window, cx), &self.scrollbar).map(|stage| match cover {
+        Stage::new(self.header(false, window, cx), &self.scrollbar).map(|stage| match cover {
             Some(None) => stage,
             cover => stage.cover(cover.flatten(), preview),
         })

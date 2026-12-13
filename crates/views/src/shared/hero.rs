@@ -211,6 +211,7 @@ pub(crate) struct HeroPlayButton {
     id: ElementId,
     listing: Listing,
     shuffled: bool,
+    compact: bool,
     playback: Entity<Playback>,
 }
 
@@ -224,6 +225,7 @@ impl HeroPlayButton {
             id: id.into(),
             listing: Listing::Owned(tracks),
             shuffled: false,
+            compact: false,
             playback,
         }
     }
@@ -268,8 +270,15 @@ impl HeroPlayButton {
             id: id.into(),
             listing: Listing::Listed(table.clone()),
             shuffled: false,
+            compact: false,
             playback,
         }
+    }
+
+    /// Keeps the transport in an icon-only button in a compact header.
+    pub(crate) fn compact(mut self, compact: bool) -> Self {
+        self.compact = compact;
+        self
     }
 
     /// The labels the Play button switches between. They are kept short and its width fits the
@@ -345,8 +354,13 @@ impl RenderOnce for HeroPlayButton {
 
         div().flex().child(
             Button::new(self.id)
-                .label(label)
-                .reserve(reserve)
+                .when(!self.compact, |button| button.label(label).reserve(reserve))
+                .when(self.compact, |button| {
+                    button.tooltip(match playing {
+                        Some(true) => "play-pause",
+                        _ => "common-play",
+                    })
+                })
                 .icon(icon)
                 .primary()
                 .disabled(disabled)
@@ -385,6 +399,7 @@ pub(crate) struct PageHero {
     pin: Option<Pin>,
     pending: bool,
     shadowed: bool,
+    compact: bool,
 }
 
 impl PageHero {
@@ -408,6 +423,7 @@ impl PageHero {
             pin: None,
             pending: false,
             shadowed: false,
+            compact: false,
         }
     }
 
@@ -516,11 +532,45 @@ impl PageHero {
         self.pending = pending;
         self
     }
+
+    /// Lays out the artwork, title and actions in the persistent row above the scrolled page.
+    pub(crate) fn compact(mut self, compact: bool) -> Self {
+        self.compact = compact;
+        self
+    }
 }
 
 impl RenderOnce for PageHero {
     fn render(self, _window: &mut Window, cx: &mut App) -> impl IntoElement {
         let theme = *cx.theme();
+
+        if self.compact {
+            let art = theme.metrics.control;
+            return div()
+                .id(self.id)
+                .size_full()
+                .flex()
+                .items_center()
+                .gap_3()
+                .overflow_hidden()
+                .child(
+                    Artwork::new(self.cover)
+                        .size(art)
+                        .when_some(self.fallback, Artwork::fallback)
+                        .when(self.accent, Artwork::accent)
+                        .when(self.circle, Artwork::circle),
+                )
+                .child(
+                    div()
+                        .flex_1()
+                        .min_w_0()
+                        .truncate()
+                        .text_size(theme.text(Text::Large))
+                        .font_weight(FontWeight::BOLD)
+                        .child(self.title),
+                )
+                .children(self.actions);
+        }
 
         let art = theme.metrics.cover;
         let drag_start = self.drag_start.map(Rc::from);

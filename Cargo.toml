@@ -43,6 +43,7 @@ storage = { path = "crates/storage" }
 subsonic = { path = "crates/subsonic" }
 tidal = { path = "crates/tidal" }
 ui = { path = "crates/ui" }
+video = { path = "crates/video" }
 views = { path = "crates/views" }
 webview = { path = "crates/webview" }
 widevine = { path = "crates/widevine" }
@@ -136,8 +137,10 @@ md-5 = "0.11"
 mdns-sd = "0.22"
 moka = { version = "0.12", features = ["future", "sync"] }
 mpris-server = "0.10"
+mp4 = "0.14"
 notify = "9.0"
 open = "5.4"
+openh264 = "0.9"
 pinyin = { version = "0.11", default-features = false, features = ["with_tone"] }
 block2 = "0.6"
 objc2 = "0.6"

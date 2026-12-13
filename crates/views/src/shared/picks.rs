@@ -1,10 +1,13 @@
 use std::rc::Rc;
 
 use gpui::prelude::*;
-use gpui::{App, ClickEvent, Entity, MouseDownEvent, Pixels, SharedString, Window, div};
+use gpui::{
+    AnyElement, App, ClickEvent, Div, Entity, EntityId, MouseDownEvent, Pixels, ScrollHandle,
+    SharedString, Window, div, point,
+};
 use music::{GenreItem, Track};
 use state::Playback;
-use ui::{ActiveTheme as _, Card, Label, snapped};
+use ui::{ActiveTheme as _, Card, Glide, Label, snapped};
 
 use crate::shared::cards;
 use crate::shared::shelves::{PagedHead, PagingClick};
@@ -14,6 +17,7 @@ use crate::shared::track_card::{ContextHandler, StartHandler, TrackCard};
 const ROWS: usize = 5;
 const MAX_COLUMNS: usize = 3;
 const MIN_COLUMN_WIDTH: Pixels = gpui::px(280.);
+const PAGE_ALIGNMENT_TOLERANCE: Pixels = gpui::px(0.5);
 
 pub(crate) fn column_count(width: Pixels) -> usize {
     ((width / MIN_COLUMN_WIDTH).floor().max(1.) as usize).min(MAX_COLUMNS)
@@ -65,8 +69,24 @@ impl Rows {
     }
 }
 
-/// A deck of list rows in up to three columns, framed together under a title and paged with the
-/// arrows beside it.
+/// Keeps a deck's animated paging position between renders.
+pub(crate) struct PicksMotion {
+    scroll: ScrollHandle,
+    glide: Glide,
+}
+
+impl PicksMotion {
+    pub(crate) fn new(host: EntityId) -> Self {
+        let mut glide = Glide::default();
+        glide.watch(host);
+        Self {
+            scroll: ScrollHandle::new(),
+            glide,
+        }
+    }
+}
+
+/// A deck of list rows in up to three columns, with paging controls beside the heading.
 #[derive(IntoElement)]
 pub(crate) struct Picks {
     id: &'static str,
@@ -84,6 +104,7 @@ pub(crate) struct Picks {
     on_next: Option<PagingClick>,
     on_context_menu: Option<ContextHandler>,
     on_start: Option<StartHandler>,
+    motion: Option<ScrollHandle>,
 }
 
 impl Picks {
@@ -110,6 +131,7 @@ impl Picks {
             on_next: None,
             on_context_menu: None,
             on_start: None,
+            motion: None,
         }
     }
 
@@ -138,6 +160,7 @@ impl Picks {
             on_next: None,
             on_context_menu: None,
             on_start: None,
+            motion: None,
         }
     }
 
@@ -202,24 +225,91 @@ impl Picks {
         self.on_start = Some(Rc::new(handler));
         self
     }
+
+    /// Displays unframed columns and slides between pages with the supplied persistent motion.
+    pub(crate) fn sliding(mut self, motion: &PicksMotion, window: &mut Window) -> Self {
+        let shape = Shape::deep(self.width, self.rows.len(), self.depth);
+        let page = self.page.min(shape.pages - 1);
+        let goal = point(-self.width * page as f32, Pixels::ZERO);
+        motion.glide.sync(&motion.scroll);
+        if (motion.glide.goal(&motion.scroll).x - goal.x).abs() > PAGE_ALIGNMENT_TOLERANCE {
+            motion.glide.aim(&motion.scroll, goal, window);
+        }
+        self.motion = Some(motion.scroll.clone());
+        self
+    }
+
+    /// Builds a page's columns, preserving row actions and placeholders in either layout.
+    fn deck_page(&self, shape: Shape, page: usize, row: Pixels, cx: &App) -> Div {
+        let id = self.id;
+        let first = page * shape.slots();
+        let theme = cx.theme();
+        let framed = self.motion.is_none();
+
+        div()
+            .flex()
+            .when_else(
+                framed,
+                |deck| {
+                    deck.gap_2()
+                        .p_2()
+                        .rounded(theme.radius)
+                        .border_1()
+                        .border_color(theme.border)
+                },
+                |deck| deck.flex_none().w(self.width).gap_4(),
+            )
+            .children((0..shape.columns).map(|column| {
+                div()
+                    .flex()
+                    .flex_1()
+                    .min_w_0()
+                    .flex_col()
+                    .gap_1()
+                    .when(framed && column > 0, |col| {
+                        col.border_l_1().border_color(theme.border).pl_2()
+                    })
+                    .children((0..shape.rows).map(|slot| {
+                        let place = first + column * shape.rows + slot;
+                        self.deck_row(place, row, id, cx)
+                    }))
+            }))
+    }
+
+    fn deck_row(&self, place: usize, row: Pixels, id: &'static str, cx: &App) -> AnyElement {
+        match &self.rows {
+            rows if rows.len() == 0 => Card::skeleton((id, place)).into_any_element(),
+            Rows::Tracks(tracks) if place < tracks.len() => {
+                TrackCard::new(id, place, tracks.clone(), self.playback.clone())
+                    .detailed(self.detailed)
+                    .credited(self.credited)
+                    .context(self.on_context_menu.clone())
+                    .start(self.on_start.clone())
+                    .render(cx)
+                    .into_any_element()
+            }
+            Rows::Mixed(items) if place < items.len() => {
+                cards::listed((id, place), &items[place], &self.playback, cx)
+                    .aria_position_in_set(place + 1)
+                    .aria_size_of_set(items.len())
+                    .when_some(self.on_context_menu.clone(), |card, handler| {
+                        card.menu(move |event, window, cx| handler(place, event, window, cx))
+                    })
+                    .into_any_element()
+            }
+            _ => div().flex_none().h(row).into_any_element(),
+        }
+    }
 }
 
 impl RenderOnce for Picks {
-    fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
-        let theme = *cx.theme();
+    fn render(mut self, window: &mut Window, cx: &mut App) -> impl IntoElement {
         let shape = Shape::deep(self.width, self.rows.len(), self.depth);
-        let depth = shape.rows;
-        let page = self.page.min(shape.pages.saturating_sub(1));
-        let start = page * shape.slots();
-        let row = snapped(theme.metrics.list_row, window);
-        let rows = self.rows;
-        let empty = rows.len() == 0;
+        let page = self.page.min(shape.pages - 1);
+        let row = snapped(cx.theme().metrics.list_row, window);
+        let empty = self.rows.len() == 0;
         let barren = empty && !self.loading;
         let id = self.id;
-        let on_previous = self.on_previous;
-        let on_next = self.on_next;
-        let on_context_menu = self.on_context_menu;
-        let on_start = self.on_start;
 
         div()
             .w_full()
@@ -229,8 +319,8 @@ impl RenderOnce for Picks {
                 PagedHead::new(id, i18n::lookup(self.title, None))
                     .pb_3()
                     .arrows(
-                        (empty || page == 0, on_previous),
-                        (empty || page + 1 >= shape.pages, on_next),
+                        (empty || page == 0, self.on_previous.take()),
+                        (empty || page + 1 >= shape.pages, self.on_next.take()),
                     ),
             )
             .when(barren, |this| {
@@ -242,91 +332,21 @@ impl RenderOnce for Picks {
                 )
             })
             .when(!barren, |this| {
+                let Some(scroll) = &self.motion else {
+                    return this.child(self.deck_page(shape, page, row, cx));
+                };
                 this.child(
                     div()
-                        .flex()
-                        .gap_2()
-                        .p_2()
-                        .rounded(theme.radius)
-                        .border_1()
-                        .border_color(theme.border)
-                        .when_else(
-                            empty,
-                            |this| {
-                                this.children((0..shape.columns).map(|column| {
-                                    column_shell(column, theme.border).children(
-                                        (0..depth).map(|slot| skeleton(id, column * depth + slot)),
-                                    )
-                                }))
-                            },
-                            |this| {
-                                this.children((0..shape.columns).map(|column| {
-                                    column_shell(column, theme.border).children((0..depth).map(
-                                        |slot| {
-                                            let place = start + column * depth + slot;
-
-                                            match &rows {
-                                                Rows::Tracks(tracks) if place < tracks.len() => {
-                                                    TrackCard::new(
-                                                        id,
-                                                        place,
-                                                        tracks.clone(),
-                                                        self.playback.clone(),
-                                                    )
-                                                    .detailed(self.detailed)
-                                                    .credited(self.credited)
-                                                    .context(on_context_menu.clone())
-                                                    .start(on_start.clone())
-                                                    .render(cx)
-                                                    .into_any_element()
-                                                }
-
-                                                Rows::Mixed(items) if place < items.len() => {
-                                                    let context = on_context_menu.clone();
-
-                                                    cards::listed(
-                                                        (id, place),
-                                                        &items[place],
-                                                        &self.playback,
-                                                        cx,
-                                                    )
-                                                    .aria_position_in_set(place + 1)
-                                                    .aria_size_of_set(items.len())
-                                                    .when_some(context, |card, handler| {
-                                                        card.menu(move |event, window, cx| {
-                                                            handler(place, event, window, cx)
-                                                        })
-                                                    })
-                                                    .into_any_element()
-                                                }
-
-                                                _ => div().flex_none().h(row).into_any_element(),
-                                            }
-                                        },
-                                    ))
-                                }))
-                            },
-                        ),
+                        .id(SharedString::from(format!("{id}-pages")))
+                        .w_full()
+                        .overflow_x_hidden()
+                        .track_scroll(scroll)
+                        .child(div().flex().children(
+                            (0..shape.pages).map(|page| self.deck_page(shape, page, row, cx)),
+                        )),
                 )
             })
     }
-}
-
-/// One column of rows, parted from the column before it by a rule.
-fn column_shell(column: usize, border: gpui::Hsla) -> gpui::Div {
-    div()
-        .flex()
-        .flex_1()
-        .min_w_0()
-        .flex_col()
-        .gap_1()
-        .when(column > 0, |this| {
-            this.border_l_1().border_color(border).pl_2()
-        })
-}
-
-fn skeleton(id: &'static str, place: usize) -> Card {
-    Card::skeleton((id, place))
 }
 
 #[cfg(test)]

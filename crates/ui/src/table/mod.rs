@@ -208,6 +208,13 @@ pub trait TableSource: 'static {
     fn columns(&self) -> &'static [ColumnSpec<Self::Field>];
     fn rows(&self, cx: &App) -> usize;
 
+    /// Subscribes the table to changes in data supplied by other entities.
+    fn observe(&self, _cx: &mut Context<TableState<Self>>)
+    where
+        Self: Sized,
+    {
+    }
+
     /// Whether any of `rows`, the source rows the table shows, has something to draw for `field`.
     /// The table leaves out a column none of them fills. `rows` is empty while the table has no
     /// rows to show, and the source then names the columns its skeleton keeps.
@@ -1352,6 +1359,7 @@ impl<S: TableSource> Focusable for TableState<S> {
 impl<S: TableSource> TableState<S> {
     pub fn new(delegate: TableDelegate<S>, cx: &mut Context<Self>) -> Self {
         cx.observe_self(|this, _| this.generation += 1).detach();
+        delegate.source.observe(cx);
         let table = cx.entity().downgrade();
         Self {
             delegate,

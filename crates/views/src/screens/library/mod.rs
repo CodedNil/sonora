@@ -686,7 +686,7 @@ impl LibraryView {
         cx.notify();
     }
 
-    fn header(&self, cx: &Context<Self>) -> AnyElement {
+    fn header(&self, compact: bool, cx: &Context<Self>) -> AnyElement {
         let state = self.tracks().read(cx);
         let delegate = state.delegate();
         let kept = delegate.kept();
@@ -735,7 +735,13 @@ impl LibraryView {
             false => (t!("nav-songs"), LibraryTab::Songs.icon(), t!("nav-library")),
         };
 
-        PageHero::new("library-hero", title)
+        let id = if compact {
+            "library-compact-hero"
+        } else {
+            "library-hero"
+        };
+        PageHero::new(id, title)
+            .compact(compact)
             .fallback(icon)
             .accent()
             .when(Stage::shown(cx), PageHero::shadowed)
@@ -746,11 +752,14 @@ impl LibraryView {
                     .flex()
                     .items_center()
                     .gap_2()
-                    .child(HeroPlayButton::listed(
-                        "play-library",
-                        self.tracks(),
-                        self.playback.clone(),
-                    ))
+                    .child(
+                        HeroPlayButton::listed(
+                            "play-library",
+                            self.tracks(),
+                            self.playback.clone(),
+                        )
+                        .compact(compact),
+                    )
                     .child(HeroPlayButton::shuffle_listed(
                         "shuffle-library",
                         self.tracks(),
@@ -1311,7 +1320,10 @@ impl Render for LibraryView {
                     .when(header || Page::framed(window, cx), |page| page.pt(inset))
                     .pb(inset)
                     .when(header, |page| {
-                        page.child(Stage::new(self.header(cx), &self.scrollbar).accent())
+                        page.child(Stage::new(self.header(false, cx), &self.scrollbar).accent())
+                    })
+                    .when(header && Page::hero_scrolled(&self.scrollbar, cx), |page| {
+                        page.compact_header(self.header(true, cx))
                     });
                 match section {
                     Section::Songs => page.table(&self.songs),

@@ -17,7 +17,7 @@ use ui::{
 
 use crate::chrome::{
     AppNotice, Chrome, Footing, Held, PlayerBar, SidebarLeft, SidebarRight, SwipeCue,
-    TitleBarOptions, foot_fade, sheet_frame,
+    TitleBarOptions, UpNext, foot_fade, sheet_frame,
 };
 use crate::shells::Shell;
 
@@ -34,6 +34,7 @@ const ISLAND_FADE: f32 = 2.;
 
 pub(crate) struct Workspace {
     sidebar: Entity<SidebarLeft>,
+    up_next: Entity<UpNext>,
     player_bar: Entity<PlayerBar>,
     settings: Entity<AppSettings>,
     sidebar_right: Entity<SidebarRight>,
@@ -95,7 +96,8 @@ impl Workspace {
         content: AnyView,
         cx: &mut Context<Self>,
     ) -> Self {
-        let sidebar = cx.new(SidebarLeft::new);
+        let up_next = cx.new(|cx| UpNext::new(playback.clone(), queue.clone(), cx));
+        let sidebar = cx.new(|cx| SidebarLeft::new(up_next.clone(), cx));
         let sidebar_right = cx.new(|cx| SidebarRight::new(queue.clone(), playback.clone(), cx));
         let player_bar = cx.new(|cx| PlayerBar::new(playback.clone(), queue, cx));
         // The island holds still under the pointer and moves on once it leaves.
@@ -106,6 +108,7 @@ impl Workspace {
 
         Self {
             sidebar,
+            up_next,
             player_bar,
             settings,
             sidebar_right,
@@ -626,7 +629,10 @@ impl Render for Workspace {
                             .clone()
                             .cached(StyleRefinement::default().w_full().h(bar_height))
                             .island(),
-                    ),
+                    )
+                    .when(!self.sidebar.read(cx).embeds_up_next(), |this| {
+                        this.child(self.up_next.clone())
+                    }),
             )
             // Deferred so the cards sit above the sidebars' resize grips. The root draws the
             // dialogs after the shell, so those still cover them.

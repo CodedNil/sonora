@@ -53,9 +53,11 @@ mod snapshot;
 mod soloist;
 mod song;
 mod sponsorblock;
+mod stage;
 mod tags;
 mod tally;
 mod toast;
+mod track_counts;
 mod updates;
 mod usage;
 mod vault;
@@ -130,9 +132,11 @@ pub use signal::{Change, Equalizing, FLOAT_BITS, Following, Signal, SignalPath};
 pub use soloist::{Soloist, SoloistProblem, SoloistState, SoloistStep, SoloistSwitched};
 pub use song::{SongDetail, SongPageChanged};
 pub use sponsorblock::SponsorBlock;
+pub use stage::Stage;
 pub use tags::{TagState, Tags};
 pub use tally::Tally;
 pub use toast::{Outcome, Target, Toast, ToastAction, Toasts};
+pub use track_counts::TrackCounts;
 pub use updates::{
     Channel, Release, UpdateState, Updates, commit, start_staged, updates_itself, version,
 };
@@ -343,6 +347,10 @@ pub struct Sonora {
     pub scrobbling: Entity<Scrobbling>,
     pub settings: Entity<AppSettings>,
     pub signal: Entity<Signal>,
+    /// What the right sidebar shows about the song playing: its Canvas, credits and artist.
+    pub stage: Entity<Stage>,
+    /// Provider play counts shared by song tables and loaded only when needed.
+    pub track_counts: Entity<TrackCounts>,
     pub updates: Entity<Updates>,
     pub usage: Entity<Usage>,
     pub wake: Entity<Wake>,
@@ -486,6 +494,7 @@ pub fn init(
             cx,
         )
     });
+    let track_counts = cx.new(|cx| TrackCounts::new(session.clone(), io.clone(), cx));
     let drm = cx.new(|cx| Drm::new(session.clone(), io.clone(), cx));
     let soloist = cx.new(|cx| Soloist::new(session.clone(), io.clone(), cx));
     let updates = cx.new(|cx| Updates::new(settings.clone(), io.clone(), cx));
@@ -539,6 +548,15 @@ pub fn init(
         }
     })
     .detach();
+    let stage = cx.new(|cx| {
+        Stage::new(
+            session.clone(),
+            playback.clone(),
+            devices.clone(),
+            io.clone(),
+            cx,
+        )
+    });
     let links = cx.new(|cx| Links::new(session.clone(), devices.clone(), settings.clone(), cx));
     let ahead = cx.new(|cx| Ahead::new(session.clone(), library.clone(), cx));
     let control = cx.new(|cx| Control::new(session.clone(), playback.clone(), library.clone(), cx));
@@ -586,6 +604,8 @@ pub fn init(
         scrobbling,
         settings,
         signal,
+        stage,
+        track_counts,
         updates,
         usage,
         wake,

@@ -1966,7 +1966,7 @@ impl Render for LyricsSheet {
             .size_full()
             .min_h_0()
             .min_w_0()
-            .when(self.panel.titled, |this| {
+            .when(self.panel.titled && !self.panel.embedded, |this| {
                 this.child(PanelHeader::new("lyrics-title"))
             })
             .child(
@@ -1978,7 +1978,9 @@ impl Render for LyricsSheet {
                     .min_h_0()
                     .child(verses)
                     .child(self.witness())
-                    .when(self.panel.titled, |this| this.children(self.follow(cx))),
+                    .when(self.panel.titled && !self.panel.embedded, |this| {
+                        this.children(self.follow(cx))
+                    }),
             )
             .child(self.panel.remeasure.finish())
     }

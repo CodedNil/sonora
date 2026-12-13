@@ -5,6 +5,7 @@ pub(crate) mod jam;
 pub(crate) mod members;
 mod notice;
 mod output_picker;
+mod overview;
 pub(crate) mod panels;
 mod player_bar;
 mod session;
@@ -12,6 +13,7 @@ mod sessions_button;
 mod sheet;
 mod sidebar_left;
 mod sidebar_right;
+mod stage;
 mod swipe_cue;
 mod theme_invite;
 mod timeline;
@@ -19,6 +21,7 @@ mod title_bar;
 mod toasts;
 mod toolbar;
 pub(crate) mod tools;
+mod up_next;
 
 pub(crate) use aside::{Aside, PerchMoved, VerseLook, verse, verse_gap, verse_sizes};
 pub(crate) use comments::Comments;
@@ -41,6 +44,7 @@ pub(crate) use title_bar::{Busy, TitleBar, TitleBarEvent, TitleBarOptions};
 pub(crate) use toasts::Footing;
 pub use toasts::ToastStack;
 pub(crate) use toolbar::{Searchable, Tool, Toolbar, Tooled};
+pub(crate) use up_next::UpNext;
 
 #[cfg(any(target_os = "linux", target_os = "freebsd"))]
 use gpui::Decorations;

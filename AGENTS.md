@@ -38,6 +38,7 @@ crates/
   embed/      build-script helper that walks a folder and writes include_bytes! literals
   webview/    a native browser window over a throwaway session, for cookie sign-ins and PO tokens
   widevine/   the Widevine CDM host, pssh and CENC fMP4 parsing, for any DRM'd provider
+  video/      short H.264 clips decoded a frame at a time with OpenH264 (no GPUI)
 ```
 
 Dependency direction is strict. Do not create a back edge:
@@ -55,6 +56,7 @@ sonora → views → state → logic → lyrics → music → sound
          state → webview
          music → widevine
          all ui-side crates → ui, router, input → ui → gpui
+         ui → video
          every ui-side crate → i18n, icons → gpui
 ```
 

@@ -46,14 +46,14 @@ pub use features::{Feature, Features};
 pub use models::SearchPart;
 pub use models::{
     Album, AlbumCatalogue, AlbumDetail, Arrival, Artist, ArtistCatalogue, ArtistProfile, ArtistRef,
-    Comment, Contributor, CoverOrigin, CoverSize, Credit, CreditSection, Engagement, Fan, Fans,
-    Featured, Filed, Found, Genre, GenreDetail, GenreItem, GenreSection, HomeFeed,
-    ImportedPlaylist, Lyrics, LyricsAttribution, LyricsHit, LyricsLane, LyricsLine, LyricsQuery,
-    LyricsSubmitter, LyricsWord, Meta, Mixed, OutlineEntry, PinOutcome, PinTarget, PinTargetKind,
-    Playlist, PlaylistDetail, PlaylistFolder, Plays, RadioStation, ReleaseType, RomanizedText,
-    SavedArtist, ScanDepth, ScanReport, SectionLink, SkipSegment, StationDraft, Track, TrackKey,
-    TrackMeta, TrackNotes, TrackTags, UpcomingRelease, UserDetail, UserProfile, Voice,
-    WritingSystem, share_text,
+    AudioFeatures, Canvas, Comment, Contributor, CoverOrigin, CoverSize, Credit, CreditSection,
+    Engagement, Fan, Fans, Featured, Filed, Found, Genre, GenreDetail, GenreItem, GenreSection,
+    HomeFeed, ImportedPlaylist, Lyrics, LyricsAttribution, LyricsHit, LyricsLane, LyricsLine,
+    LyricsQuery, LyricsSubmitter, LyricsWord, Meta, Mixed, OutlineEntry, PinOutcome, PinTarget,
+    PinTargetKind, Playlist, PlaylistDetail, PlaylistFolder, Plays, RadioStation, ReleaseType,
+    RomanizedText, SavedArtist, ScanDepth, ScanReport, SectionLink, SkipSegment, StationDraft,
+    Track, TrackKey, TrackMeta, TrackNotes, TrackTags, UpcomingRelease, UserDetail, UserProfile,
+    Voice, WritingSystem, share_text,
 };
 pub use redact::redact;
 pub use smart::{
@@ -332,6 +332,16 @@ pub trait MusicApi: Send + Sync {
             .filter_map(std::future::ready)
             .collect()
             .await)
+    }
+
+    /// The provider's play count, absent when it does not expose one.
+    async fn track_playcount(&self, _track_id: &str) -> Result<Option<u64>> {
+        Ok(None)
+    }
+
+    /// The song's Canvas, for a provider that has them. `None` when the song has none.
+    async fn canvas(&self, _track_id: &str) -> Result<Option<Canvas>> {
+        Ok(None)
     }
 
     /// Tells the provider's own server whether a track is playing and where it is. It is sent on

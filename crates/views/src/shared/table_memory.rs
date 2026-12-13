@@ -68,6 +68,22 @@ impl<'a> TableMemory<'a> {
                     Filter::Flag(axis) => {
                         filters.remove(axis.key);
                     }
+                    Filter::Choice(axis) => {
+                        let selected: Vec<_> = axis
+                            .options
+                            .into_iter()
+                            .filter(|option| option.on)
+                            .map(|option| option.id)
+                            .collect();
+                        match selected.is_empty() {
+                            true => {
+                                filters.remove(axis.key);
+                            }
+                            false => {
+                                filters.insert(axis.key.to_owned(), FilterValue::Choice(selected));
+                            }
+                        }
+                    }
                 }
             }
             settings.set_filters(self.sort, filters, cx);
@@ -100,6 +116,17 @@ impl<'a> TableMemory<'a> {
                     };
                     if *on != axis.on {
                         table.filter(FilterChange::Flag(axis.key, *on), cx);
+                    }
+                }
+                Filter::Choice(axis) => {
+                    let Some(FilterValue::Choice(selected)) = stored.get(axis.key) else {
+                        continue;
+                    };
+                    for option in axis.options {
+                        let on = selected.contains(&option.id);
+                        if on != option.on {
+                            table.filter(FilterChange::Choice(axis.key, option.id, on), cx);
+                        }
                     }
                 }
             }

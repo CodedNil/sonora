@@ -18,6 +18,9 @@ const POPOVER_FILL: f32 = 0.82;
 pub const BAR_FILL: f32 = 0.7;
 const BAR_BLUR: Pixels = px(18.);
 const BAR_SATURATION: f32 = 1.8;
+/// Floating previews keep a light popover tint over a broad backdrop blur.
+const FLOATING_FILL: f32 = 0.6;
+const FLOATING_BLUR: Pixels = px(32.);
 
 /// Whether a surface that only frosts for the look of it should frost at all. A backdrop blur
 /// is the priciest thing the renderer does per frame, so the setting turns those off and each
@@ -101,3 +104,13 @@ pub trait Glass: Styled + Sized {
 }
 
 impl<T: Styled> Glass for T {}
+/// Gives floating previews and matching chrome the same tint and blur, with a flat fallback.
+pub fn floating_surface<E: Styled>(element: E, cx: &App) -> E {
+    let color = cx.theme().popover;
+    match blurring(cx) {
+        true => element
+            .bg(color.alpha(FLOATING_FILL))
+            .backdrop_blur(FLOATING_BLUR),
+        false => element.bg(color),
+    }
+}

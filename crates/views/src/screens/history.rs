@@ -112,7 +112,7 @@ impl HistoryView {
         }
     }
 
-    fn header(&self, cx: &mut Context<Self>) -> AnyElement {
+    fn header(&self, compact: bool, cx: &mut Context<Self>) -> AnyElement {
         let (count, duration) = {
             let history = self.history.read(cx);
             let tracks = history.tracks();
@@ -124,7 +124,13 @@ impl HistoryView {
             strip = strip.text(runtime(duration));
         }
 
-        PageHero::new("history-hero", t!("nav-history"))
+        let id = if compact {
+            "history-compact-hero"
+        } else {
+            "history-hero"
+        };
+        PageHero::new(id, t!("nav-history"))
+            .compact(compact)
             .fallback("icons/rotate-ccw-clock.svg")
             .accent()
             .when(Stage::shown(cx), PageHero::shadowed)
@@ -135,7 +141,11 @@ impl HistoryView {
                     Button::new("clear-history")
                         .outline()
                         .icon("icons/trash-2.svg")
-                        .label(t!("history-clear"))
+                        .when_else(
+                            compact,
+                            |button| button.tooltip("history-clear"),
+                            |button| button.label(t!("history-clear")),
+                        )
                         .disabled(count == 0)
                         .on_click(cx.listener(|this, _, _, cx| {
                             this.clearing = true;
@@ -198,7 +208,10 @@ impl Render for HistoryView {
         let page = Page::new("history-page", &self.scrollbar)
             .pt(inset)
             .pb(inset)
-            .child(Stage::new(self.header(cx), &self.scrollbar).accent())
+            .child(Stage::new(self.header(false, cx), &self.scrollbar).accent())
+            .when(Page::hero_scrolled(&self.scrollbar, cx), |page| {
+                page.compact_header(self.header(true, cx))
+            })
             .table(&self.table)
             .when_some(note, |this, note| {
                 this.child(Label::new(note).vacant().status("history-empty"))

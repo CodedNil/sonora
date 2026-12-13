@@ -21,7 +21,7 @@ use gpui::{
     AnyElement, App, Context, ElementId, Entity, HighlightStyle, Hsla, InteractiveElement as _,
     IntoElement as _, ParentElement as _, SharedString, Styled as _, WeakEntity, div,
 };
-use music::{Album, Arrival, ArtistRef, Track, TrackId};
+use music::{Album, Arrival, ArtistRef, Track, TrackId, features::Playcounts};
 use router::Destination;
 use state::{
     ArtistDetail, Detail, History, Library, LibraryPart, Network, Origin, Playback, Progress,
@@ -918,10 +918,26 @@ impl TrackSource {
     pub(crate) fn menu(&self) -> &ItemMenu {
         &self.menu
     }
+
+    /// Uses any count the provider already supplied before looking in the asynchronous cache.
+    fn playcount(&self, track: &Track, cx: &App) -> Option<u64> {
+        track.meta.playcount.or_else(|| {
+            Sonora::global(cx)
+                .track_counts
+                .read(cx)
+                .get(track.id.as_ref()?)
+        })
+    }
 }
 
 impl TableSource for TrackSource {
     type Field = TrackField;
+
+    fn observe(&self, cx: &mut Context<TableState<Self>>) {
+        let counts = Sonora::global(cx).track_counts.clone();
+        cx.observe(&counts, |table, _, cx| table.rebuild(cx))
+            .detach();
+    }
 
     fn columns(&self) -> &'static [ColumnSpec<TrackField>] {
         self.columns
@@ -958,7 +974,18 @@ impl TableSource for TrackSource {
             TrackField::AddedAt => shown.any(|track| self.provider.added_at(track, cx).is_some()),
             TrackField::PlayedAt => shown.any(|track| track.added_at.is_some()),
             TrackField::AddedBy => shown.any(|track| track.meta.added_by.is_some()),
-            TrackField::Plays => shown.any(|track| track.meta.playcount.is_some()),
+            TrackField::Plays => shown.any(|track| {
+                self.playcount(track, cx).is_some()
+                    || track.id.as_ref().is_some_and(|id| {
+                        let shelf = Shelf::of_track(id);
+                        !id.is_station()
+                            && Sonora::global(cx)
+                                .session
+                                .read(cx)
+                                .features_of(shelf)
+                                .has::<Playcounts>()
+                    })
+            }),
             _ => true,
         }
     }
@@ -1039,6 +1066,7 @@ impl TableSource for TrackSource {
         if self.shelved {
             axes.extend(self.reach.axes(self.provider.tracks(cx).mixed()));
         }
+        axes.extend(self.sieve.axes(self.provider.tracks(cx)));
         axes
     }
 
@@ -1068,7 +1096,7 @@ impl TableSource for TrackSource {
                 self.reach = Reach::default();
                 true
             }
-            _ => false,
+            change => self.sieve.filter(change),
         }
     }
 
@@ -1181,12 +1209,21 @@ impl TableSource for TrackSource {
             TrackField::PlayedAt => TextCell::new(&cell, format::relative_stamp(track.added_at))
                 .text_color(detail)
                 .into_any_element(),
-            TrackField::Plays => TextCell::new(
-                &cell,
-                track.meta.playcount.map(format::count).unwrap_or_default(),
-            )
-            .text_color(detail)
-            .into_any_element(),
+            TrackField::Plays => {
+                let count = self.playcount(track, cx);
+                if count.is_none() {
+                    let track = track.clone();
+                    let counts = Sonora::global(cx).track_counts.clone();
+                    cx.defer(move |cx| {
+                        counts.update(cx, |counts, cx| {
+                            counts.request(std::slice::from_ref(&track), cx);
+                        })
+                    });
+                }
+                TextCell::new(&cell, count.map(format::count).unwrap_or_default())
+                    .text_color(detail)
+                    .into_any_element()
+            }
             TrackField::Duration => TextCell::length(&cell, track.duration)
                 .text_color(detail)
                 .into_any_element(),
@@ -1278,6 +1315,9 @@ impl TableSource for TrackSource {
             }
             (TrackField::LikedAt, _) => sort::ranked(rows, direction, |row| {
                 tracks.get(row).and_then(|track| self.liked_at(track, cx))
+            }),
+            (TrackField::Plays, _) => sort::ranked(rows, direction, |row| {
+                tracks.get(row).and_then(|track| self.playcount(track, cx))
             }),
             _ => sort::by_field(tracks, field, direction, rows),
         }

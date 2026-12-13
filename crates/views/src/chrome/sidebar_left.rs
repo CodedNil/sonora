@@ -21,6 +21,7 @@ use state::{
     Variant,
 };
 
+use crate::chrome::UpNext;
 use crate::chrome::panels;
 use crate::shared::cards::track_status;
 use crate::shared::menus::{ItemMenu, item_menu};
@@ -51,6 +52,7 @@ const BAR_INSET: Pixels = px(2.);
 const ROW_INSET: Pixels = px(12.);
 
 pub(crate) struct SidebarLeft {
+    up_next: Entity<UpNext>,
     settings: Entity<AppSettings>,
     trail: Entity<Navigation>,
     width: Pixels,
@@ -89,7 +91,7 @@ pub(crate) struct SidebarLeft {
 }
 
 impl SidebarLeft {
-    pub fn new(cx: &mut Context<Self>) -> Self {
+    pub fn new(up_next: Entity<UpNext>, cx: &mut Context<Self>) -> Self {
         let settings = Sonora::global(cx).settings.clone();
         let playback = Sonora::global(cx).playback.clone();
         let pins = Sonora::global(cx).pins.clone();
@@ -97,6 +99,7 @@ impl SidebarLeft {
         cx.observe(&library, |_, _, cx| cx.notify()).detach();
         cx.observe(&pins, |_, _, cx| cx.notify()).detach();
         cx.observe(&playback, |_, _, cx| cx.notify()).detach();
+        cx.observe(&up_next, |_, _, cx| cx.notify()).detach();
         let stations = Sonora::global(cx).radio_stations.clone();
         cx.observe(&stations, |_, _, cx| cx.notify()).detach();
         let session = Sonora::global(cx).session.clone();
@@ -133,6 +136,7 @@ impl SidebarLeft {
         .detach();
 
         Self {
+            up_next,
             settings,
             trail,
             width,
@@ -165,6 +169,11 @@ impl SidebarLeft {
         self.track_menu.reset(cx);
         self.context_menu = None;
         cx.notify();
+    }
+
+    /// Whether there's room for the next-song preview inside the sidebar.
+    pub(crate) fn embeds_up_next(&self) -> bool {
+        self.is_open() && !self.folded() && !self.arranging && !self.closing
     }
 
     fn menu(&self, cx: &mut Context<Self>) -> Option<impl IntoElement> {
@@ -991,6 +1000,18 @@ impl Render for SidebarLeft {
                         ui::return_top("sidebar-return-top", &self.scrollbar, cx)
                             .map(|perch| super::Chrome::sidebar_perch(perch, cx)),
                     ),
+            )
+            .children(
+                self.embeds_up_next()
+                    .then(|| {
+                        self.up_next.read(cx).inline(window, cx).map(|preview| {
+                            div()
+                                .flex_none()
+                                .pb(super::Chrome::bottom(cx))
+                                .child(preview)
+                        })
+                    })
+                    .flatten(),
             )
             .children(self.menu(cx));
 
