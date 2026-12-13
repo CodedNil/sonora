@@ -40,9 +40,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Sonora updates Soloist to the build Spotify publishes when it starts.
 - Select several songs in the queue, with Ctrl and Shift, and move them together.
 - Drag several songs at once to a new place in a playlist or the queue.
+- Center title-bar controls and use a wider search field there.
 
 ### Changed
 
+- Get live title-bar search suggestions and press Enter for results.
 - Scrolling, lyrics and the fullscreen player use much less CPU.
 - The tag editor and other forms are more compact.
 - Settings previews show the song playing, or the last one you played.
